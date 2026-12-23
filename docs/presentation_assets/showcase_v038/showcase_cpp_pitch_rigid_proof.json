@@ -1,0 +1,101 @@
+{
+  "method": "one 4x4 rigid transform per blade body per frame (hullres.blade.spindle.rodrigues_matrix about the radial spindle axis through (x_spindle,0,0)); zero per-vertex weighting",
+  "x_spindle_m": 0.0,
+  "spindle_axes_hullres_frame": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -0.951057,
+      0.309017
+    ],
+    [
+      0.0,
+      -0.587785,
+      -0.809017
+    ],
+    [
+      0.0,
+      0.587785,
+      -0.809017
+    ],
+    [
+      0.0,
+      0.951057,
+      0.309017
+    ]
+  ],
+  "pitch07_design_deg": 30.076,
+  "pitch07_astern_deg": -26.0,
+  "spindle_rotation_total_deg": -56.076,
+  "rigid_checks_worst_over_5_blades_x_6_angles": {
+    "pairwise_distance_change_m": 1.3322676295501878e-15,
+    "orthogonality_err": 2.220446049250313e-16,
+    "det_err": 3.3306690738754696e-16,
+    "per_vertex_angle_spread_deg": 7.585043704239069e-13,
+    "per_vertex_angle_err_deg": 4.831690603168681e-13,
+    "axial_coordinate_change_m": 8.881784197001252e-16,
+    "axis_point_motion_m": 2.220446049250313e-16
+  },
+  "pairwise_pairs_checked": 183697500,
+  "watertight": {
+    "hub": {
+      "open_edges": 0,
+      "manifold": true,
+      "volume_m3": 3.72858
+    },
+    "blade_0": {
+      "open_edges": 0,
+      "manifold": true,
+      "volume_m3": 0.28498
+    },
+    "palm_0": {
+      "open_edges": 0,
+      "manifold": true,
+      "volume_m3": 0.03681
+    },
+    "collar_0": {
+      "open_edges": 0,
+      "manifold": true,
+      "volume_m3": 0.0042
+    }
+  },
+  "nose_tail_pitch07_vs_delta_deg": {
+    "+0.00": 30.846,
+    "-15.08": 15.775,
+    "-30.08": 0.778,
+    "-56.08": -25.215
+  },
+  "palm": {
+    "D_palm_m": 0.815728373131494,
+    "D_bcd_m": 0.6362681310425654,
+    "bolts": "8xM52",
+    "bolt_heads_visible_per_palm": [
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "planform": {
+    "chord_k_vs_blade_spacing": 1.0,
+    "AE_A0_design": 0.7673,
+    "AE_A0_animation": 0.659
+  },
+  "clearance_reversible_planform": {
+    "sweep": "1 deg steps, spindle rotation +1 .. -58 deg, blade 1 vs blade 2 + palm 2",
+    "min_gap_mm": 57.7,
+    "min_gap_at_pitch07_deg": -5.9,
+    "any_penetration": false
+  },
+  "clearance_full_design_planform": {
+    "clash_pitch07_range_deg": [
+      -5.8,
+      -20.6
+    ]
+  }
+}

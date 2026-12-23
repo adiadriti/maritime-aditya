@@ -1,0 +1,12 @@
+L=4.0
+B=0.6
+T=0.25
+freeboard=0.2
+transom_breadth_over_B=0.75
+transom_immersion_over_T=0.3
+CB=0.6978
+volume_m3=0.418682
+propeller_x_from_transom_m=0.1200
+propeller_z_m=-0.1750
+propeller_diameter_m=0.1250
+frame: bow at +x (hull.length_axis "+x" = stern to bow), up +z, still waterline z = 0

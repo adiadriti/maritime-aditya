@@ -1,0 +1,4 @@
+Carlito (metric-compatible with Calibri) and Caladea (metric-compatible with Cambria) are distributed under the
+SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL). Carlito: Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic
+with Reserved Font Name "Carlito". Caladea: Copyright (c) 2012-2013, Huerta Tipografica, with Reserved Font Name "Caladea".
+They are used only when the brand fonts Calibri / Cambria are not installed on the machine.

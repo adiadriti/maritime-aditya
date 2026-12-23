@@ -1,0 +1,135 @@
+{
+  "code": 261,
+  "precision": "double",
+  "sha256": {
+    "cas": "caaa504f26750848547d421b94c2042d3bc8b7eb511747d2b7e4ba918f93ac1e",
+    "dat": "6b9ef5c84ac526c24c9c86df3ae64afe629b81b09c0bc0ae7833a985e801ce25"
+  },
+  "runs": [
+    {
+      "version": "Ansys Fluent 2026 R1",
+      "cells": 575332,
+      "device": "cpu",
+      "ranks": 1,
+      "samples": [
+        {
+          "iteration": 440,
+          "thrust_N": 322995.8982723279,
+          "torque_Nm": 430575.0335853038
+        },
+        {
+          "iteration": 441,
+          "thrust_N": 322711.4824738928,
+          "torque_Nm": 430470.3024480151
+        },
+        {
+          "iteration": 442,
+          "thrust_N": 323138.6376839227,
+          "torque_Nm": 429741.7947271304
+        },
+        {
+          "iteration": 443,
+          "thrust_N": 323293.6992446154,
+          "torque_Nm": 429663.2229967925
+        },
+        {
+          "iteration": 444,
+          "thrust_N": 323403.150181236,
+          "torque_Nm": 429676.8810747403
+        },
+        {
+          "iteration": 445,
+          "thrust_N": 323422.6736803882,
+          "torque_Nm": 429745.4236545815
+        }
+      ],
+      "verified_device": true,
+      "sha256": {
+        "cas": "caaa504f26750848547d421b94c2042d3bc8b7eb511747d2b7e4ba918f93ac1e",
+        "dat": "6b9ef5c84ac526c24c9c86df3ae64afe629b81b09c0bc0ae7833a985e801ce25"
+      }
+    },
+    {
+      "version": "Ansys Fluent 2026 R1",
+      "cells": 575332,
+      "device": "gpu",
+      "ranks": 1,
+      "samples": [
+        {
+          "iteration": 440,
+          "thrust_N": 322995.8982723279,
+          "torque_Nm": 430575.0335853038
+        },
+        {
+          "iteration": 441,
+          "thrust_N": 323003.777100148,
+          "torque_Nm": 430581.6251245054
+        },
+        {
+          "iteration": 442,
+          "thrust_N": 323010.3940273569,
+          "torque_Nm": 430587.3214914485
+        },
+        {
+          "iteration": 443,
+          "thrust_N": 323015.8232222479,
+          "torque_Nm": 430592.1653036284
+        },
+        {
+          "iteration": 444,
+          "thrust_N": 323020.1683991184,
+          "torque_Nm": 430596.1954259338
+        },
+        {
+          "iteration": 445,
+          "thrust_N": 323023.5514204651,
+          "torque_Nm": 430599.4396374982
+        }
+      ],
+      "verified_device": true,
+      "sha256": {
+        "cas": "caaa504f26750848547d421b94c2042d3bc8b7eb511747d2b7e4ba918f93ac1e",
+        "dat": "6b9ef5c84ac526c24c9c86df3ae64afe629b81b09c0bc0ae7833a985e801ce25"
+      }
+    }
+  ],
+  "utc": "2026-12-18T10:06:11.567329+00:00",
+  "scope": "Same checkpoint, five steps per device. Numerical repeatability only.",
+  "comparison": {
+    "differences_pct": [
+      {
+        "iteration": 440,
+        "thrust_N": 0.0,
+        "torque_Nm": 0.0
+      },
+      {
+        "iteration": 441,
+        "thrust_N": 0.09057459747465761,
+        "torque_Nm": 0.025860709985617996
+      },
+      {
+        "iteration": 442,
+        "thrust_N": 0.03968688408325962,
+        "torque_Nm": 0.19675227652804664
+      },
+      {
+        "iteration": 443,
+        "thrust_N": 0.08595157375994963,
+        "torque_Nm": 0.21620242485655738
+      },
+      {
+        "iteration": 444,
+        "thrust_N": 0.11842240309129441,
+        "torque_Nm": 0.2139548092264196
+      },
+      {
+        "iteration": 445,
+        "thrust_N": 0.12340577590966977,
+        "torque_Nm": 0.1987260214789702
+      }
+    ],
+    "limit_pct": 1.0,
+    "worst_pct": 0.21620242485655738,
+    "status": "PASS"
+  }
+}

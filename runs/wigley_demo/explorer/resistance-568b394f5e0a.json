@@ -1,0 +1,306 @@
+{
+  "rows": [
+    {
+      "y": 9.483337304445634,
+      "z": 0.08344622998076201,
+      "details": {
+        "Fn": 0.30191806387723524,
+        "effective_W": 15.568846019461342,
+        "wetted_m2": 1.4287846762572485
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.6417053954374186,
+      "b": 0.2011183794272716,
+      "pareto": false
+    },
+    {
+      "y": 6.821486982015897,
+      "z": 0.06440942587167652,
+      "details": {
+        "Fn": 0.2813257453769888,
+        "effective_W": 10.435053032663966,
+        "wetted_m2": 1.2367149555255461
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.529732895507217,
+      "b": 0.16950642403578045,
+      "pareto": false
+    },
+    {
+      "y": 9.601628419207644,
+      "z": 0.07615966354814444,
+      "details": {
+        "Fn": 0.3131318577167426,
+        "effective_W": 16.348513756842934,
+        "wetted_m2": 1.3555069072682895
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.7026813622716783,
+      "b": 0.18904260943313025,
+      "pareto": false
+    },
+    {
+      "y": 4.297767572469248,
+      "z": 0.06219224307100885,
+      "details": {
+        "Fn": 0.2352460561405292,
+        "effective_W": 5.497578048188024,
+        "wetted_m2": 1.2139690001912873
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.2791706288177502,
+      "b": 0.16578920668767,
+      "pareto": false
+    },
+    {
+      "y": 6.559229041555334,
+      "z": 0.07518183743677831,
+      "details": {
+        "Fn": 0.2661750107544253,
+        "effective_W": 9.493496710577999,
+        "wetted_m2": 1.345669521315079
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.4473494751338776,
+      "b": 0.18742158851329782,
+      "pareto": false
+    },
+    {
+      "y": 9.005263262177557,
+      "z": 0.08656206111452777,
+      "details": {
+        "Fn": 0.2912579354315149,
+        "effective_W": 14.261995924491252,
+        "wetted_m2": 1.4601130109635228
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.5837400317203572,
+      "b": 0.20628130179120005,
+      "pareto": false
+    },
+    {
+      "y": 4.451547244745176,
+      "z": 0.05807425802845864,
+      "details": {
+        "Fn": 0.24270470936590485,
+        "effective_W": 5.8748301895706865,
+        "wetted_m2": 1.1712300336207337
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.3197276961410718,
+      "b": 0.15883515831668843,
+      "pareto": false
+    },
+    {
+      "y": 8.255259073457157,
+      "z": 0.07152408837266075,
+      "details": {
+        "Fn": 0.2974489241754791,
+        "effective_W": 13.352089579591729,
+        "wetted_m2": 1.3088388734515448
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.6174040645825678,
+      "b": 0.1813547467893061,
+      "pareto": false
+    },
+    {
+      "y": 7.221744131516746,
+      "z": 0.08215853846244339,
+      "details": {
+        "Fn": 0.2700037497625339,
+        "effective_W": 10.602737770588892,
+        "wetted_m2": 1.4158369774174986
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.4681685722313251,
+      "b": 0.1989846039561893,
+      "pareto": false
+    },
+    {
+      "y": 6.556964822028529,
+      "z": 0.08923078058478733,
+      "details": {
+        "Fn": 0.25482944523145146,
+        "effective_W": 9.08570412870837,
+        "wetted_m2": 1.4869451383906669
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.3856569884566692,
+      "b": 0.2107032608672476,
+      "pareto": true
+    },
+    {
+      "y": 4.252454929597289,
+      "z": 0.08568061513953419,
+      "details": {
+        "Fn": 0.21523916033125212,
+        "effective_W": 4.976994217874216,
+        "wetted_m2": 1.451250569226471
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.170381415034901,
+      "b": 0.20482076539756658,
+      "pareto": true
+    },
+    {
+      "y": 5.101996756680897,
+      "z": 0.06810168247453618,
+      "details": {
+        "Fn": 0.2471986090846933,
+        "effective_W": 6.857918642515519,
+        "wetted_m2": 1.2742650909271178
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.344163661714465,
+      "b": 0.17566679957138553,
+      "pareto": false
+    },
+    {
+      "y": 4.144535379214018,
+      "z": 0.07364924822403598,
+      "details": {
+        "Fn": 0.22177942745123164,
+        "effective_W": 4.998080387723408,
+        "wetted_m2": 1.3302471632103052
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.2059446790562225,
+      "b": 0.18488043046187794,
+      "pareto": true
+    },
+    {
+      "y": 9.125647649930427,
+      "z": 0.06779264442505589,
+      "details": {
+        "Fn": 0.31732060358184305,
+        "effective_W": 15.74592199429947,
+        "wetted_m2": 1.2711340738937906
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.7254580275647085,
+      "b": 0.17515231251719024,
+      "pareto": false
+    },
+    {
+      "y": 6.448500082145697,
+      "z": 0.06037342848123325,
+      "details": {
+        "Fn": 0.27935178039641134,
+        "effective_W": 9.795267055616863,
+        "wetted_m2": 1.1951740378824007
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.518999291437948,
+      "b": 0.1627265647302728,
+      "pareto": false
+    },
+    {
+      "y": 4.611206738746278,
+      "z": 0.07823631312954737,
+      "details": {
+        "Fn": 0.2286796319980202,
+        "effective_W": 5.733874804100449,
+        "wetted_m2": 1.3763948322787836
+      },
+      "warnings": [
+        "B over T outside regression range"
+      ],
+      "a": 1.2434651337405462,
+      "b": 0.19248468395731994,
+      "pareto": false
+    }
+  ],
+  "sensitivity": {},
+  "gp": {
+    "model": "Mat\u00e9rn 5/2",
+    "holdout": 4,
+    "rmse": 0.6635090388160654,
+    "mae": 0.48960768090383855,
+    "mean_sigma": 0.76729198771649,
+    "scope": "Within this study only. No independent hull-family or CFD validation."
+  },
+  "failed": 0,
+  "request": {
+    "kind": "resistance",
+    "method": "lhs",
+    "budget": 16,
+    "seed": 42,
+    "lower": [
+      1.1616,
+      0.15823
+    ],
+    "upper": [
+      1.7424,
+      0.21286
+    ],
+    "settings": {
+      "blades": 4,
+      "screws": 1,
+      "pitch": 1.0,
+      "area": 0.65,
+      "advance": 0.65,
+      "diameter": 0.25,
+      "eta_r": 1.0,
+      "gamma": 3.3,
+      "curve": "series"
+    }
+  },
+  "schema": 1,
+  "axes": [
+    [
+      "Speed \u00b7 m/s",
+      "Draft \u00b7 m"
+    ],
+    [
+      "Resistance \u00b7 N",
+      "Displacement \u00b7 t"
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "project": "wigley_demo",
+  "inputs": {
+    "rho": 998.2,
+    "mu": 0.0008889,
+    "g": 9.81,
+    "speed": 1.452,
+    "draft": 0.18837495523561848
+  },
+  "fingerprint": "c0c0d56bfb71e54a64283c54c5730c67ebdaab316d5ff3420a06bdf8e50bd149",
+  "created": "2026-12-18T02:48:23.750003+00:00",
+  "curve": null,
+  "fidelity": "Screening calculation only. No CFD or regulatory approval."
+}

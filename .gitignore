@@ -1,0 +1,116 @@
+# =============================================================================
+# Maritime Studio — Local Git Ignore Policy
+# Tracks all Python/Rust/TypeScript/C# sources, lockfiles, tests, docs, demos,
+# examples, benchmark verification records, and lightweight demo post/manifest
+# outputs while excluding bundled runtimes, wheelhouses, build outputs, and
+# heavy CFD/CAD binary payloads.
+# =============================================================================
+
+# Python & test/lint caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+*.egg-info/
+.tmp-*
+pytest-of-*/
+
+# OS, editor & temporary scratch files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.bak
+*.swp
+*.log
+*.trn
+cleanup-fluent*
+tetgen-tmpfile*
+
+# Native desktop build outputs & bundled workstation runtimes / wheelhouses
+/Adriti_Maritime_Studio.exe
+/hullres_desktop/dist/
+/hullres_desktop/node_modules/
+/hullres_desktop/src-tauri/target/
+*.tsbuildinfo
+/wheels/
+/vendor_wheels/
+/tools/python/
+/tools/wheels/
+/tools/vendor_wheels/
+/tools/bin/
+/tools/prereqs/
+
+# Raw Ansys Fluent / SpaceClaim mesh & field binaries anywhere in tree
+*.cas.h5
+*.dat.h5
+*.msh.h5
+*.h5
+*.cas
+*.dat
+*.msh
+*.flprj
+*.pmdb
+*.scdoc
+*.ip
+**/fluent/
+**_workflow_files/
+**/rollback/
+
+# Temporary extracted benchmark workspaces & regenerated heavy benchmark CAD/3D dumps
+/benchmarks/*_workspace/
+/benchmarks/*.amsproj
+/benchmarks/**/*.step
+/benchmarks/**/*.stp
+/benchmarks/**/*.igs
+/benchmarks/**/*.iges
+/benchmarks/**/*.stl
+/benchmarks/**/*.3dm
+/benchmarks/**/*.vtp
+/benchmarks/**/*.vtk
+/benchmarks/**/*.npz
+/benchmarks/*/report/
+/benchmarks/*/exported_reports/
+/benchmarks/*/blade_design/*.pdf
+/benchmarks/*/blade_design/*.html
+
+# Scratch runs, local run ledger SQLite DB, and heavy generated 3D/CAD/report binaries
+/runs/wigley_full_workspace_*/
+/runs/*.sqlite*
+/runs/**/.studio-recovery/
+/runs/*/geometry/
+/runs/*/exported_reports/
+/runs/*/project_reports/
+/runs/*/report/
+/runs/*/post/views/
+/runs/**/*.npz
+!/runs/*/fossen_python/*.npz
+/runs/**/*.vtp
+/runs/**/*.vtk
+/runs/**/*.vtu
+/runs/**/*.vtm
+/runs/**/*.stl
+/runs/**/*.ply
+/runs/**/*.glb
+/runs/**/*.mp4
+/runs/**/*.step
+/runs/**/*.stp
+/runs/**/*.igs
+/runs/**/*.iges
+/runs/**/*.3dm
+/runs/**/*.usda
+/runs/**/*.usdc
+/runs/**/*.usd
+/runs/**/*.pptx
+/runs/**/*.zip
+/runs/*/blade_design/rans_openwater/
+/runs/*/blade_design/**/*.html
+/runs/*/blade_design/**/*.pdf
+/runs/*/blade_client_baseline/**/*.html
+/runs/*/blade_client_baseline/**/*.pdf

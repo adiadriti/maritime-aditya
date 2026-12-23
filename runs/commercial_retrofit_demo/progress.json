@@ -1,0 +1,25 @@
+{
+ "stages": [
+  "hydro",
+  "check"
+ ],
+ "stage_count": 2,
+ "stage_index": 1,
+ "stage": "check",
+ "task": null,
+ "run_started": 1796211163.4328992,
+ "finished": true,
+ "failed": null,
+ "fraction": 1.0,
+ "updated": 1796211228.4264407,
+ "elapsed_s": 64.99354147911072,
+ "rate_s_per_iter": null,
+ "eta_s": null,
+ "eta": "\u2014",
+ "elapsed": "1:05",
+ "stage_fraction": 0.0,
+ "percent": 100.0,
+ "summary": "check \u00b7 finished",
+ "stage_started": 1796211227.389522,
+ "stage_elapsed_s": 1.0369186401367188
+}

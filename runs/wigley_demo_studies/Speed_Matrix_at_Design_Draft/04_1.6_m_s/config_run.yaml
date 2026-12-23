@@ -1,0 +1,502 @@
+project_name: Speed_Matrix_at_Design_D_04
+work_dir: runs/wigley_demo_studies/Speed_Matrix_at_Design_Draft/04_1.6_m_s
+hull:
+  file: examples/wigley/wigley_half.step
+  mesh_file: null
+  units_scale: 1.0
+  cad_units_scale: 1.0
+  length_axis: +x
+  up_axis: +z
+  heel_deg: 0.0
+  drift_deg: 0.0
+  scale_ratio: 1.0
+waterline:
+  draft: 0.16511507
+  displacement_t: null
+  volume_m3: null
+  waterline_z: null
+  trim_deg: 0.0
+  lpp: null
+stability:
+  lcg: null
+  kg: 0.1
+  tcg: 0.0
+  tow_height: null
+  gz_max_deg: 90
+  gz_step_deg: 5
+  hydrostatic_curves: true
+speed:
+  speed_ms: 1.6
+  speed_knots: null
+  froude: null
+  at_scale: model
+waves:
+  enabled: false
+  spectrum: regular_stokes5
+  wave_height_m: 0.06
+  wave_period_s: 1.25
+  heading_deg: 180.0
+  gamma: 3.3
+  n_components: 24
+  at_scale: model
+sweep:
+  enabled: false
+  unit: m/s
+  speeds: []
+  speed_min: 0.9
+  speed_max: 1.7
+  n_speeds: 5
+  include_design_speed: true
+  scale_iterations_with_speed: true
+  max_iteration_factor: 2.0
+  iterations_per_speed: null
+  warm_start: true
+  size_mesh_for_max_speed: true
+  waves_sized_for: top
+  reuse_mesh: true
+  free_motion: false
+gravity: 9.81
+fluids:
+  water:
+    type: own
+    temperature_c: null
+    table_file: null
+    density: 998.2
+    viscosity: 0.0008889
+  air:
+    density_option: constant
+    density: 1.225
+    viscosity: 1.7894e-05
+holtrop:
+  c_stern: 0
+  include_correlation_allowance: false
+domain:
+  preset: ittc
+  symmetry: full
+  upstream_L: 1.5
+  downstream_L: 2.5
+  wave_window_wavelengths: 1.6
+  half_width_L: 1.5
+  depth_T: 6.0
+  min_depth_L: 1.0
+  air_height_T: 2.0
+  min_air_L: 0.5
+  boi:
+    x_margin_L: 0.1
+    y_margin_L: 0.05
+    half_width_L: 0.32
+    below_T: 1.25
+    above_T: 0.9
+  bois:
+  - name: boi_wake
+    shape: box
+    enabled: true
+    center:
+    - 1.65
+    - 0.0
+    - -0.025
+    size:
+    - 7.0
+    - 1.3
+    - 0.32
+    yaw_deg: 0.0
+    radius: 0.5
+    height: 1.0
+    axis: z
+    apex:
+    - 0.0
+    - 0.0
+    half_angle_deg: 19.47
+    length: 1.0
+    z_range:
+    - -0.2
+    - 0.14
+    size_mesh: 0.04
+    growth_rate: 1.2
+    auto: false
+    rule: near-hull and near-wake wave refinement (34 cells/wavelength)
+  - name: boi_wedge_1
+    shape: wedge
+    enabled: true
+    center:
+    - 0.0
+    - 0.0
+    - 0.0
+    size:
+    - 1.0
+    - 1.0
+    - 1.0
+    yaw_deg: 0.0
+    radius: 0.5
+    height: 1.0
+    axis: z
+    apex:
+    - -1.85
+    - 0.0
+    half_angle_deg: 20.5
+    length: 7.5
+    z_range:
+    - -0.095
+    - 0.095
+    size_mesh: 0.06
+    growth_rate: 1.2
+    auto: false
+    rule: Kelvin 19.47 deg wave wedge
+boundaries:
+  types: {}
+  hull_face_groups: {}
+  auto_groups: false
+propeller:
+  enabled: true
+  name: propeller
+  arrangement: single
+  twin_hand: outward
+  y_over_B: 0.0
+  placement: auto
+  x: null
+  y: 0.0
+  z: null
+  diameter: null
+  hub_diameter: null
+  x_over_L_from_fp: 1.0
+  z_over_T: -0.6
+  diameter_over_T: 0.5
+  hub_ratio: 0.18
+  tip_clearance_over_D: 0.25
+  clearance_07R_over_D: null
+  baseline_clearance_over_D: null
+  tip_immersion_over_D: null
+  n_radial: 12
+  n_circ: 72
+  model: disk
+  hand: right
+  open_water:
+    source: synthesized_blade
+    Z: 5
+    AE_A0: 0.43199
+    P_D: 1.27048
+    table:
+    - - 0.0
+      - 0.49415
+      - 0.0719788
+    - - 0.132823
+      - 0.470298
+      - 0.0712436
+    - - 0.265646
+      - 0.43429
+      - 0.069755
+    - - 0.398468
+      - 0.395545
+      - 0.067404
+    - - 0.531291
+      - 0.354092
+      - 0.0640979
+    - - 0.664114
+      - 0.309779
+      - 0.0597323
+    - - 0.796937
+      - 0.262487
+      - 0.0542022
+    - - 0.8167
+      - 0.25499
+      - 0.0531908
+    - - 0.929759
+      - 0.212102
+      - 0.047405
+    - - 1.062582
+      - 0.15852
+      - 0.0392419
+    - - 1.195405
+      - 0.101638
+      - 0.0296191
+    - - 1.328228
+      - 0.041357
+      - 0.0184488
+    - - 1.46105
+      - -0.022417
+      - 0.0056489
+    file: runs/wigley_demo/blade_design/synthesized_open_water.csv
+    chord_07_over_D: 0.20399
+    thickness_07_over_c: 0.07795
+    test_reynolds: null
+    radial_loading:
+      r_over_R:
+      - 0.194866
+      - 0.221862
+      - 0.274014
+      - 0.347768
+      - 0.438098
+      - 0.538848
+      - 0.643152
+      - 0.743902
+      - 0.834232
+      - 0.907986
+      - 0.960138
+      - 0.987134
+      dT_dr:
+      - 13.726499
+      - 16.157047
+      - 35.809811
+      - 59.334747
+      - 92.259847
+      - 135.101599
+      - 180.826304
+      - 220.093505
+      - 252.088417
+      - 268.156304
+      - 205.65884
+      - 135.058111
+      dQ_dr:
+      - 0.326989
+      - 0.347736
+      - 0.68694
+      - 1.236411
+      - 2.057827
+      - 3.095736
+      - 4.136724
+      - 4.860053
+      - 5.623152
+      - 6.415799
+      - 4.5981
+      - 2.179906
+    synthesized_summary:
+      Z: 5
+      D_m: 0.1076
+      D_ship_m: 0.1076
+      D_model_m: 0.1076
+      scale_eff: 1.0
+      hub_ratio: 0.18
+      hand: right
+      n_propellers: 1
+      AE_A0: 0.43199
+      P_D_07: 1.27048
+      P_D_07R: 1.27048
+      J_design: 0.8167
+      KT_design: 0.25499
+      KQ_design: 0.053191
+      eta_0: 0.62312
+      RPM_ship: 824.474
+      open_water_csv: runs/wigley_converged_selfprop/blade_design/synthesized_open_water.csv
+  synthesized_D_model_m: 0.1076
+propeller_design:
+  enabled: true
+  blades:
+  - 3
+  - 4
+  - 5
+  shaft_rpm: null
+  diameter_rule: efficiency
+  diameter_tolerance: 0.01
+  max_diameter_over_T: 0.75
+  wake_source: auto
+  cavitation_line: '5'
+  keller_K: null
+  shaft_efficiency: 0.99
+  sea_margin: 0.15
+  engine_margin: 0.1
+  vapour_pressure_Pa: 1705.0
+  atmospheric_pressure_Pa: 101325.0
+  behind_diameter_factor: null
+powering:
+  propeller_update: synthesized_blade
+  max_passes: 2
+  pass_tolerance: 0.01
+  same_mesh_floor: 0.6
+  settle_iterations: 200
+  bare_iterations: 750
+  self_propelled_iterations: 800
+  thickness_over_D: 0.05
+  inflow_offset_over_D: 0.5
+  relax: 0.6
+  max_step: 0.15
+  tolerance: 0.005
+  inflow_to_disk: true
+  rpm_start: null
+  window: 120
+  rudder_wake: 0.04
+  twin_wake_scaling: null
+  blade_roughness: 3.0e-05
+open_water_check:
+  J:
+  - 0.3
+  - 0.5
+  - 0.7
+  upstream_over_D: 4.0
+  downstream_over_D: 8.0
+  half_width_over_D: 7.0
+  growth: 1.15
+  cells_across: 3
+  cells_radius: 12
+  iterations: 800
+  min_iterations: 200
+mesh:
+  reference_length: 3.014
+  scale_with_length: true
+  auto_size: false
+  cells_per_wavelength: 34
+  auto_bois: false
+  quality: medium
+  size_factor: 1.0
+  yplus_factor: 1.0
+  min_size: 0.009
+  max_size: 0.15
+  growth_rate: 1.2
+  curvature_normal_angle: 16
+  face_size_ship: 0.014
+  boi_size: 0.04
+  prism_first_height: 0.0025
+  prism_layers: 10
+  prism_growth: 1.18
+  adapt_prism_band_to_speed: true
+  prism_band_fraction_of_head: 0.44
+  hull_prisms:
+    enabled: true
+    target_yplus: 50.0
+    layers: 8
+    growth: 1.22
+    auto: true
+    first_height: null
+    target_mode: exact
+  refinement:
+    levels:
+      coarse: 1.4142
+      medium: 1.0
+      fine: 0.7071
+    run_levels:
+    - coarse
+    - medium
+    - fine
+  volume_fill: poly-hexcore
+  peel_layers: 1
+  parallel_meshing: true
+  improve_surface_mesh: false
+  midplane_finer: false
+  fluent_share_topology: false
+  processor_count: 8
+solver:
+  processor_count: 8
+  gpu: true
+  precision: double
+  ui_mode: hidden_gui
+  product_version: null
+  motion: captive
+  iterations: 3000
+  time_scale_factor: 0.2
+  length_scale_method: conservative
+  autosave_every: 100
+  convergence_criterion: none
+  report_frequency: 1
+  stop_check_every: 25
+  divergence_retry:
+    enabled: true
+    max_retries: 2
+    factor: 0.5
+  convergence:
+    stop_on: engineering
+    residual_target: 0.001
+    equations: []
+    quantity: cd_drag
+    window: 200
+    tolerance_pct: 0.5
+    min_iterations: 450
+  bottom_level: null
+  turbulence:
+    specification: viscosity_ratio
+    intensity: 0.005
+    viscosity_ratio: 2.0
+    length_scale_L: 0.03
+  numerical_beach:
+    enabled: true
+    wavelengths: 2.0
+    max_share_behind_stern: 0.5
+    min_wavelengths: 0.5
+    damping_type: One Dimensional
+    relative: true
+    linear_resistance: null
+    quadratic_resistance: null
+  interface_adaption:
+    enabled: false
+    frequency: 100
+    max_level: 2
+    min_cell_length: null
+    stop_after_iteration: null
+  advanced:
+    turbulence_model: sst
+    wall_treatment: default
+    curvature_correction: false
+    production_limiter: true
+    turbulence_damping: true
+    turbulence_damping_factor: 10.0
+    vof_formulation: implicit
+    vof_scheme: compressive
+    interface_type: sharp
+    anti_diffusion: true
+    anti_diffusion_factor: 1.0
+    vof_cutoff: 1.0e-08
+    pressure_scheme: modified-body-force-weighted
+    momentum_scheme: second-order-upwind
+    turbulence_scheme: second-order-upwind
+    gradient_scheme: green-gauss-node-based
+    warped_face_gradient_correction: true
+    urf_pressure: 0.7
+    urf_momentum: 0.3
+    urf_volume_fraction: 0.5
+    urf_turbulence: null
+post:
+  save_pictures: true
+  fluent_scenes: true
+  pyfluent_visualization: false
+  picture_resolution:
+  - 1920
+  - 1080
+  mesh_pictures: true
+  surfaces_3d: true
+  cfd_views: true
+  renders_3d: true
+  flow_field: true
+  flow_field_studies: false
+  flow_field_density: 1.0
+  flow_field_timeout_s: 900
+  wave_profile_csv: true
+  free_surface_csv: true
+  yplus_report: true
+  nominal_wake: true
+  ittc78_extrapolation:
+    enabled: false
+    scale: 1.0
+    ship_speed_ms: null
+    roughness_ks: 0.00015
+    one_plus_k: null
+    air_transverse_area_m2: null
+    air_drag_coefficient: 0.8
+    air_density: 1.226
+sequence:
+  enabled: false
+  levels: 5
+  ratio: null
+  free_motion: true
+  level_iterations: 600
+  level_tolerance_pct: 2.0
+  level_window: 100
+  step_limit: 0.25
+  attitude_tolerance: 0.0001
+  interpolate: true
+  resume: true
+  level_attitude_stop: true
+  repeat_last: 1
+report:
+  pdf: true
+  html: true
+  pptx: true
+  html_plotlyjs: embed
+  author: Adriti Techno Engineering
+  client: WDB
+  title: Wigley Full-Domain Converged Self-Propulsion CFD Dossier
+  project_number: WDB-2026-SP01
+  revision: Rev A
+  checked_by: null
+  approved_by: null
+  date: null
+  client_logo: null
+database:
+  path: runs/index.sqlite

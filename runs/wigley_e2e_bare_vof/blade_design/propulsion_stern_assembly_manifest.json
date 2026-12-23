@@ -1,0 +1,178 @@
+{
+  "version": "0.30.0",
+  "kernel": "NVIDIA usd-brep 1.0.2 (SMLib Pure-Functional OpenUSD-First)",
+  "stern_assembly_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propulsion_stern_assembly.usda",
+  "stern_assembly_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propulsion_stern_assembly.usdc",
+  "stern_assembly_manifest_json": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propulsion_stern_assembly_manifest.json",
+  "brep_solid_count": 14,
+  "breps_roundtrip_count": 14,
+  "meshes_roundtrip_count": 15,
+  "all_breps_manifold": true,
+  "primvars_exported": [
+    "Cp",
+    "vonMisesMPa",
+    "elasticDispMm",
+    "thicknessMm",
+    "rOverR"
+  ],
+  "articulation": {
+    "shaft_rpm": 685.9,
+    "cpp_pitch_offset_deg": 0.0,
+    "rudder_enabled": true,
+    "rudder_helm_deg": 0.0,
+    "rudder_stock_pivot_m": [
+      1.5978,
+      0.0,
+      -0.11391
+    ]
+  },
+  "has_ship_hull_mesh": true,
+  "components": [
+    {
+      "index": 0,
+      "role": "PropellerRotor",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 16672,
+      "mesh_triangles": 32956
+    },
+    {
+      "index": 1,
+      "role": "PropellerTailshaftAndTube",
+      "material": "DuplexStainlessStock",
+      "is_manifold_solid": true,
+      "mesh_vertices": 192,
+      "mesh_triangles": 380
+    },
+    {
+      "index": 2,
+      "role": "PBCF_Fin_1",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 51,
+      "mesh_triangles": 98
+    },
+    {
+      "index": 3,
+      "role": "PBCF_Fin_2",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 51,
+      "mesh_triangles": 98
+    },
+    {
+      "index": 4,
+      "role": "PBCF_Fin_3",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 51,
+      "mesh_triangles": 98
+    },
+    {
+      "index": 5,
+      "role": "PBCF_Fin_4",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 51,
+      "mesh_triangles": 98
+    },
+    {
+      "index": 6,
+      "role": "PBCF_Fin_5",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 51,
+      "mesh_triangles": 98
+    },
+    {
+      "index": 7,
+      "role": "PSS_Stator_1",
+      "material": "KortShroudMarineSteel",
+      "is_manifold_solid": true,
+      "mesh_vertices": 140,
+      "mesh_triangles": 276
+    },
+    {
+      "index": 8,
+      "role": "PSS_Stator_2",
+      "material": "KortShroudMarineSteel",
+      "is_manifold_solid": true,
+      "mesh_vertices": 140,
+      "mesh_triangles": 276
+    },
+    {
+      "index": 9,
+      "role": "PSS_Stator_3",
+      "material": "KortShroudMarineSteel",
+      "is_manifold_solid": true,
+      "mesh_vertices": 140,
+      "mesh_triangles": 276
+    },
+    {
+      "index": 10,
+      "role": "PSS_Stator_4",
+      "material": "KortShroudMarineSteel",
+      "is_manifold_solid": true,
+      "mesh_vertices": 140,
+      "mesh_triangles": 276
+    },
+    {
+      "index": 11,
+      "role": "RudderBlade",
+      "material": "RudderCoatedSteel",
+      "is_manifold_solid": true,
+      "mesh_vertices": 266,
+      "mesh_triangles": 528
+    },
+    {
+      "index": 12,
+      "role": "RudderStock",
+      "material": "DuplexStainlessStock",
+      "is_manifold_solid": true,
+      "mesh_vertices": 64,
+      "mesh_triangles": 124
+    },
+    {
+      "index": 13,
+      "role": "CostaBulb",
+      "material": "Cu3NickelAluminumBronze",
+      "is_manifold_solid": true,
+      "mesh_vertices": 354,
+      "mesh_triangles": 704
+    }
+  ],
+  "usd_validation_usdc": 1,
+  "usd_validation_usda": 1,
+  "rotor_build": {
+    "kernel": "NVIDIA usd-brep 1.0.2 (SMLib _omni_solid)",
+    "is_manifold_solid": true,
+    "volume_m3": 2.5e-05,
+    "fillet_method": "usd_brep.nurbs_variable_collar_loft",
+    "root_edges_detected": 4,
+    "r_le_fillet_mm": 1.07,
+    "r_mid_fillet_mm": 2.67,
+    "r_te_fillet_mm": 0.95,
+    "smlib_cylindrical_rms_mm": 0.0,
+    "smlib_cylindrical_max_mm": 0.0,
+    "build_time_ms": 688.09,
+    "sdf_clearance_audit": {
+      "is_zero_failure_valid": true,
+      "g_sdf_constraint": -0.0022509348273720667,
+      "min_interblade_unfilleted_mm": 9.706,
+      "net_root_fillet_clearance_mm": 4.242,
+      "min_wall_thickness_mm": 0.543,
+      "min_te_thickness_mm": 0.022,
+      "tip_gap_mm": 19.515,
+      "fidget_saddle_sdf_mm": 1.578,
+      "fidget_throat_sdf_mm": -2.125,
+      "fidget_surface_rms_mm": 0.045,
+      "fidget_surface_max_mm": 0.121,
+      "fidget_tree_nodes": 711,
+      "eval_time_ms": 17.888,
+      "r_start_smlib_m": 0.0010690784617684067,
+      "r_mid_smlib_m": 0.00266556692494067,
+      "r_end_smlib_m": 0.0009529979963192825
+    }
+  },
+  "elapsed_ms": 3497.07
+}

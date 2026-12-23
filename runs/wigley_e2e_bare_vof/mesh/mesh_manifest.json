@@ -1,0 +1,65 @@
+{
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\mesh\\wigley_e2e_bare_vof_hull.msh.h5",
+  "working_unit": "mm",
+  "labels": [
+    "boi-boi_wake",
+    "boi_wake",
+    "bottom",
+    "fluid_air",
+    "fluid_water",
+    "inflow",
+    "interface",
+    "outflow",
+    "ship",
+    "side",
+    "top"
+  ],
+  "boundaries": {
+    "bottom": "symmetry",
+    "inflow": "pressure-inlet",
+    "interface": "internal",
+    "outflow": "pressure-outlet",
+    "ship": "wall",
+    "side": "symmetry",
+    "top": "symmetry"
+  },
+  "stats": {
+    "cell_count": 1300976,
+    "orthogonal_quality": [
+      1300976,
+      0.144800959248846,
+      1.0,
+      0.9604968085666523,
+      0.0,
+      0
+    ],
+    "min_orthogonal_quality": 0.14
+  },
+  "cell_count": 1300976,
+  "hull_prisms": {
+    "enabled": true,
+    "labels": [
+      "ship"
+    ],
+    "layers": 6,
+    "growth": 1.2,
+    "first_height_m": 0.00133723,
+    "target_yplus": 45.0
+  },
+  "size_factor": 1.0,
+  "symmetry": "full",
+  "sizing_speed": 1.452,
+  "log": [
+    "imported C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\geometry\\wigley_e2e_bare_vof_domain.scdocx (working unit mm); labels: ['boi-boi_wake', 'boi_wake', 'bottom', 'fluid_air', 'fluid_water', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top']",
+    "local sizing: face 14 mm on ['ship']; BOIs: boi_wake=40mm on ['boi_wake']",
+    "surface mesh: min 9 max 150 mm",
+    "Describe Geometry: The geometry consists of both fluid and solid regions and/or voids",
+    "Update Boundaries: typing the geometry labels ['bottom', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top'] (previous type taken as wall)",
+    "boundaries: {'bottom': 'symmetry', 'inflow': 'pressure-inlet', 'interface': 'internal', 'outflow': 'pressure-outlet', 'ship': 'wall', 'side': 'symmetry', 'top': 'symmetry'}",
+    "prism layers on ['interface']: 10 x uniform, h1 2.5 mm, GR 1.18 (band 58.8 mm each side)",
+    "hull prism layers on ['ship']: 6 x uniform, h1 1.337 mm, GR 1.2 (target y+ 45.0 at the sizing speed)",
+    "WARN : Generate the Volume Mesh: Stair-stepping of all boundary layers occurred at 14 locations ",
+    "volume mesh: 1300976 cells, minimum orthogonal quality 0.14",
+    "mesh written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\mesh\\wigley_e2e_bare_vof_hull.msh.h5"
+  ]
+}

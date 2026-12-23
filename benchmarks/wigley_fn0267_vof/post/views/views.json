@@ -1,0 +1,113 @@
+{
+ "hull_cp": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\hull_cp.png",
+  "title": "Pressure coefficient on the hull with the computed wave profile",
+  "caption": "Side view of the hull (vertical scale \u00d72) coloured by the pressure coefficient with the hydrostatic head removed, so only the flow's own pressure shows: on the wetted hull C_p reaches +0.49 at the stem and -0.17 at x/L = -0.28. The hull above the computed free surface is grey; the black line is the free surface on the hull, the dashed line the still waterline; its highest crest stands 34.8 mm above it at the stem.",
+  "cp_max": 0.4918932616710663,
+  "cp_min": -0.16576899588108063,
+  "csv": [
+   "hull_cp.csv"
+  ]
+ },
+ "hull_friction": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\hull_friction.png",
+  "title": "Skin friction on the hull with limiting streamlines",
+  "caption": "Side view (vertical scale \u00d72) coloured by the local skin-friction coefficient on the wetted hull; the dry hull above the computed free surface is grey. C_f is highest at the stem and in the afterbody (x/L = +0.44) (0.0071 at the 99.5th percentile); its median over the wetted hull is 0.0033. White lines follow the wall-shear direction (limiting streamlines): the near-wall flow is drawn down (-2.9\u00b0 on average) in the forebody and drawn up (+3.7\u00b0 on average) in the afterbody.",
+  "csv": [
+   "hull_friction.csv"
+  ]
+ },
+ "separation_map": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\separation_map.png",
+  "title": "Axial skin friction on the hull, side and bottom, with the reversed flow marked",
+  "caption": "The axial skin friction on the wetted hull, from the side and from below; red is the flow going aft, blue against it. No reversed flow on the wetted hull (C_fx > 0 everywhere): the boundary layer stays attached. Reversed flow on a hull is where its boundary layer has separated or recirculates (behind a transom, a blunt run, a skeg).",
+  "reversed_fraction": 0.0,
+  "csv": [
+   "separation_map.csv"
+  ]
+ },
+ "girth_cp": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\girth_cp.png",
+  "title": "Pressure coefficient along the girth of the hull, station by station",
+  "caption": "The pressure coefficient C_p along the wetted girth of the hull (keel 0, waterline 1) at 7 stations, the suction plotted upwards; right, the same sections. The lowest pressure is at x/L 0.30, 0.95 of the girth from the keel (C_p -0.107).",
+  "csv": [
+   "girth_cp.csv"
+  ]
+ },
+ "hull_bottom": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\hull_bottom.png",
+  "title": "Pressure coefficient on the bottom of the hull, from below",
+  "caption": "The pressure coefficient on the bottom of the hull, seen from below; the bottom is 43 % of the wetted surface. The side views show the bottom only edge-on.",
+  "csv": [
+   "hull_bottom.csv"
+  ]
+ },
+ "hull_yplus": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\hull_yplus.png",
+  "title": "Wall y+ on the hull",
+  "caption": "Side view (vertical scale \u00d72) coloured by the y+ of the first cell on the wetted hull; the dry hull above the computed free surface is grey. The area-weighted mean is 41.8, 98 % of the wetted area is in the target band 22.5 to 90; 6 % of the wetted mesh points lie in the buffer layer (5 < y+ < 30), where the wall treatment is least exact.",
+  "mean": 41.768723838829466,
+  "buffer_fraction": 0.05618365409510658,
+  "csv": [
+   "hull_yplus.csv"
+  ]
+ },
+ "resistance_x": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\resistance_x.png",
+  "title": "Where the resistance comes from: distribution along the hull",
+  "caption": "Resistance per metre of hull length for the whole ship, from the forces on every hull face: the hydrodynamic pressure (the still-water head removed), the friction and their sum, over the sectional-area curve (grey); below, the resistance accumulated from the bow. The pressure part is 1.717 N and the friction 4.825 N (Fluent: 1.717 N and 4.825 N); the static-pressure integral of the faces reproduces Fluent's pressure force to 0.0 % and the wall-shear integral its viscous force to 0.0 %.",
+  "R_p": 1.7170932171542828,
+  "R_f": 4.82522262421643,
+  "transom": null,
+  "ratio_pressure": 0.9999999612849049,
+  "ratio_friction": 1.0000000022073754,
+  "csv": [
+   "resistance_x.csv"
+  ]
+ },
+ "wave_plan": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\wave_plan.png",
+  "title": "Wave pattern with the hull waterline, the Kelvin wedge and the wave cuts",
+  "caption": "Plan view of the free-surface elevation, mirrored about the centre plane, with the hull at its computed waterline (grey), the Kelvin wedge of 19.47\u00b0 from the stem (dash-dot) and the three longitudinal wave cuts (dotted). Crests are red, troughs blue; the diverging and transverse waves stay inside the wedge.",
+  "csv": [
+   "wave_plan.csv"
+  ]
+ },
+ "wave_cuts": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\wave_cuts.png",
+  "title": "Longitudinal wave cuts",
+  "caption": "Free-surface elevation along three lines parallel to the centre plane (y/L = 0.1, 0.2, 0.3), the wave cuts a towing tank measures. The grey band is the hull; the triangles mark where the Kelvin wedge from the stem reaches each cut.",
+  "csv": [
+   "wave_cuts.csv"
+  ]
+ },
+ "flow_mid": {
+  "png": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\post\\views\\flow_mid.png",
+  "title": "Flow around the hull at half draught",
+  "caption": "Horizontal plane at z = -0.094 m (half the draught) coloured by the axial velocity u/V, with streamlines and the hull section (grey): u/V falls to 0.00 ahead of the stem, reaches 1.06 beside the hull, is as low as 0.44 in the wake behind the stern.",
+  "csv": [
+   "flow_mid.csv"
+  ]
+ },
+ "wake_plane": {
+  "skipped": "no propeller plane in this run"
+ },
+ "sections_flow": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ },
+ "sections_vorticity": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ },
+ "centre_plane": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ },
+ "depth_planes": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ },
+ "propeller_flow": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ },
+ "boundary_layer": {
+  "skipped": "no post/flowfield.npz (post.flow_field, or python -m hullres.flowfield <run folder>)"
+ }
+}

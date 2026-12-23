@@ -1,0 +1,40 @@
+{
+ "stages": [
+  "continue",
+  "post",
+  "report"
+ ],
+ "stage_count": 3,
+ "stage_index": 2,
+ "stage": "report",
+ "task": null,
+ "run_started": 1796012719.6429415,
+ "finished": true,
+ "failed": null,
+ "fraction": 1.0,
+ "updated": 1796013888.5220096,
+ "elapsed_s": 1168.8790681362152,
+ "rate_s_per_iter": null,
+ "eta_s": null,
+ "eta": "\u2014",
+ "elapsed": "19:29",
+ "stage_fraction": 0.0,
+ "percent": 100.0,
+ "summary": "report \u00b7 finished",
+ "stage_started": 1796013840.6013584,
+ "stage_elapsed_s": 47.92065119743347,
+ "powering_live": {
+  "phase": 2,
+  "model": "mrf_blade",
+  "update": 4,
+  "iteration": 240,
+  "rpm": 1118.597,
+  "T_N": 16.77057,
+  "T_req_N": 16.19955,
+  "Q_Nm": 0.350319,
+  "J": 0.51041,
+  "V_A": 1.02389,
+  "balance_pct": 3.5249,
+  "settled": false
+ }
+}

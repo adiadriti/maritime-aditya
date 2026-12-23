@@ -1,0 +1,15 @@
+{
+  "version": "Ansys Fluent 2026 R1",
+  "case": "naval_dtmb5415_demo/openwater_final",
+  "processors": 1,
+  "before": 440,
+  "after": 441,
+  "utc": "2026-12-18T02:53:14.700130+00:00",
+  "history": [
+    "iter  continuity  x-velocity  y-velocity  z-velocity           k       omega  torque_pro  thrust_pro     time/iter",
+    "440  5.4614e-06  3.6024e-05  3.8471e-05  3.7277e-05  2.6975e-05  1.3256e-05  4.3058e+05  3.2300e+05  0:00:00    1",
+    "441  1.0272e-02  4.2234e-03  2.9451e-03  2.9388e-03  6.1264e-03  1.9984e-03  4.3047e+05  3.2271e+05  0:00:00    0"
+  ],
+  "scope": "Native launch, read archived case/data and iterate. No accuracy claim.",
+  "note": "Parsed from the live test transcript after correcting the batch-size check. Fluent recommended examining warped-face gradient correction on this polyhedral mesh."
+}

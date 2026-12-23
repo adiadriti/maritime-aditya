@@ -1,0 +1,463 @@
+{
+  "sector_multiplier": 3,
+  "j": "1.100",
+  "solver_iteration": 1800,
+  "grid_sha256": "9d22b4e3b2835f9fb45e16203e4c0af7186503d36799f0b100d1662d490a3ed9",
+  "history_sha256": "ba6ac41a241cdbdd55b2f0bf34a185d8f29c01dd4c0fecb67b96553ef24b979d",
+  "case_sha256": "b10544a21c1e9199583be052d5e43aa90c6e05f33b6acd6bf661ec743c84ab19",
+  "data_sha256": "9321973985c891f515c16d0dcbfea8146c624df5fa586e146b61a24159c75726",
+  "wall_field": "SV_WALL_YPLUS_UTAU",
+  "walls": {
+    "blade": {
+      "faces": 10983,
+      "area_m2": 0.030152354279781732,
+      "mean": 0.17857090983282245,
+      "p95": 0.33300156408348974,
+      "maximum": 1.304021758711712,
+      "area_over_1_pct": 0.020296264933537214,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0,
+      "by_sector": [
+        {
+          "faces": 10983,
+          "area_m2": 0.030152354279781732,
+          "mean": 0.17857090983282245,
+          "p95": 0.33300156408348974,
+          "maximum": 1.304021758711712,
+          "area_over_1_pct": 0.020296264933537214,
+          "area_over_5_pct": 0.0,
+          "area_over_30_pct": 0.0
+        }
+      ]
+    },
+    "hub": {
+      "faces": 3006,
+      "area_m2": 0.007593390728589977,
+      "mean": 0.12757293047184984,
+      "p95": 0.16608323730585514,
+      "maximum": 0.27580939046693204,
+      "area_over_1_pct": 0.0,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0
+    },
+    "shaft": {
+      "faces": 6350,
+      "area_m2": 0.03938670405983559,
+      "mean": 0.10130196464885464,
+      "p95": 0.12050735553792455,
+      "maximum": 0.14597933624657153,
+      "area_over_1_pct": 0.0,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0
+    }
+  },
+  "flux": {
+    "inflow": {
+      "entering_kg_s": 8138.156496877789,
+      "leaving_kg_s": 0.0,
+      "net_kg_s": -8138.156496877789,
+      "area_m2": 2.4316486500079137,
+      "mean_normal_m_s": 3.3528,
+      "mean_normal_over_nD": 1.0999999999999999,
+      "reverse_faces": 0,
+      "faces": 1539,
+      "reverse_kg_s": -0.0
+    },
+    "outflow": {
+      "entering_kg_s": -0.0,
+      "leaving_kg_s": 8138.156495269661,
+      "net_kg_s": 8138.156495269661,
+      "area_m2": 2.4316486500079137,
+      "mean_normal_m_s": 3.3527999993374746,
+      "mean_normal_over_nD": 1.099999999782636,
+      "reverse_faces": 0,
+      "faces": 1539,
+      "reverse_kg_s": -0.0
+    }
+  },
+  "blade_integral": {
+    "pressure_N": 33.016549004768216,
+    "shear_N": -2.1844585072890683,
+    "thrust_N": 30.832090497479143,
+    "torque_Nm": 2.870970827011437,
+    "thrust_by_sector_N": [
+      10.277363499159714,
+      10.277363499159714,
+      10.277363499159714
+    ],
+    "thrust_difference_N": -4.618527782440651e-14,
+    "torque_difference_Nm": -3.552713678800501e-15
+  },
+  "shaft_geometry": {
+    "max_grid_normal_m_s": 1.8365762843234627e-11,
+    "rms_grid_normal_m_s": 1.0393557886315261e-11,
+    "pressure_min_Pa": -1551.634429314716,
+    "pressure_max_Pa": 2134.480891037235
+  },
+  "shaft_integral": {
+    "pressure_N": -0.9816550815101832,
+    "shear_N": -1.9545222797112018,
+    "thrust_N": -2.936177361221385,
+    "torque_Nm": -0.006419668793306422,
+    "thrust_difference_N": -5.329070518200751e-15,
+    "torque_difference_Nm": 2.862293735361732e-17
+  },
+  "radial_geometry": {
+    "max_grid_normal_m_s": 5.177679294951462e-09,
+    "rms_grid_normal_m_s": 2.6602218053171826e-09,
+    "pressure_min_Pa": -4.203699009798466,
+    "pressure_max_Pa": 0.052025359126072014
+  },
+  "imbalance_pct": 1.976035376715812e-08,
+  "net_imbalance_kg_s": 1.6081285139080137e-06,
+  "blade_bands": {
+    "j": "1.100",
+    "solver_iteration": 1800,
+    "grid_sha256": "9d22b4e3b2835f9fb45e16203e4c0af7186503d36799f0b100d1662d490a3ed9",
+    "history_sha256": "ba6ac41a241cdbdd55b2f0bf34a185d8f29c01dd4c0fecb67b96553ef24b979d",
+    "case_sha256": "b10544a21c1e9199583be052d5e43aa90c6e05f33b6acd6bf661ec743c84ab19",
+    "data_sha256": "9321973985c891f515c16d0dcbfea8146c624df5fa586e146b61a24159c75726",
+    "area_m2": 0.09045706283934517,
+    "pressure_N": 33.01654900476822,
+    "shear_N": -2.184458507289068,
+    "thrust_N": 30.832090497479154,
+    "pressure_Nm": 2.4011457847061672,
+    "shear_Nm": 0.46982504230527483,
+    "torque_Nm": 2.8709708270114422,
+    "KT_pressure": 0.03832253779891354,
+    "KT_shear": -0.002535516165049644,
+    "KT": 0.0357870216338639,
+    "10KQ_pressure": 0.09143788035743498,
+    "10KQ_shear": 0.017891377641817623,
+    "10KQ": 0.10932925799925262,
+    "bands": [
+      {
+        "r_min_over_R": 0.2,
+        "r_max_over_R": 0.3,
+        "area_m2": 0.010061444662040647,
+        "pressure_N": 1.7603266872925447,
+        "shear_N": -0.17201327014135884,
+        "thrust_N": 1.588313417151186,
+        "pressure_Nm": 0.0852574809613243,
+        "shear_Nm": 0.004375731623378971,
+        "torque_Nm": 0.08963321258470326,
+        "KT_pressure": 0.002043223415095935,
+        "KT_shear": -0.00019965699764548203,
+        "KT": 0.0018435664174504527,
+        "10KQ_pressure": 0.003246684725838854,
+        "10KQ_shear": 0.0001666319584605035,
+        "10KQ": 0.003413316684299357
+      },
+      {
+        "r_min_over_R": 0.3,
+        "r_max_over_R": 0.4,
+        "area_m2": 0.011060818642225382,
+        "pressure_N": 2.4910827561962177,
+        "shear_N": -0.1708104843804096,
+        "thrust_N": 2.320272271815808,
+        "pressure_Nm": 0.1636641862022708,
+        "shear_Nm": 0.00919151403905198,
+        "torque_Nm": 0.17285570024132277,
+        "KT_pressure": 0.0028914170609037415,
+        "KT_shear": -0.00019826091585688216,
+        "KT": 0.0026931561450468594,
+        "10KQ_pressure": 0.006232485495915654,
+        "10KQ_shear": 0.0003500214632362969,
+        "10KQ": 0.0065825069591519516
+      },
+      {
+        "r_min_over_R": 0.4,
+        "r_max_over_R": 0.5,
+        "area_m2": 0.012032768365892206,
+        "pressure_N": 3.555975461146507,
+        "shear_N": -0.20163320599347825,
+        "thrust_N": 3.3543422551530284,
+        "pressure_Nm": 0.2563809668069775,
+        "shear_Nm": 0.017597831981047474,
+        "torque_Nm": 0.27397879878802495,
+        "KT_pressure": 0.004127445421449573,
+        "KT_shear": -0.00023403706296152427,
+        "KT": 0.003893408358488048,
+        "10KQ_pressure": 0.009763227338438625,
+        "10KQ_shear": 0.0006701419236942216,
+        "10KQ": 0.010433369262132846
+      },
+      {
+        "r_min_over_R": 0.5,
+        "r_max_over_R": 0.6,
+        "area_m2": 0.012769571688485904,
+        "pressure_N": 4.722773661252917,
+        "shear_N": -0.21787234037030134,
+        "thrust_N": 4.504901320882616,
+        "pressure_Nm": 0.3623386357100836,
+        "shear_Nm": 0.02844821326287645,
+        "torque_Nm": 0.39078684897296007,
+        "KT_pressure": 0.005481756198170197,
+        "KT_shear": -0.0002528859390475005,
+        "KT": 0.0052288702591226964,
+        "10KQ_pressure": 0.013798194608574843,
+        "10KQ_shear": 0.0010833346052047444,
+        "10KQ": 0.014881529213779587
+      },
+      {
+        "r_min_over_R": 0.6,
+        "r_max_over_R": 0.7,
+        "area_m2": 0.013072300587660984,
+        "pressure_N": 5.765339612122716,
+        "shear_N": -0.22782167835427633,
+        "thrust_N": 5.53751793376844,
+        "pressure_Nm": 0.4468065789142723,
+        "shear_Nm": 0.041943260702902635,
+        "torque_Nm": 0.4887498396171749,
+        "KT_pressure": 0.006691869740148736,
+        "KT_shear": -0.0002644342047644894,
+        "KT": 0.006427435535384247,
+        "10KQ_pressure": 0.01701481299715318,
+        "10KQ_shear": 0.0015972386509726384,
+        "10KQ": 0.018612051648125818
+      },
+      {
+        "r_min_over_R": 0.7,
+        "r_max_over_R": 0.8,
+        "area_m2": 0.012698705572289914,
+        "pressure_N": 6.331899922647283,
+        "shear_N": -0.38492036294515586,
+        "thrust_N": 5.946979559702127,
+        "pressure_Nm": 0.47769505449760125,
+        "shear_Nm": 0.09510513209669275,
+        "torque_Nm": 0.572800186594294,
+        "KT_pressure": 0.0073494802285225,
+        "KT_shear": -0.00044677973934849796,
+        "KT": 0.006902700489174002,
+        "10KQ_pressure": 0.01819107507703252,
+        "10KQ_shear": 0.003621692504230689,
+        "10KQ": 0.021812767581263208
+      },
+      {
+        "r_min_over_R": 0.8,
+        "r_max_over_R": 0.9,
+        "area_m2": 0.011373635780959752,
+        "pressure_N": 5.865807915830308,
+        "shear_N": -0.4490049441824876,
+        "thrust_N": 5.4168029716478205,
+        "pressure_Nm": 0.4320913179444644,
+        "shear_Nm": 0.13932854795184063,
+        "torque_Nm": 0.571419865896305,
+        "KT_pressure": 0.006808483998224917,
+        "KT_shear": -0.0005211631579922974,
+        "KT": 0.00628732084023262,
+        "10KQ_pressure": 0.01645444207733817,
+        "10KQ_shear": 0.0053057615989587055,
+        "10KQ": 0.021760203676296875
+      },
+      {
+        "r_min_over_R": 0.9,
+        "r_max_over_R": 0.95,
+        "area_m2": 0.0045860333931286796,
+        "pressure_N": 2.0138518496887463,
+        "shear_N": -0.20948164095273952,
+        "thrust_N": 1.8043702087360067,
+        "pressure_Nm": 0.13975521234133456,
+        "shear_Nm": 0.07514866241009824,
+        "torque_Nm": 0.2149038747514328,
+        "KT_pressure": 0.002337491832352414,
+        "KT_shear": -0.0002431467959425565,
+        "KT": 0.0020943450364098574,
+        "10KQ_pressure": 0.00532200937851787,
+        "10KQ_shear": 0.0028617314476458186,
+        "10KQ": 0.008183740826163688
+      },
+      {
+        "r_min_over_R": 0.95,
+        "r_max_over_R": 0.975,
+        "area_m2": 0.0017492671246102038,
+        "pressure_N": 0.42720808645452674,
+        "shear_N": -0.09395789626110568,
+        "thrust_N": 0.33325019019342106,
+        "pressure_Nm": 0.030384823770990405,
+        "shear_Nm": 0.03585688700646998,
+        "torque_Nm": 0.06624171077746038,
+        "KT_pressure": 0.0004958633938026273,
+        "KT_shear": -0.00010905758292462999,
+        "KT": 0.0003868058108779973,
+        "10KQ_pressure": 0.0011570825471530278,
+        "10KQ_shear": 0.0013654638402094714,
+        "10KQ": 0.002522546387362499
+      },
+      {
+        "r_min_over_R": 0.975,
+        "r_max_over_R": 0.99,
+        "area_m2": 0.0007599547284888909,
+        "pressure_N": 0.05422725556946953,
+        "shear_N": -0.04210810720924755,
+        "thrust_N": 0.01211914836022198,
+        "pressure_Nm": 0.004922708124263625,
+        "shear_Nm": 0.016598432767689367,
+        "torque_Nm": 0.021521140891952992,
+        "KT_pressure": 6.294195226134082e-05,
+        "KT_shear": -4.887517256676479e-05,
+        "KT": 1.4066779694576027e-05,
+        "10KQ_pressure": 0.00018746133590388092,
+        "10KQ_shear": 0.000632083865627774,
+        "10KQ": 0.0008195452015316549
+      },
+      {
+        "r_min_over_R": 0.99,
+        "r_max_over_R": 1.0,
+        "area_m2": 0.0002925622935626141,
+        "pressure_N": 0.0280557965669958,
+        "shear_N": -0.01483457649850776,
+        "thrust_N": 0.013221220068488039,
+        "pressure_Nm": 0.001848819432584168,
+        "shear_Nm": 0.006230828463226394,
+        "torque_Nm": 0.008079647895810562,
+        "KT_pressure": 3.256455798157616e-05,
+        "KT_shear": -1.7218595999019645e-05,
+        "KT": 1.5345961982556513e-05,
+        "10KQ_pressure": 7.040477556835193e-05,
+        "10KQ_shear": 0.00023727578357676227,
+        "10KQ": 0.00030768055914511417
+      }
+    ],
+    "faces": 10983,
+    "sector_multiplier": 3,
+    "basis": "Full rotor, blades only, final field",
+    "method": "Area-weighted triangle fans with linear vertex r/R and uniform face traction",
+    "thrust_difference_N": -3.552713678800501e-14,
+    "torque_difference_Nm": 1.7763568394002505e-15
+  },
+  "angular_transport": {
+    "j": "1.100",
+    "solver_iteration": 1800,
+    "sector_multiplier": 3,
+    "grid_sha256": "9d22b4e3b2835f9fb45e16203e4c0af7186503d36799f0b100d1662d490a3ed9",
+    "history_sha256": "ba6ac41a241cdbdd55b2f0bf34a185d8f29c01dd4c0fecb67b96553ef24b979d",
+    "case_sha256": "b10544a21c1e9199583be052d5e43aa90c6e05f33b6acd6bf661ec743c84ab19",
+    "data_sha256": "9321973985c891f515c16d0dcbfea8146c624df5fa586e146b61a24159c75726",
+    "axis": [
+      -1,
+      0,
+      0
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "diameter_m": 0.30479999999999996,
+    "basis": "Full annulus. Positive mass flow leaves the domain. Positive swirl follows the shaft about -X.",
+    "fields": "results/1/phase-1/faces SV_FLUX in kg/s and absolute SV_U, SV_V, SV_W in m/s",
+    "geometry": "meshes/1 face connectivity and area-weighted face centers in m",
+    "method": "Sector multiplier times sum of SV_FLUX * (z * SV_V - y * SV_W). Outer annulus uses face centers at r/D >= 2.",
+    "limitations": "Axial-plane convection only. Excludes pressure, wall and diffusive moments and angular momentum storage. This quantity alone cannot establish torque balance, load error or convergence.",
+    "inflow": {
+      "faces_in_sector": 1539,
+      "area_m2": 7.294945950023742,
+      "mass_flow_kg_s": -24414.469490633368,
+      "angular_momentum_flux_Nm": 0.0,
+      "area_mean_tangential_velocity_m_s": 0.0,
+      "area_mean_tangential_speed_m_s": 0.0,
+      "projected_mass_flow_kg_s": -24414.46949063337,
+      "outer_annulus": {
+        "faces_in_sector": 1284,
+        "area_m2": 6.085525564544349,
+        "mass_flow_kg_s": -20366.82372260125,
+        "angular_momentum_flux_Nm": 0.0,
+        "area_mean_tangential_velocity_m_s": 0.0,
+        "area_mean_tangential_speed_m_s": 0.0
+      }
+    },
+    "outflow": {
+      "faces_in_sector": 1539,
+      "area_m2": 7.294945950023742,
+      "mass_flow_kg_s": 24414.469485808982,
+      "angular_momentum_flux_Nm": 3.3693673730672065,
+      "area_mean_tangential_velocity_m_s": 0.0005864871305168949,
+      "area_mean_tangential_speed_m_s": 0.0005912120118445267,
+      "projected_mass_flow_kg_s": 24414.46830936288,
+      "outer_annulus": {
+        "faces_in_sector": 1284,
+        "area_m2": 6.085525564544349,
+        "mass_flow_kg_s": 20360.091945770047,
+        "angular_momentum_flux_Nm": 0.6921344624855267,
+        "area_mean_tangential_velocity_m_s": 2.521412416782847e-05,
+        "area_mean_tangential_speed_m_s": 2.8735612885424996e-05
+      }
+    },
+    "outer_slip_profile": [
+      {
+        "start_x_over_D": -4,
+        "end_x_over_D": -3,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": -1.1225741456236835e-07
+      },
+      {
+        "start_x_over_D": -3,
+        "end_x_over_D": -2,
+        "faces_in_sector": 342,
+        "area_mean_tangential_velocity_m_s": -1.9843829886611736e-07
+      },
+      {
+        "start_x_over_D": -2,
+        "end_x_over_D": -1,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": -2.674452876951238e-09
+      },
+      {
+        "start_x_over_D": -1,
+        "end_x_over_D": 0,
+        "faces_in_sector": 342,
+        "area_mean_tangential_velocity_m_s": 4.4611562348982145e-07
+      },
+      {
+        "start_x_over_D": 0,
+        "end_x_over_D": 1,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": 1.5742699485235252e-06
+      },
+      {
+        "start_x_over_D": 1,
+        "end_x_over_D": 2,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": 3.7899669020978998e-06
+      },
+      {
+        "start_x_over_D": 2,
+        "end_x_over_D": 3,
+        "faces_in_sector": 342,
+        "area_mean_tangential_velocity_m_s": 5.188601604717049e-06
+      },
+      {
+        "start_x_over_D": 3,
+        "end_x_over_D": 4,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": 3.135646403884719e-06
+      },
+      {
+        "start_x_over_D": 4,
+        "end_x_over_D": 5,
+        "faces_in_sector": 342,
+        "area_mean_tangential_velocity_m_s": 1.442987591777364e-06
+      },
+      {
+        "start_x_over_D": 5,
+        "end_x_over_D": 6,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": -1.8854645287791588e-06
+      },
+      {
+        "start_x_over_D": 6,
+        "end_x_over_D": 7,
+        "faces_in_sector": 342,
+        "area_mean_tangential_velocity_m_s": -3.950273149514167e-06
+      },
+      {
+        "start_x_over_D": 7,
+        "end_x_over_D": 8,
+        "faces_in_sector": 285,
+        "area_mean_tangential_velocity_m_s": 3.713951221711615e-06
+      }
+    ],
+    "net_angular_momentum_flux_Nm": 3.3693673730672065
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "method": "P4119 steady BEM, blade loads only, hub included in flow",
+  "reference": "Jessup (1989) via Koyama (1993), 20th ITTC, Appendix A, Tables 1.1.1 and 1.3.1",
+  "reference_url": "https://www.nmri.go.jp/service/repository_data/PNM19150001-00.pdf#page=69",
+  "model": {
+    "D_m": 0.30479999999999996,
+    "n_rps": 10.0,
+    "rho_kg_m3": 998.2,
+    "nu_m2_s": 1.004e-06,
+    "geometry_stations": 15,
+    "section_samples": 65,
+    "include_hub": true,
+    "pressure_kutta_iters": 3,
+    "roughness_kp_m": 5e-06,
+    "wake_rollup_iters": 1,
+    "wake_alignment_model": "prescribed_helical"
+  },
+  "screen": {
+    "relative_limit": 0.05,
+    "kutta_limit": 0.0015,
+    "basis": "Absolute adjacent load change divided by finer magnitude. Kutta residual checked on both grids."
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "numba": "0.68.1"
+  },
+  "sha256": {
+    "bem3d.py": "67cc46521340cf61d5c4ebb9778220f1aa9c00381565e8c35c9949f8d6891ecc",
+    "benchmarks.py": "3242dbd0303600e86de148bfdb71d36dff680d5fd3fbe6ee08c0bfa79e50f231",
+    "p4119_reference.py": "1096833d4743b560683801e275f2c6fb7e4414855e436072a78a00fbdc590662"
+  },
+  "points": [
+    {
+      "J": 0.5,
+      "measured": {
+        "KT": 0.285,
+        "10KQ": 0.477
+      },
+      "grids": [
+        {
+          "KT": 0.28472799028665824,
+          "10KQ": 0.516367699982357,
+          "eta_0": 0.4387945556266509,
+          "KT_pressure": 0.28863587797853046,
+          "KT_viscous": -0.003907887691872254,
+          "cp_min": -9.622211220855883,
+          "max_kutta_cp_mismatch": 6.615974514700973e-05,
+          "kutta_iterations": 3,
+          "n_rad": 12,
+          "n_chord_half": 16,
+          "blade_panels": 384,
+          "KQ_pressure": 0.048595928409242366,
+          "KQ_viscous": 0.003040841588993335,
+          "max_kutta_r_over_R": 0.9873044248658019,
+          "cp_min_r_over_R": 0.9609784167094441,
+          "cp_min_x_over_c": 0.004803679899192392,
+          "cp_min_side": "pressure",
+          "KT_relative_error": -0.0009544200468131203,
+          "KQ_relative_error": 0.08253186579110494
+        },
+        {
+          "KT": 0.2692322032621978,
+          "10KQ": 0.4868107961139018,
+          "eta_0": 0.44010564608220937,
+          "KT_pressure": 0.27318709068217817,
+          "KT_viscous": -0.003954887419980328,
+          "cp_min": -5.99846760062686,
+          "max_kutta_cp_mismatch": 2.111240111624113e-06,
+          "kutta_iterations": 2,
+          "n_rad": 18,
+          "n_chord_half": 24,
+          "blade_panels": 864,
+          "KQ_pressure": 0.04563020365120301,
+          "KQ_viscous": 0.003050875960187168,
+          "max_kutta_r_over_R": 0.21098527653310117,
+          "cp_min_r_over_R": 0.21098527653310117,
+          "cp_min_x_over_c": 0.9978612153434526,
+          "cp_min_side": "suction",
+          "KT_relative_error": -0.0553256025887795,
+          "KQ_relative_error": 0.020567706737739666
+        },
+        {
+          "KT": 0.25204815370499484,
+          "10KQ": 0.43846052988217077,
+          "eta_0": 0.4574494946000719,
+          "KT_pressure": 0.25603362314596106,
+          "KT_viscous": -0.003985469440966216,
+          "cp_min": -14.961367357373147,
+          "max_kutta_cp_mismatch": 0.012771221495815221,
+          "kutta_iterations": 3,
+          "n_rad": 27,
+          "n_chord_half": 36,
+          "blade_panels": 1944,
+          "KQ_pressure": 0.040800701032218556,
+          "KQ_viscous": 0.003045351955998523,
+          "max_kutta_r_over_R": 0.9873746543652273,
+          "cp_min_r_over_R": 0.20932866270370817,
+          "cp_min_x_over_c": 0.9990486745229363,
+          "cp_min_side": "suction",
+          "KT_relative_error": -0.11562051331580747,
+          "KQ_relative_error": -0.08079553483821633
+        }
+      ],
+      "adjacent_pairs": [
+        {
+          "relative_change_KT": 0.05755547381295059,
+          "relative_change_KQ": 0.060715382864145816,
+          "within_limits": false
+        },
+        {
+          "relative_change_KT": 0.06817764504363616,
+          "relative_change_KQ": 0.11027279067679012,
+          "within_limits": false
+        }
+      ],
+      "both_pairs_within_limits": false
+    },
+    {
+      "J": 0.833,
+      "measured": {
+        "KT": 0.146,
+        "10KQ": 0.28
+      },
+      "grids": [
+        {
+          "KT": 0.1474153220843042,
+          "10KQ": 0.2806945148234017,
+          "eta_0": 0.6962638267999008,
+          "KT_pressure": 0.15222952537788756,
+          "KT_viscous": -0.004814203293583382,
+          "cp_min": -0.7928108780608173,
+          "max_kutta_cp_mismatch": 0.0011806962373904495,
+          "kutta_iterations": 2,
+          "n_rad": 12,
+          "n_chord_half": 16,
+          "blade_panels": 384,
+          "KQ_pressure": 0.024831413209228846,
+          "KQ_viscous": 0.0032380382731113278,
+          "max_kutta_r_over_R": 0.9873044248658019,
+          "cp_min_r_over_R": 0.21469557513419812,
+          "cp_min_x_over_c": 0.26543658365382694,
+          "cp_min_side": "suction",
+          "KT_relative_error": 0.009693986878795968,
+          "KQ_relative_error": 0.0024804100835773557
+        },
+        {
+          "KT": 0.14334210376987538,
+          "10KQ": 0.2774326053472851,
+          "eta_0": 0.6849855450441611,
+          "KT_pressure": 0.14817758556274438,
+          "KT_viscous": -0.004835481792868975,
+          "cp_min": -0.9812071721423437,
+          "max_kutta_cp_mismatch": 0.00047431962556016005,
+          "kutta_iterations": 2,
+          "n_rad": 18,
+          "n_chord_half": 24,
+          "blade_panels": 864,
+          "KQ_pressure": 0.02447589675122143,
+          "KQ_viscous": 0.003267363783507077,
+          "max_kutta_r_over_R": 0.9910147234668989,
+          "cp_min_r_over_R": 0.21098527653310117,
+          "cp_min_x_over_c": 0.3396243806330973,
+          "cp_min_side": "suction",
+          "KT_relative_error": -0.01820476869948362,
+          "KQ_relative_error": -0.009169266616839034
+        },
+        {
+          "KT": 0.14071612989941448,
+          "10KQ": 0.27386496478980416,
+          "eta_0": 0.6811967045016974,
+          "KT_pressure": 0.14555755236336979,
+          "KT_viscous": -0.00484142246395529,
+          "cp_min": -2.5103922590507612,
+          "max_kutta_cp_mismatch": 0.0007824361036456451,
+          "kutta_iterations": 2,
+          "n_rad": 27,
+          "n_chord_half": 36,
+          "blade_panels": 1944,
+          "KQ_pressure": 0.024105779574182185,
+          "KQ_viscous": 0.0032807169047982285,
+          "max_kutta_r_over_R": 0.9873746543652273,
+          "cp_min_r_over_R": 0.20932866270370817,
+          "cp_min_x_over_c": 0.9990486745229363,
+          "cp_min_side": "suction",
+          "KT_relative_error": -0.0361908910999007,
+          "KQ_relative_error": -0.02191084003641386
+        }
+      ],
+      "adjacent_pairs": [
+        {
+          "relative_change_KT": 0.02841606344056483,
+          "relative_change_KQ": 0.011757484207861577,
+          "within_limits": true
+        },
+        {
+          "relative_change_KT": 0.018661498666414277,
+          "relative_change_KQ": 0.013027006065632195,
+          "within_limits": true
+        }
+      ],
+      "both_pairs_within_limits": true
+    },
+    {
+      "J": 1.1,
+      "measured": {
+        "KT": 0.034,
+        "10KQ": 0.106
+      },
+      "grids": [
+        {
+          "KT": 0.02405048579696547,
+          "10KQ": 0.07772984225006808,
+          "eta_0": 0.5416875869421485,
+          "KT_pressure": 0.02983588220973269,
+          "KT_viscous": -0.005785396412767224,
+          "cp_min": -3.492816640099434,
+          "max_kutta_cp_mismatch": 1.0898302627088824e-05,
+          "kutta_iterations": 2,
+          "n_rad": 12,
+          "n_chord_half": 16,
+          "blade_panels": 384,
+          "KQ_pressure": 0.004231397219307037,
+          "KQ_viscous": 0.0035415870056997715,
+          "max_kutta_r_over_R": 0.9873044248658019,
+          "cp_min_r_over_R": 0.9609784167094441,
+          "cp_min_x_over_c": 0.004803679899192392,
+          "cp_min_side": "pressure",
+          "KT_relative_error": -0.2926327706774863,
+          "KQ_relative_error": -0.26669960141445204
+        },
+        {
+          "KT": 0.03242274680206802,
+          "10KQ": 0.09837121156338181,
+          "eta_0": 0.5770249623006203,
+          "KT_pressure": 0.03819492053075595,
+          "KT_viscous": -0.00577217372868794,
+          "cp_min": -4.582069611615304,
+          "max_kutta_cp_mismatch": 0.0009930955012798885,
+          "kutta_iterations": 1,
+          "n_rad": 18,
+          "n_chord_half": 24,
+          "blade_panels": 864,
+          "KQ_pressure": 0.0062699066443486,
+          "KQ_viscous": 0.0035672145119895805,
+          "max_kutta_r_over_R": 0.9910147234668989,
+          "cp_min_r_over_R": 0.8778354983762842,
+          "cp_min_x_over_c": 0.0021387846565474045,
+          "cp_min_side": "pressure",
+          "KT_relative_error": -0.046389799939176024,
+          "KQ_relative_error": -0.07196970223224697
+        },
+        {
+          "KT": 0.035764452262009694,
+          "10KQ": 0.10923776903104894,
+          "eta_0": 0.5731807191284354,
+          "KT_pressure": 0.04150480580455101,
+          "KT_viscous": -0.005740353542541314,
+          "cp_min": -3.337887322955817,
+          "max_kutta_cp_mismatch": 9.084366871650595e-06,
+          "kutta_iterations": 2,
+          "n_rad": 27,
+          "n_chord_half": 36,
+          "blade_panels": 1944,
+          "KQ_pressure": 0.007346303134110315,
+          "KQ_viscous": 0.00357747376899458,
+          "max_kutta_r_over_R": 0.9873746543652273,
+          "cp_min_r_over_R": 0.8863742149140852,
+          "cp_min_x_over_c": 0.0009513254770636137,
+          "cp_min_side": "pressure",
+          "KT_relative_error": 0.05189565476499092,
+          "KQ_relative_error": 0.030544990858952348
+        }
+      ],
+      "adjacent_pairs": [
+        {
+          "relative_change_KT": 0.25822182976084374,
+          "relative_change_KQ": 0.20983140275764756,
+          "within_limits": false
+        },
+        {
+          "relative_change_KT": 0.09343650604405752,
+          "relative_change_KQ": 0.09947619366501803,
+          "within_limits": false
+        }
+      ],
+      "both_pairs_within_limits": false
+    }
+  ],
+  "light_load_extension": {
+    "J": 1.1,
+    "starting_grid": [
+      27,
+      36
+    ],
+    "grids": [
+      {
+        "KT": 0.03622252438284661,
+        "10KQ": 0.11203820290107676,
+        "eta_0": 0.5660116838071374,
+        "KT_pressure": 0.04195556980425564,
+        "KT_viscous": -0.005733045421409034,
+        "cp_min": -2.549015884625746,
+        "max_kutta_cp_mismatch": 1.54105590319132e-05,
+        "kutta_iterations": 2,
+        "n_rad": 32,
+        "n_chord_half": 44,
+        "blade_panels": 2816,
+        "KQ_pressure": 0.007624001449530104,
+        "KQ_viscous": 0.003579818840577572,
+        "max_kutta_r_over_R": 0.9892781063903214,
+        "cp_min_r_over_R": 0.834827831126508,
+        "cp_min_x_over_c": 0.0006369713474366212,
+        "cp_min_side": "pressure",
+        "KT_relative_error": 0.06536836420137071,
+        "KQ_relative_error": 0.05696417831204492
+      },
+      {
+        "KT": 0.03623846265018939,
+        "10KQ": 0.11286788397303167,
+        "eta_0": 0.5620982057595248,
+        "KT_pressure": 0.04197011449562922,
+        "KT_viscous": -0.005731651845439831,
+        "cp_min": -2.1505810306635023,
+        "max_kutta_cp_mismatch": 9.484373510492208e-06,
+        "kutta_iterations": 2,
+        "n_rad": 36,
+        "n_chord_half": 48,
+        "blade_panels": 3456,
+        "KQ_pressure": 0.007705195828915769,
+        "KQ_viscous": 0.0035815925683873977,
+        "max_kutta_r_over_R": 0.9843191483327008,
+        "cp_min_r_over_R": 0.8400155350463856,
+        "cp_min_x_over_c": 0.0005352691903491302,
+        "cp_min_side": "pressure",
+        "KT_relative_error": 0.06583713677027592,
+        "KQ_relative_error": 0.0647913582361479
+      }
+    ],
+    "adjacent_pairs": [
+      {
+        "relative_change_KT": 0.0126460573535796,
+        "relative_change_KQ": 0.024995347993045126,
+        "within_limits": true
+      },
+      {
+        "relative_change_KT": 0.0004398163215871583,
+        "relative_change_KQ": 0.007350904816760405,
+        "within_limits": true
+      }
+    ],
+    "pressure_breakdown": [
+      {
+        "n_rad": 12,
+        "n_chord_half": 16,
+        "raw_KT": 0.02868397196870776,
+        "raw_10KQ": 0.029693494457266472,
+        "raw_first_2pct_KT": -0.03254745696501615,
+        "raw_first_2pct_10KQ": -0.0774824747694493,
+        "rotation_KT": 0.0011519102410249317,
+        "rotation_10KQ": 0.012620477735803898
+      },
+      {
+        "n_rad": 18,
+        "n_chord_half": 24,
+        "raw_KT": 0.03658994659750081,
+        "raw_10KQ": 0.04566102538423312,
+        "raw_first_2pct_KT": -0.02733195446928098,
+        "raw_first_2pct_10KQ": -0.06589173070419202,
+        "rotation_KT": 0.0016049739332551424,
+        "rotation_10KQ": 0.017038041059252877
+      },
+      {
+        "n_rad": 27,
+        "n_chord_half": 36,
+        "raw_KT": 0.041214386077009835,
+        "raw_10KQ": 0.07041424286067909,
+        "raw_first_2pct_KT": -0.023045063934314432,
+        "raw_first_2pct_10KQ": -0.04168835657216744,
+        "rotation_KT": 0.00029041972754117323,
+        "rotation_10KQ": 0.0030487884804240722
+      },
+      {
+        "n_rad": 32,
+        "n_chord_half": 44,
+        "raw_KT": 0.041914154128147675,
+        "raw_10KQ": 0.0758055196077482,
+        "raw_first_2pct_KT": -0.022565045876474663,
+        "raw_first_2pct_10KQ": -0.03656666396964153,
+        "rotation_KT": 4.141567610796426e-05,
+        "rotation_10KQ": 0.00043449488755284427
+      },
+      {
+        "n_rad": 36,
+        "n_chord_half": 48,
+        "raw_KT": 0.04195422929895139,
+        "raw_10KQ": 0.07688455882063497,
+        "raw_first_2pct_KT": -0.022219102793705578,
+        "raw_first_2pct_10KQ": -0.035000929212510065,
+        "rotation_KT": 1.5885196677833946e-05,
+        "rotation_10KQ": 0.00016739946852271925
+      }
+    ],
+    "single_axis_controls": [
+      {
+        "KT": 0.0371893155387254,
+        "10KQ": 0.11445251745324626,
+        "eta_0": 0.5688603346511143,
+        "KT_pressure": 0.042920331892193055,
+        "KT_viscous": -0.0057310163534676495,
+        "cp_min": -2.1174430005130014,
+        "max_kutta_cp_mismatch": 6.117510136211327e-05,
+        "kutta_iterations": 2,
+        "n_rad": 27,
+        "n_chord_half": 48,
+        "blade_panels": 2592,
+        "KQ_pressure": 0.00786775487322863,
+        "KQ_viscous": 0.003577496872095997,
+        "max_kutta_r_over_R": 0.9873746543652273,
+        "cp_min_r_over_R": 0.8165916632695974,
+        "cp_min_x_over_c": 0.0005352691903491302,
+        "cp_min_side": "pressure",
+        "KT_relative_error": 0.0938033981978057,
+        "KQ_relative_error": 0.07974073069100251
+      },
+      {
+        "KT": 0.034888650619929434,
+        "10KQ": 0.10782764659979029,
+        "eta_0": 0.5664568890235387,
+        "KT_pressure": 0.04062933427516636,
+        "KT_viscous": -0.005740683655236923,
+        "cp_min": -3.348060913011972,
+        "max_kutta_cp_mismatch": 0.0011568157851289777,
+        "kutta_iterations": 1,
+        "n_rad": 36,
+        "n_chord_half": 36,
+        "blade_panels": 2592,
+        "KQ_pressure": 0.007201244390587394,
+        "KQ_viscous": 0.003581520269391636,
+        "max_kutta_r_over_R": 0.9843191483327008,
+        "cp_min_r_over_R": 0.8400155350463856,
+        "cp_min_x_over_c": 0.0009513254770636137,
+        "cp_min_side": "pressure",
+        "KT_relative_error": 0.026136782939101044,
+        "KQ_relative_error": 0.017241949054625394
+      }
+    ],
+    "both_pairs_within_limits": true
+  }
+}

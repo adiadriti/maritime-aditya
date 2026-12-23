@@ -1,0 +1,6 @@
+{
+  "hull_params": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\commercial_retrofit_demo\\hydro\\hull_params.json",
+  "hull_surface_mesh": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\commercial_retrofit_demo\\hydro\\transom_full_tessellated.stl",
+  "setup_checks": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\commercial_retrofit_demo\\checks\\setup_checks.json",
+  "setup_checks_worst": "warn"
+}

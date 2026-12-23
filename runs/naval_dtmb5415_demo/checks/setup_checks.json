@@ -1,0 +1,394 @@
+[
+  {
+    "name": "Hull orientation",
+    "status": "ok",
+    "detail": "length 146.650 m along x, beam 20.585 m, height 14.800 m",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Hull watertight",
+    "status": "ok",
+    "detail": "closed surface, 46564 triangles, volume 2.377e+04 m\u00b3",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Freeboard vs bow wave",
+    "status": "ok",
+    "detail": "freeboard 8.65 m > 1.5 x stagnation rise 5.4 m",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Draft",
+    "status": "ok",
+    "detail": "T = 6.1500 m = 42 % of the hull height; displacement 8646 t, CB 0.506",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Symmetry",
+    "status": "info",
+    "detail": "full hull input, full domain (set to full) \u2014 a symmetric case runs twice as fast in a half domain",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Domain upstream length",
+    "status": "ok",
+    "detail": "1.5 L (workshop 0.5 L or more)",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Domain downstream length",
+    "status": "ok",
+    "detail": "2.5 L (workshop 1 L or more)",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Domain half width",
+    "status": "ok",
+    "detail": "1.5 L (workshop 1 L or more)",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Domain depth vs wavelength",
+    "status": "ok",
+    "detail": "depth 111 m >= lambda/2 = 33.9 m",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Depth Froude number",
+    "status": "warn",
+    "detail": "Fnh = 0.312 (finite-depth wave effects start around Fnh ~ 0.30 per ITTC)",
+    "group": "domain",
+    "fix": "increase domain.depth_T / domain.min_depth_L unless shallow water is intended"
+  },
+  {
+    "name": "Air height",
+    "status": "ok",
+    "detail": "36.9 m above the free surface; bow wave rise 5.4 m, freeboard 8.65 m",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Hull inside the domain",
+    "status": "ok",
+    "detail": "hull x [-75.7, 71] z [-6.15, 8.65] in domain x [-289, 426] z [-111, 36.9]",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "Blockage",
+    "status": "ok",
+    "detail": "midship area / water section = 0.20 %",
+    "group": "domain",
+    "fix": null
+  },
+  {
+    "name": "BOI wake coverage",
+    "status": "ok",
+    "detail": "refinement reaches 2.60 L behind the stern (Kelvin wake)",
+    "group": "boi",
+    "fix": null
+  },
+  {
+    "name": "BOI Kelvin wedge width",
+    "status": "ok",
+    "detail": "BOI half width 61.1 m, Kelvin wedge at 1 L astern 59.7 m",
+    "group": "boi",
+    "fix": null
+  },
+  {
+    "name": "BOI vertical extent",
+    "status": "ok",
+    "detail": "z from -9.23 m to 7.07 m (draft 6.15 m, bow rise 5.4 m)",
+    "group": "boi",
+    "fix": null
+  },
+  {
+    "name": "BOI boi_wake resolves the waves",
+    "status": "warn",
+    "detail": "23 cells per transverse wavelength (67.8 m at the lowest speed) at 2.99 m",
+    "group": "boi",
+    "fix": "reduce the BOI cell size or raise the lowest speed (ITTC: ~40 cells per wavelength; the workshop mesh has 34)"
+  },
+  {
+    "name": "Hull face size",
+    "status": "warn",
+    "detail": "0.95 m = L/150 (workshop L/300)",
+    "group": "sizing",
+    "fix": "reduce mesh.face_size_ship; fewer than ~100 cells along the hull cannot carry the pressure distribution"
+  },
+  {
+    "name": "Surface max size",
+    "status": "warn",
+    "detail": "8.14 m = L/17",
+    "group": "sizing",
+    "fix": "reduce mesh.max_size"
+  },
+  {
+    "name": "Free-surface prism band",
+    "status": "warn",
+    "detail": "8 layers x 102 mm = 2.02 m each side; bow wave rise 5.4 m at 10.3 m/s",
+    "group": "sizing",
+    "fix": "enable mesh.adapt_prism_band_to_speed or add layers so the band covers the wave elevation"
+  },
+  {
+    "name": "Hull prism layers / y+",
+    "status": "ok",
+    "detail": "target y+ 300 -> first height 2.54 mm, 8 layers, growth 1.22, sized at 10.3 m/s",
+    "group": "sizing",
+    "fix": null
+  },
+  {
+    "name": "Prism stack transition",
+    "status": "warn",
+    "detail": "last layer / hull face size = 0.01 (stack 45.1 mm, boundary layer ~0.799 m)",
+    "group": "sizing",
+    "fix": "adjust mesh.hull_prisms.layers / growth so the last layer matches the surface size"
+  },
+  {
+    "name": "Hull y+ recommended",
+    "status": "info",
+    "detail": "Recommended for this hull: y+ 300 (wall functions), first cell 2.54 mm, about 23 layers at 10.3 m/s. Why: Re 1.2e+09: scaled with the Reynolds number (1.2e+09): a wall-function first cell that the prism stack can still reach; Re 1.2e+09: the boundary layer is thick enough for wall functions (the first cell is 2 % of it at 0.1 L, its edge at y+ 29273 there). Alternative: y+ 1 (wall resolved: SST resolves the viscous sublayer; better for the stern flow and the wake of an immersed transom; about 55 layers instead of 23, so more cells and a slower solve), first cell 0.00846 mm. Set now: 300.",
+    "group": "sizing",
+    "fix": null
+  },
+  {
+    "name": "Cell count estimate",
+    "status": "ok",
+    "detail": "~0.65 M cells (BOIs 0.08 M, core 0.04 M, free-surface prisms 0.49 M, hull prisms 0.04 M); ~0.8 GB",
+    "group": "sizing",
+    "fix": null
+  },
+  {
+    "name": "Cells per solver process",
+    "status": "ok",
+    "detail": "81 k on 8 processes (24 CPUs seen)",
+    "group": "sizing",
+    "fix": null
+  },
+  {
+    "name": "Refinement study budget",
+    "status": "info",
+    "detail": "fine level (x0.707) ~1.8 M cells, ~2 GB",
+    "group": "sizing",
+    "fix": null
+  },
+  {
+    "name": "Froude number",
+    "status": "ok",
+    "detail": "Fn = 0.2757 at 10.29 m/s (20 kn)",
+    "group": "speed",
+    "fix": null
+  },
+  {
+    "name": "Water",
+    "status": "info",
+    "detail": "sea water at 15 \u00b0C (ITTC 7.5-02-01-03 rev. 02 (2011)): density 1026.0210 kg/m\u00b3, viscosity 1.2201e-03 Pa s",
+    "group": "speed",
+    "fix": null
+  },
+  {
+    "name": "Reynolds number",
+    "status": "ok",
+    "detail": "Re = 1.23e+09",
+    "group": "speed",
+    "fix": null
+  },
+  {
+    "name": "Iterations",
+    "status": "ok",
+    "detail": "1200 pseudo-transient iterations, time-scale factor 0.08; the water passes the hull about 42 times (pseudo time step about 0.482 s, limited by gravity; an estimate from Fluent's automatic rule)",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Boundary type inflow",
+    "status": "ok",
+    "detail": "pressure-inlet",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Boundary type outflow",
+    "status": "ok",
+    "detail": "pressure-outlet",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Boundary type ship",
+    "status": "ok",
+    "detail": "wall",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Boundary type interface",
+    "status": "ok",
+    "detail": "internal",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Turbulence model",
+    "status": "ok",
+    "detail": "sst",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Interface adaption",
+    "status": "info",
+    "detail": "off (prism band alone resolves the free surface)",
+    "group": "solver",
+    "fix": null
+  },
+  {
+    "name": "Propeller disk submerged",
+    "status": "ok",
+    "detail": "disk top 2501 mm below the waterline, centre z = -5.071 m",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller plane position",
+    "status": "ok",
+    "detail": "x = 65 m, 4.2 % L ahead of the stern",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Twin propellers: spacing",
+    "status": "ok",
+    "detail": "the tips are 0.81 D apart (shafts 9.301 m apart); asked at least 0.25 D, a project choice (no class rule for the spacing)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Twin propellers: within the beam",
+    "status": "ok",
+    "detail": "the outer tip is 2.309 m inside the waterline beam (a project choice: no class rule)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Twin propellers: under the hull",
+    "status": "ok",
+    "detail": "the hull lies above each disk across its width",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Twin propellers: arrangement",
+    "status": "ok",
+    "detail": "mirrored about the centre plane, outward-turning (starboard right-handed)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller choice",
+    "status": "info",
+    "detail": "not evaluated: 'synthesized_blade'",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller disk clear of the hull",
+    "status": "ok",
+    "detail": "0 of 144 disk sample points inside the hull solid",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller tip clearance",
+    "status": "warn",
+    "detail": "0.27 D to the hull, less than the 0.28 D asked (ABS 25 % D; it meets DNV's 0.25 D): the pressure pulses on the hull grow as the clearance falls (about clearance^-1.5)",
+    "group": "propeller",
+    "fix": "set propeller.placement: auto (the largest disk that meets the clearances), or a smaller diameter"
+  },
+  {
+    "name": "Propeller clearance at 0.7 R",
+    "status": "ok",
+    "detail": "0.42 D from the 0.7 R circle to the hull; asked 0.25 D (twin screws: no propeller post, the tip figure)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller baseline clearance",
+    "status": "ok",
+    "detail": "the tip is 0.290 D below the base line",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller tip immersion",
+    "status": "info",
+    "detail": "the tip is 0.49 D under the still waterline; design practice keeps about 0.5 D so the propeller stays submerged in ballast with an aft trim (Schneekluth and Bertram)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Propeller diameter over draught",
+    "status": "warn",
+    "detail": "D/T 0.836; MAN's upper limits: 0.65 bulk carriers and tankers, 0.75 container ships, 0.85 ro-pax",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Working propeller: tip immersion",
+    "status": "warn",
+    "detail": "the tip is 2501 mm under the still water, less than half the dynamic head V^2/2g (5396 mm) the stern wave can draw down: watch the water fraction at the disk",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Working propeller: cells across the disk",
+    "status": "ok",
+    "detail": "3.0 cells across the disk's 0.617 m (cells of 206 mm)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Open-water curve",
+    "status": "ok",
+    "detail": "synthesized 3D blade: J 0 to 1.51, zero thrust at J 1.26",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Bare-hull iterations",
+    "status": "ok",
+    "detail": "the bare hull runs at most 450 iterations at 10.29 m/s: the water passes the hull about 16 times (an estimate); about 15 passes give a mean over whole swings of its drag (the live runs needed 7 to 12)",
+    "group": "propeller",
+    "fix": null
+  },
+  {
+    "name": "Transom stern",
+    "status": "info",
+    "detail": "immersed 300 mm, 14.2 m wide; Fn_T = 6.00: dry (the flow separates at the lower edge)",
+    "group": "geometry",
+    "fix": null
+  },
+  {
+    "name": "Work directory",
+    "status": "ok",
+    "detail": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo (57 GB free)",
+    "group": "project",
+    "fix": null
+  },
+  {
+    "name": "Synced folder",
+    "status": "warn",
+    "detail": "the run folder or the run database lies in a cloud-synced folder (OneDrive)",
+    "group": "project",
+    "fix": "Fluent writes multi-GB case files there and SQLite keeps a lock: point work_dir and database.path outside OneDrive/Dropbox (e.g. %LOCALAPPDATA%\\hullres\\runs)"
+  }
+]

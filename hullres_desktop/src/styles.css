@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Daylight Maritime Light Theme (Default) */
+  --bg-app: #eef2f6;
+  --bg-topbar: #1b365d;
+  --bg-panel: #ffffff;
+  --bg-card: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --bg-input: #ffffff;
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #4c6074;
+  --accent-primary: #1b365d;
+  --accent-amber: #d97706;
+  --accent-cyan: #0284c7;
+  --accent-focus: #0b5ec2;
+  --status-good: #047857;
+  --status-warn: #b45309;
+  --status-bad: #b91c1c;
+}
+
+html.dark {
+  color-scheme: dark;
+  /* Deep Ocean Dark Studio Mode */
+  --bg-app: #070d19;
+  --bg-topbar: #0b1325;
+  --bg-panel: #0f172a;
+  --bg-card: #162033;
+  --bg-hover: #1e293b;
+  --bg-input: #0b1120;
+  --border-subtle: #26354d;
+  --border-strong: #3b506f;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #a6b7ca;
+  --accent-primary: #38bdf8;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #38bdf8;
+  --accent-focus: #60a5fa;
+  --status-good: #10b981;
+  --status-warn: #f59e0b;
+  --status-bad: #ef4444;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:is(button, a, input, select, textarea, summary, [role="button"], [role="switch"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Crisp custom scrollbars for engineering inspector & tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+select option {
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+}
+
+/* Container-aware dynamic reflow grids — zero clipped or missing UI content at any panel width */
+.studio-pane {
+  container-type: inline-size;
+}
+
+.auto-grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 0.45rem;
+}
+
+.auto-grid-inputs-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 0.375rem;
+}
+
+.auto-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 0.5rem;
+}
+
+.auto-grid-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Interactive draggable CAE panel splitters */
+.pane-splitter-v {
+  width: 6px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  position: relative;
+  z-index: 25;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+.pane-splitter-v::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  background: var(--border-subtle);
+  transition: background-color 120ms ease, width 120ms ease;
+}
+.pane-splitter-v:hover::after,
+.pane-splitter-v.dragging::after {
+  left: 1px;
+  width: 4px;
+  background: var(--accent-cyan);
+}
+
+.pane-splitter-h {
+  height: 6px;
+  flex-shrink: 0;
+  cursor: row-resize;
+  position: relative;
+  z-index: 25;
+  background: var(--bg-panel);
+}
+.pane-splitter-h::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 2px;
+  background: var(--border-subtle);
+  transition: background-color 120ms ease;
+}
+.pane-splitter-h:hover::after,
+.pane-splitter-h.dragging::after {
+  top: 1px;
+  height: 4px;
+  background: var(--accent-cyan);
+}

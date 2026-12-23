@@ -1,0 +1,120 @@
+{
+  "solver": "Ansys Fluent 2026 R1 (3D Poly-Hexcore MRF [full_mrf] k-omega SST, Native GPU)",
+  "mrf_mode": "full_mrf",
+  "gpu_active": true,
+  "gpu_hardware": {
+    "available": true,
+    "count": 1,
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_mib": 8151,
+    "driver": "621.40",
+    "label": "NVIDIA GeForce RTX 5070 Laptop GPU (8151 MiB VRAM, driver 621.40)",
+    "devices": [
+      {
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_mib": 8151,
+        "driver": "621.40"
+      }
+    ]
+  },
+  "domain": {
+    "domain_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\rans_openwater\\openwater_full_mrf_domain.step",
+    "domain_pmdb": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\rans_openwater\\openwater_full_mrf_domain.pmdb",
+    "domain_stl": null,
+    "mode": "full_mrf",
+    "x_inlet_m": 1.1484880230154735,
+    "x_outlet_m": 2.319388023015473,
+    "R_outer_m": 0.45535,
+    "R_mrf_m": 0.10173444627627662,
+    "brep_valid": true,
+    "xcaf_named_selections": {
+      "outer_slip": 1,
+      "inflow": 1,
+      "outflow": 1,
+      "mrf_interface": 6,
+      "rotor_wall": 25
+    },
+    "stl_zone_facets": {}
+  },
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\rans_openwater\\openwater_propeller.msh.h5",
+  "case_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\rans_openwater\\openwater_final.cas.h5",
+  "scene_npz": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\rans_openwater\\openwater_mrf_scene.npz",
+  "mesh_cells": 313920,
+  "min_orthogonal_quality": 0.0,
+  "J_design": 0.93333,
+  "sigma_n": 90.0173,
+  "T_rans_N": 8.1119,
+  "Q_rans_Nm": 0.24745,
+  "P_D_rans_W": 17.774,
+  "P_D_rans_kW": 0.01777,
+  "KT_rans": 0.2112,
+  "KQ_rans": 0.04952,
+  "10KQ_rans": 0.4952,
+  "eta_0_rans": 0.6335,
+  "KT_bem_vs_rans_pct": -12.93,
+  "10KQ_bem_vs_rans_pct": -5.55,
+  "operating_points": [
+    {
+      "J": 0.672,
+      "V_A_ms": 0.99944,
+      "iterations": 350,
+      "T_N": 12.37,
+      "Q_Nm": 0.32261,
+      "KT": 0.32206,
+      "KQ": 0.06456,
+      "10KQ": 0.6456,
+      "eta_0": 0.5335,
+      "KT_bem": 0.44406,
+      "10KQ_bem": 0.85078,
+      "is_design": false
+    },
+    {
+      "J": 0.93333,
+      "V_A_ms": 1.38811,
+      "iterations": 350,
+      "T_N": 8.1119,
+      "Q_Nm": 0.24745,
+      "KT": 0.2112,
+      "KQ": 0.04952,
+      "10KQ": 0.4952,
+      "eta_0": 0.6335,
+      "KT_bem": 0.28247,
+      "10KQ_bem": 0.63139,
+      "is_design": true
+    },
+    {
+      "J": 1.13866,
+      "V_A_ms": 1.69348,
+      "iterations": 262,
+      "T_N": 4.4289,
+      "Q_Nm": 0.17381,
+      "KT": 0.11531,
+      "KQ": 0.034784,
+      "10KQ": 0.34784,
+      "eta_0": 0.6008,
+      "KT_bem": 0.13987,
+      "10KQ_bem": 0.39368,
+      "is_design": false
+    }
+  ],
+  "cavitation": {
+    "enabled": false
+  },
+  "viscous_pitch_trim": {
+    "KT_cfd": 0.21119841302591605,
+    "KT_target": 0.22000000000000008,
+    "relative_error": 0.04000721351856378,
+    "delta_P_D_07": 0.020003606759281898,
+    "delta_phi_deg": 0.3869622214468372
+  },
+  "open_water_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\open_water_cfd.csv",
+  "viscous_trimmed_running_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_running.step",
+  "viscous_trimmed_running_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_running.igs",
+  "viscous_trimmed_brep_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_brep.usdc",
+  "viscous_trimmed_brep_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_brep.usda",
+  "viscous_trimmed_stern_assembly_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_stern_assembly.usdc",
+  "viscous_trimmed_stern_assembly_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_stern_assembly.usda",
+  "viscous_trimmed_unloaded_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_unloaded.step",
+  "viscous_trimmed_unloaded_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_unloaded.igs",
+  "viscous_trimmed_cmm_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_e2e_bare_vof\\blade_design\\propeller_viscous_trimmed_cmm_inspection.csv"
+}

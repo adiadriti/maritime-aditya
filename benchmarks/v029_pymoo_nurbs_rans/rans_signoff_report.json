@@ -1,0 +1,72 @@
+{
+  "solver": "Ansys Fluent 2026 R1 (3D Poly-Hexcore MRF k-omega SST, Native GPU)",
+  "gpu_active": true,
+  "gpu_hardware": {
+    "available": true,
+    "count": 1,
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_mib": 8151,
+    "driver": "621.40",
+    "label": "NVIDIA GeForce RTX 5070 Laptop GPU (8151 MiB VRAM, driver 621.40)",
+    "devices": [
+      {
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_mib": 8151,
+        "driver": "621.40"
+      }
+    ]
+  },
+  "domain": {
+    "domain_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.step",
+    "domain_pmdb": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.pmdb",
+    "domain_stl": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.stl",
+    "mode": "single_mrf",
+    "x_inlet_m": -12.6,
+    "x_outlet_m": 25.2,
+    "R_outer_m": 14.4,
+    "R_mrf_m": 2.7878500872321785,
+    "brep_valid": true,
+    "xcaf_named_selections": {
+      "outer_slip": 1,
+      "inflow": 1,
+      "outflow": 1,
+      "rotor_wall": 24
+    },
+    "stl_zone_facets": {
+      "outer_slip": 252,
+      "inflow": 124,
+      "outflow": 124,
+      "rotor_wall": 62426
+    }
+  },
+  "mesh_cells": 400107,
+  "min_orthogonal_quality": 0.0,
+  "J_design": 0.78062,
+  "sigma_n": 5.261,
+  "T_rans_N": 186653.18,
+  "Q_rans_Nm": 133307.63,
+  "P_D_rans_kW": 1698.91,
+  "KT_rans": 0.2633,
+  "10KQ_rans": 0.52236,
+  "eta_0_rans": 0.6262,
+  "KT_bem_vs_rans_pct": -7.1,
+  "10KQ_bem_vs_rans_pct": -4.31,
+  "cavitation": {
+    "enabled": false
+  },
+  "viscous_pitch_trim": {
+    "KT_cfd": 0.2632999499423673,
+    "KT_target": 0.29623385016668324,
+    "relative_error": 0.11117534409313758,
+    "delta_P_D_07": 0.07484977323708175,
+    "delta_phi_deg": 1.4247584445643693
+  },
+  "open_water_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\open_water_cfd.csv",
+  "viscous_trimmed_running_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_running.step",
+  "viscous_trimmed_running_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_running.igs",
+  "viscous_trimmed_brep_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_brep.usdc",
+  "viscous_trimmed_brep_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_brep.usda",
+  "viscous_trimmed_unloaded_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_unloaded.step",
+  "viscous_trimmed_unloaded_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_unloaded.igs",
+  "viscous_trimmed_cmm_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_cmm_inspection.csv"
+}

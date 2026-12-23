@@ -1,0 +1,145 @@
+{
+  "iterations": 400,
+  "report_names": [
+    "cd_drag",
+    "rt_drag_force",
+    "cz_vertical",
+    "cm_pitch",
+    "cy_side",
+    "cmx_roll",
+    "cmz_yaw",
+    "cf_friction",
+    "rv_viscous_drag",
+    "rp_pressure_drag",
+    "yplus_avg",
+    "yplus_max",
+    "yplus_min",
+    "v_max"
+  ],
+  "zones": {
+    "inflow": [
+      "inflow",
+      "inflow.1"
+    ],
+    "outflow": [
+      "outflow",
+      "outflow.1"
+    ],
+    "ship": [
+      "ship",
+      "ship.1"
+    ],
+    "interface": [
+      "interface"
+    ],
+    "symmetry": [
+      "bottom",
+      "side",
+      "side.1",
+      "top"
+    ],
+    "moving_walls": [],
+    "all": {
+      "pressure_inlet": [
+        "inflow",
+        "inflow.1"
+      ],
+      "pressure_outlet": [
+        "outflow",
+        "outflow.1"
+      ],
+      "wall": [
+        "ship.1",
+        "ship"
+      ],
+      "symmetry": [
+        "side",
+        "side.1",
+        "top",
+        "bottom"
+      ],
+      "interior": [
+        "interface"
+      ],
+      "velocity_inlet": [],
+      "outflow": [],
+      "pressure_far_field": []
+    },
+    "types": {
+      "bottom": "symmetry",
+      "inflow": "pressure-inlet",
+      "inflow.1": "pressure-inlet",
+      "interface": "internal",
+      "outflow": "pressure-outlet",
+      "outflow.1": "pressure-outlet",
+      "ship": "wall",
+      "ship.1": "wall",
+      "side": "symmetry",
+      "side.1": "symmetry",
+      "top": "symmetry"
+    },
+    "fluid": [
+      "fluid_water",
+      "fluid_air"
+    ]
+  },
+  "log": [
+    "400 iterations more (iteration 1525 in all) in 2320 s; numerical: max residual 1.31e-01 (continuity) vs 1e-03 \u00b7 engineering: cd_drag band 0.63 % (tol 0.5 %, window 200)",
+    "case+data written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\selfprop\\wigley_converged_selfprop_selfprop.cas.h5"
+  ],
+  "adaption": {},
+  "report_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\selfprop\\coefficients_from_1125.out",
+  "cell_count": 1306473,
+  "iterations_run": 400,
+  "iterations_total": 1525,
+  "stopped": null,
+  "convergence": {
+    "numerical": {
+      "converged": false,
+      "iteration": null,
+      "target": 0.001,
+      "residual_max": 0.13138,
+      "worst_equation": "continuity",
+      "equations": [
+        "continuity",
+        "x-velocity",
+        "y-velocity",
+        "z-velocity",
+        "k",
+        "omega",
+        "vf-water"
+      ],
+      "min_iterations": 450,
+      "first_reached": null
+    },
+    "engineering": {
+      "converged": false,
+      "iteration": null,
+      "quantity": "cd_drag",
+      "window": 200,
+      "tolerance_pct": 0.5,
+      "band_pct": 0.6324563089719014,
+      "drift_pct": 0.035995345690946645,
+      "trend_pct": 0.12439488602284288,
+      "mean": 0.00463273108108108,
+      "samples": 401,
+      "min_iterations": 450,
+      "window_used": 222,
+      "period": 110.68683565733213,
+      "u_i_pct": 0.3162281544859507,
+      "first_reached": null
+    },
+    "stop_on": "none",
+    "should_stop": false,
+    "iteration": 1550,
+    "summary": "numerical: max residual 1.31e-01 (continuity) vs 1e-03 \u00b7 engineering: cd_drag band 0.63 % (tol 0.5 %, window 200)",
+    "narrative": [
+      "The largest residual is continuity at 1.3e-01, 131.4 times the 0.001 target; it is falling (0.39 decades per 1000 iterations over the last 200), which would reach the target in about 5,500 more iterations.",
+      "The drag coefficient varies by 0.63 % over the last 222 iterations (0.5 % allowed), so the steady-drag check is not yet held. Its mean over the window is 0.0046327.",
+      "The drag coefficient oscillates with a period of about 110 iterations, longer than half the 200-iteration window, so the check looks at two periods (222 iterations).",
+      "Iterative uncertainty of the drag coefficient: about \u00b10.32 % (half its range over the last 222 iterations).",
+      "The stop policy is 'none': the solve runs the configured number of iterations whatever the checks say."
+    ]
+  },
+  "case_data_final": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\selfprop\\wigley_converged_selfprop_selfprop.cas.h5"
+}

@@ -1,0 +1,535 @@
+{
+  "benchmark_id": "dtmb_p4119_rans",
+  "title": "DTMB Propeller 4119 Open-Water 3D MRF RANS",
+  "reference": "Jessup (1989) DTNSRDC Report / Koyama (1993) 20th ITTC Surface Panel & RANS Workshop",
+  "solver_version": "Ansys Fluent 2026 R1 (v26.1.0, Native GPU RTX 5070, Double Precision, Coupled Pseudo-Transient MRF k-omega SST)",
+  "gpu_active": true,
+  "geometry": {
+    "Z": 3,
+    "D_m": 0.3048,
+    "hub_ratio": 0.2,
+    "P_D_07": 1.084,
+    "AE_A0": 0.6009,
+    "shaft_rps": 10.0,
+    "shaft_rpm": 600.0,
+    "Re_07R_design": 1002408.3,
+    "rotor_step": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\dtmb_p4119_rotor_hydro.step",
+    "domain_step": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\openwater_mrf_domain.step",
+    "domain_pmdb": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\dtmb_p4119_domain.pmdb",
+    "named_selections": {
+      "blade_wall": 12,
+      "hub_wall": 1,
+      "inflow": 1,
+      "mrf_interface": 6,
+      "outer_slip": 1,
+      "outflow": 1
+    },
+    "cad_exports": {
+      "propeller_fields.vtp": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_fields.vtp",
+      "propeller_manufacturing_unloaded.step": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_manufacturing_unloaded.step",
+      "propeller_mesh.stl": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_mesh.stl",
+      "propeller_offsets_ittc.csv": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_offsets_ittc.csv",
+      "propeller_offsets_ittc.json": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_offsets_ittc.json",
+      "propeller_offsets_ittc.xlsx": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_offsets_ittc.xlsx",
+      "propeller_periodic_sector.step": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_periodic_sector.step",
+      "propeller_running_solid.step": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\cad\\propeller_running_solid.step"
+    }
+  },
+  "mesh": {
+    "type": "Poly-Hexcore Watertight Geometry with Conformal Share-Topology MRF",
+    "cell_count": 637216,
+    "min_orthogonal_quality": 0.0153,
+    "prism_layers": 8,
+    "first_height_m": 4.944495724840336e-06,
+    "mesh_file": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\dtmb_p4119.msh.h5",
+    "mesh_wall_time_s": 258.5
+  },
+  "solve_wall_time_s": 793.15,
+  "total_wall_time_s": 850.13,
+  "total_iterations": 880,
+  "operating_points": [
+    {
+      "J": 0.5,
+      "V_A_ms": 1.524,
+      "iterations": 320,
+      "wall_time_s": 205.97,
+      "T_blades_N": 248.7,
+      "T_rotor_with_hub_N": 243.032,
+      "Q_blades_Nm": 12.2002,
+      "yplus_blades_mean": 0.603,
+      "KT_cfd": 0.28867,
+      "KT_efd": 0.285,
+      "KT_err_pct": 1.29,
+      "KT_diff": 0.00367,
+      "10KQ_cfd": 0.4646,
+      "10KQ_efd": 0.477,
+      "10KQ_err_pct": -2.6,
+      "eta_0_cfd": 0.4944,
+      "eta_0_efd": 0.4755,
+      "eta_0_err_pct": 3.99
+    },
+    {
+      "J": 0.833,
+      "V_A_ms": 2.53898,
+      "iterations": 280,
+      "wall_time_s": 270.01,
+      "T_blades_N": 123.601,
+      "T_rotor_with_hub_N": 122.224,
+      "Q_blades_Nm": 7.1232,
+      "yplus_blades_mean": 0.631,
+      "KT_cfd": 0.14346,
+      "KT_efd": 0.146,
+      "KT_err_pct": -1.74,
+      "KT_diff": -0.00254,
+      "10KQ_cfd": 0.27126,
+      "10KQ_efd": 0.28,
+      "10KQ_err_pct": -3.12,
+      "eta_0_cfd": 0.7012,
+      "eta_0_efd": 0.6913,
+      "eta_0_err_pct": 1.43
+    },
+    {
+      "J": 1.1,
+      "V_A_ms": 3.3528,
+      "iterations": 280,
+      "wall_time_s": 317.17,
+      "T_blades_N": 21.004,
+      "T_rotor_with_hub_N": 19.723,
+      "Q_blades_Nm": 2.2641,
+      "yplus_blades_mean": 0.648,
+      "KT_cfd": 0.02438,
+      "KT_efd": 0.034,
+      "KT_err_pct": -28.29,
+      "KT_diff": -0.00962,
+      "10KQ_cfd": 0.08622,
+      "10KQ_efd": 0.106,
+      "10KQ_err_pct": -18.66,
+      "eta_0_cfd": 0.495,
+      "eta_0_efd": 0.5615,
+      "eta_0_err_pct": -11.84
+    }
+  ],
+  "convergence_history": {
+    "0.500": [
+      {
+        "iter": 20,
+        "T_blades_N": 282.5282769256514,
+        "Q_blades_Nm": 13.47673494909868,
+        "T_all_N": 285.3219542942036,
+        "KT": 0.32793253377818304,
+        "10KQ": 0.5132066889621802,
+        "yplus": 0.6403457204948807
+      },
+      {
+        "iter": 40,
+        "T_blades_N": 260.552107020491,
+        "Q_blades_Nm": 12.57123779039062,
+        "T_all_N": 259.8508132571772,
+        "KT": 0.30242464069873887,
+        "10KQ": 0.47872450908401143,
+        "yplus": 0.5932609603007502
+      },
+      {
+        "iter": 60,
+        "T_blades_N": 248.5359405537725,
+        "Q_blades_Nm": 12.19163740782004,
+        "T_all_N": 244.8974542593272,
+        "KT": 0.28847739280337725,
+        "10KQ": 0.464268970987905,
+        "yplus": 0.6032631642234977
+      },
+      {
+        "iter": 80,
+        "T_blades_N": 248.0895420445721,
+        "Q_blades_Nm": 12.17640458644202,
+        "T_all_N": 242.7705961512241,
+        "KT": 0.28795925495257585,
+        "10KQ": 0.46368889088300624,
+        "yplus": 0.602872801503248
+      },
+      {
+        "iter": 100,
+        "T_blades_N": 248.1221095939545,
+        "Q_blades_Nm": 12.18087004472286,
+        "T_all_N": 242.5005286665884,
+        "KT": 0.2879970563333938,
+        "10KQ": 0.4638589397166195,
+        "yplus": 0.6042926084058579
+      },
+      {
+        "iter": 120,
+        "T_blades_N": 248.3727599714085,
+        "Q_blades_Nm": 12.18868453322025,
+        "T_all_N": 242.7248575359728,
+        "KT": 0.2882879879677965,
+        "10KQ": 0.4641565227575286,
+        "yplus": 0.6030582082698297
+      },
+      {
+        "iter": 140,
+        "T_blades_N": 248.5480954705792,
+        "Q_blades_Nm": 12.19567334594222,
+        "T_all_N": 242.8862109445585,
+        "KT": 0.28849150109975613,
+        "10KQ": 0.46442266329159454,
+        "yplus": 0.6033606657603848
+      },
+      {
+        "iter": 160,
+        "T_blades_N": 248.6430736391295,
+        "Q_blades_Nm": 12.20037012132054,
+        "T_all_N": 242.9752924499139,
+        "KT": 0.2886017429198148,
+        "10KQ": 0.4646015208969278,
+        "yplus": 0.6035539989605607
+      },
+      {
+        "iter": 180,
+        "T_blades_N": 248.6855246260046,
+        "Q_blades_Nm": 12.2008711260006,
+        "T_all_N": 243.0169113652545,
+        "KT": 0.2886510160751917,
+        "10KQ": 0.4646205996243777,
+        "yplus": 0.6029990764883534
+      },
+      {
+        "iter": 200,
+        "T_blades_N": 248.693662822444,
+        "Q_blades_Nm": 12.20045609437633,
+        "T_all_N": 243.0243421092879,
+        "KT": 0.2886604621363357,
+        "10KQ": 0.4646047948314133,
+        "yplus": 0.6026939616920579
+      },
+      {
+        "iter": 220,
+        "T_blades_N": 248.696021774516,
+        "Q_blades_Nm": 12.20018174814445,
+        "T_all_N": 243.0265638126554,
+        "KT": 0.2886632001883936,
+        "10KQ": 0.46459434746995487,
+        "yplus": 0.6025493174072536
+      },
+      {
+        "iter": 240,
+        "T_blades_N": 248.6942676317849,
+        "Q_blades_Nm": 12.20005637116346,
+        "T_all_N": 243.0256358471144,
+        "KT": 0.2886611641427394,
+        "10KQ": 0.46458957299709275,
+        "yplus": 0.6025322747690636
+      },
+      {
+        "iter": 260,
+        "T_blades_N": 248.6996890900517,
+        "Q_blades_Nm": 12.20022942256234,
+        "T_all_N": 243.0316088120744,
+        "KT": 0.288667456867013,
+        "10KQ": 0.4645961629564393,
+        "yplus": 0.6025127337347042
+      },
+      {
+        "iter": 280,
+        "T_blades_N": 248.6984167110989,
+        "Q_blades_Nm": 12.2001085318163,
+        "T_all_N": 243.0304039659091,
+        "KT": 0.2886659800079232,
+        "10KQ": 0.46459155932360563,
+        "yplus": 0.6024965418243888
+      },
+      {
+        "iter": 300,
+        "T_blades_N": 248.7010638751774,
+        "Q_blades_Nm": 12.20028263458129,
+        "T_all_N": 243.0330716770832,
+        "KT": 0.2886690525896592,
+        "10KQ": 0.46459818931995844,
+        "yplus": 0.6025106651362591
+      },
+      {
+        "iter": 320,
+        "T_blades_N": 248.6995491764055,
+        "Q_blades_Nm": 12.20027625854723,
+        "T_all_N": 243.0315594461818,
+        "KT": 0.2886672944682719,
+        "10KQ": 0.4645979465146097,
+        "yplus": 0.6025242838690478
+      }
+    ],
+    "0.833": [
+      {
+        "iter": 20,
+        "T_blades_N": 100.0394043839884,
+        "Q_blades_Nm": 5.922494758018708,
+        "T_all_N": 96.773387544112,
+        "KT": 0.11611643165167032,
+        "10KQ": 0.22553414730189736,
+        "yplus": 0.5381874585988956
+      },
+      {
+        "iter": 30,
+        "T_blades_N": 120.5645767649117,
+        "Q_blades_Nm": 6.876544509690679,
+        "T_all_N": 121.1671182096837,
+        "KT": 0.13994014182451586,
+        "10KQ": 0.26186525539373595,
+        "yplus": 0.600443931384419
+      },
+      {
+        "iter": 50,
+        "T_blades_N": 122.6661928821671,
+        "Q_blades_Nm": 7.07895631578125,
+        "T_all_N": 121.3495900606215,
+        "KT": 0.14237950225193952,
+        "10KQ": 0.2695732865454166,
+        "yplus": 0.6294531324877006
+      },
+      {
+        "iter": 70,
+        "T_blades_N": 123.7471266391132,
+        "Q_blades_Nm": 7.12967742116474,
+        "T_all_N": 122.365645557524,
+        "KT": 0.1436341495729756,
+        "10KQ": 0.27150479374301895,
+        "yplus": 0.6316504927527445
+      },
+      {
+        "iter": 90,
+        "T_blades_N": 123.6380179496178,
+        "Q_blades_Nm": 7.127313132187687,
+        "T_all_N": 122.2533163874406,
+        "KT": 0.14350750635908993,
+        "10KQ": 0.27141475940441645,
+        "yplus": 0.6326295185487171
+      },
+      {
+        "iter": 110,
+        "T_blades_N": 123.5943471984952,
+        "Q_blades_Nm": 7.123120650973177,
+        "T_all_N": 122.2120978234767,
+        "KT": 0.1434568174148771,
+        "10KQ": 0.27125510579315515,
+        "yplus": 0.6314806650722674
+      },
+      {
+        "iter": 130,
+        "T_blades_N": 123.5994849756399,
+        "Q_blades_Nm": 7.123405676822935,
+        "T_all_N": 122.2207196640654,
+        "KT": 0.14346278086850156,
+        "10KQ": 0.2712659598444647,
+        "yplus": 0.6315034111425422
+      },
+      {
+        "iter": 150,
+        "T_blades_N": 123.6005464202684,
+        "Q_blades_Nm": 7.123479998374298,
+        "T_all_N": 122.2223503832439,
+        "KT": 0.14346401289465582,
+        "10KQ": 0.27126879007874904,
+        "yplus": 0.6315069168637761
+      },
+      {
+        "iter": 170,
+        "T_blades_N": 123.5998743136821,
+        "Q_blades_Nm": 7.123165929514769,
+        "T_all_N": 122.2220716949562,
+        "KT": 0.14346323277587192,
+        "10KQ": 0.2712568300424262,
+        "yplus": 0.6314231158439115
+      },
+      {
+        "iter": 190,
+        "T_blades_N": 123.6007564577431,
+        "Q_blades_Nm": 7.123041281440676,
+        "T_all_N": 122.2231510841297,
+        "KT": 0.14346425668661186,
+        "10KQ": 0.2712520833270212,
+        "yplus": 0.6313351541863638
+      },
+      {
+        "iter": 210,
+        "T_blades_N": 123.6010854710155,
+        "Q_blades_Nm": 7.122975477928028,
+        "T_all_N": 122.2236790242352,
+        "KT": 0.14346463857460282,
+        "10KQ": 0.27124957746762907,
+        "yplus": 0.6313042767916953
+      },
+      {
+        "iter": 220,
+        "T_blades_N": 123.6011300087007,
+        "Q_blades_Nm": 7.123016398888582,
+        "T_all_N": 122.2236222808887,
+        "KT": 0.14346469026980344,
+        "10KQ": 0.2712511357761329,
+        "yplus": 0.6313176904433868
+      },
+      {
+        "iter": 240,
+        "T_blades_N": 123.6021269039764,
+        "Q_blades_Nm": 7.123255212571918,
+        "T_all_N": 122.2244194927835,
+        "KT": 0.14346584737307547,
+        "10KQ": 0.2712602300248635,
+        "yplus": 0.6314105370716342
+      },
+      {
+        "iter": 260,
+        "T_blades_N": 123.6008260785856,
+        "Q_blades_Nm": 7.123182180084031,
+        "T_all_N": 122.2232144759444,
+        "KT": 0.1434643374960074,
+        "10KQ": 0.2712574488793237,
+        "yplus": 0.6314079287739667
+      },
+      {
+        "iter": 280,
+        "T_blades_N": 123.6006827568237,
+        "Q_blades_Nm": 7.123187951926452,
+        "T_all_N": 122.2231528777156,
+        "KT": 0.1434641711414427,
+        "10KQ": 0.2712576686764889,
+        "yplus": 0.6314155861416999
+      }
+    ],
+    "1.100": [
+      {
+        "iter": 20,
+        "T_blades_N": 10.1980020968719,
+        "Q_blades_Nm": 1.451464516642588,
+        "T_all_N": 9.683905571888477,
+        "KT": 0.011836891880321351,
+        "10KQ": 0.055273128212857875,
+        "yplus": 0.5665475785527493
+      },
+      {
+        "iter": 30,
+        "T_blades_N": 21.72771618712322,
+        "Q_blades_Nm": 2.15094465986349,
+        "T_all_N": 21.95746063015621,
+        "KT": 0.025219511122886982,
+        "10KQ": 0.08190998718894088,
+        "yplus": 0.6267110977959616
+      },
+      {
+        "iter": 50,
+        "T_blades_N": 20.45355259806154,
+        "Q_blades_Nm": 2.231717873112216,
+        "T_all_N": 19.16632099231259,
+        "KT": 0.023740580593328495,
+        "10KQ": 0.08498590680038853,
+        "yplus": 0.646673878402414
+      },
+      {
+        "iter": 70,
+        "T_blades_N": 20.96667148690715,
+        "Q_blades_Nm": 2.265765519982772,
+        "T_all_N": 19.65845876733811,
+        "KT": 0.024336161252296897,
+        "10KQ": 0.08628247308171622,
+        "yplus": 0.6495414977155454
+      },
+      {
+        "iter": 90,
+        "T_blades_N": 21.01725409847147,
+        "Q_blades_Nm": 2.264911211763607,
+        "T_all_N": 19.72612248192897,
+        "KT": 0.024394872840941776,
+        "10KQ": 0.08624994022459863,
+        "yplus": 0.6479867881888496
+      },
+      {
+        "iter": 110,
+        "T_blades_N": 21.003356047406,
+        "Q_blades_Nm": 2.264186417175722,
+        "T_all_N": 19.71963039987735,
+        "KT": 0.024378741276519015,
+        "10KQ": 0.0862223393678606,
+        "yplus": 0.647997732039189
+      },
+      {
+        "iter": 130,
+        "T_blades_N": 21.01318497058516,
+        "Q_blades_Nm": 2.264344087259529,
+        "T_all_N": 19.73144902371779,
+        "KT": 0.024390149775935524,
+        "10KQ": 0.08622834359232333,
+        "yplus": 0.6479142822607351
+      },
+      {
+        "iter": 150,
+        "T_blades_N": 21.00667407303401,
+        "Q_blades_Nm": 2.264373489556479,
+        "T_all_N": 19.72538174298259,
+        "KT": 0.024382592531916082,
+        "10KQ": 0.08622946325932891,
+        "yplus": 0.6480815522108676
+      },
+      {
+        "iter": 170,
+        "T_blades_N": 21.0054265618658,
+        "Q_blades_Nm": 2.264183521448687,
+        "T_all_N": 19.72421599605222,
+        "KT": 0.024381144537036565,
+        "10KQ": 0.08622222909586302,
+        "yplus": 0.6479924350082155
+      },
+      {
+        "iter": 190,
+        "T_blades_N": 21.00490005413264,
+        "Q_blades_Nm": 2.264131345465045,
+        "T_all_N": 19.7240269686217,
+        "KT": 0.024380533415852987,
+        "10KQ": 0.08622024218553873,
+        "yplus": 0.6479814109490855
+      },
+      {
+        "iter": 210,
+        "T_blades_N": 21.00496903812088,
+        "Q_blades_Nm": 2.26415278412026,
+        "T_all_N": 19.72405560058288,
+        "KT": 0.024380613486047375,
+        "10KQ": 0.08622105858960841,
+        "yplus": 0.6479886665077369
+      },
+      {
+        "iter": 220,
+        "T_blades_N": 21.00658974251125,
+        "Q_blades_Nm": 2.264245446231455,
+        "T_all_N": 19.72562219693598,
+        "KT": 0.02438249464889246,
+        "10KQ": 0.08622458724958862,
+        "yplus": 0.6479915919649061
+      },
+      {
+        "iter": 240,
+        "T_blades_N": 21.00439987829122,
+        "Q_blades_Nm": 2.264124432028913,
+        "T_all_N": 19.72351751358256,
+        "KT": 0.024379952858279083,
+        "10KQ": 0.0862199789154158,
+        "yplus": 0.6479820533866162
+      },
+      {
+        "iter": 260,
+        "T_blades_N": 21.00413444558814,
+        "Q_blades_Nm": 2.264123256031179,
+        "T_all_N": 19.72314387392152,
+        "KT": 0.02437964476869663,
+        "10KQ": 0.08621993413232067,
+        "yplus": 0.647987509264552
+      },
+      {
+        "iter": 280,
+        "T_blades_N": 21.00414067829686,
+        "Q_blades_Nm": 2.26412889248712,
+        "T_all_N": 19.72313268965458,
+        "KT": 0.02437965200304494,
+        "10KQ": 0.08622014877384192,
+        "yplus": 0.6479904562200721
+      }
+    ]
+  },
+  "open_water_csv": "c:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\dtmb_p4119_rans\\open_water_cfd.csv"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "inputs": "19daf55e8e723e411b83669c8c4a56815ab2dfd0c449bbf57c9e2bc3e935df41",
+  "outputs": {
+    "resistance_results.json": "c389aede3b1a01e6d27bf2b9f64742d18f5784b7dbd31c2be10ee5bb070fc681",
+    "powering.json": "8f878692e75765056950a270104a52cf035f737f538b6e295e1307393163189d"
+  },
+  "stages": [
+    "hydro",
+    "check",
+    "geometry",
+    "mesh",
+    "solve",
+    "post",
+    "report"
+  ],
+  "iterations_override": 120
+}

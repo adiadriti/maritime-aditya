@@ -1,0 +1,296 @@
+{
+  "study": "DTMB P4119 structured",
+  "J": 1.1,
+  "iteration": 1800,
+  "inlet_m_s": 3.3527999999999993,
+  "basis": "Full rotor. Positive +X force on water, -X shaft moment and outward flux.",
+  "seam": "Master mass flux with opposite sign on the matched periodic shadow.",
+  "limitations": "Partial steady control volume. Unresolved contributions include boundary diffusion, iteration residuals and discretization. The differences do not bound thrust or torque error.",
+  "levels": [
+    {
+      "level": "coarse",
+      "cells": 459931,
+      "grid_sha256": "cb0c1e6f174ffca819934befd9fe7447ed559dc323c1af5e736ad3f1f93ddb7f",
+      "case_sha256": "558369f0dde840f949c3959489c3efc5e52f024c1064d89bc428f0593eb7cd9d",
+      "data_sha256": "deae2f13472e9e42949c00135e5b7e5955adc90ad3ff0fb60eb4144b44d75229",
+      "history_sha256": "a19c5a936d123f61fe5fbba92dcd2911b97a6f16bc1c7c47e15d0ea4d3febbca",
+      "reference_N": 29.292492894193025,
+      "blade_N": 23.80838292657759,
+      "hub_N": -1.99708120766888,
+      "blade_deficit_N": 5.484109967615435,
+      "zones": {
+        "blade_wall": {
+          "area_x_m2": 9.597309128406978e-09,
+          "area_moment_m3": -1.0158113195107598e-08,
+          "pressure_N": 25.932246602867323,
+          "shear_N": -2.1238636762896532,
+          "moment_Nm": 2.5260658267613105
+        },
+        "hub_wall": {
+          "area_x_m2": -9.597309128935526e-09,
+          "area_moment_m3": -9.47137973256629e-10,
+          "pressure_N": -1.2728671171597643,
+          "shear_N": -0.7242140905091126,
+          "moment_Nm": 0.01020029024845472
+        },
+        "inflow": {
+          "area_x_m2": 7.294066976111649,
+          "area_moment_m3": 1.081902595869183e-18,
+          "pressure_N": -21.674950745804818,
+          "shear_N": 0.0,
+          "moment_Nm": -3.2923345500944184e-18,
+          "mass_kg_s": -24411.52777154362,
+          "convection_N": -81846.97031243145,
+          "excess_N": -1.0840896079297668e-11,
+          "angular_Nm": 0.0
+        },
+        "outflow": {
+          "area_x_m2": -7.294066976111649,
+          "area_moment_m3": 1.7390514642959263e-18,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 0.0,
+          "mass_kg_s": 24411.527783858684,
+          "convection_N": 81847.08195437054,
+          "excess_N": 0.11160064912670888,
+          "angular_Nm": 5.138311722900593
+        },
+        "outer_slip": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": -3.181862325701834e-16,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 3.373341637457944e-12
+        },
+        "periodic_minus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": 12.74234382957517,
+          "pressure_N": -3.253002756230358e-11,
+          "shear_N": 0.0,
+          "moment_Nm": -13.121526882100925
+        },
+        "periodic_plus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": -12.742343829575173,
+          "pressure_N": -3.253002756230356e-11,
+          "shear_N": 0.0,
+          "moment_Nm": 13.121526882100925
+        }
+      },
+      "periodic": {
+        "pairs": 7210,
+        "max_separation_m": 3.3673085174432427e-12,
+        "max_pressure_delta_Pa": 0.0,
+        "max_axial_delta_m_s": 2.961716982774476e-09,
+        "max_angular_delta_m2_s": 6.576762876363425e-10,
+        "convection_N": -6.334442109247623e-10,
+        "angular_Nm": -2.8939987719315526e-10
+      },
+      "sums": {
+        "wall_N": 21.811301718908794,
+        "external_pressure_N": -21.67495074586988,
+        "convection_N": 0.11164193845572365,
+        "moment_per_Pa_Nm": -1.1105255036443183e-08,
+        "imbalance_kg_s": 1.2315063941059634e-05,
+        "continuity_N": 4.1289946381584736e-05,
+        "excess_N": 0.11160064848242376,
+        "axial_difference_N": 0.024709034583191763,
+        "excess_difference_N": 0.02475032455649165,
+        "wall_moment_Nm": 2.5362661170097653,
+        "external_moment_Nm": 3.3733383451233936e-12,
+        "angular_Nm": 5.138311722611193,
+        "angular_difference_Nm": -2.6020456055980543
+      }
+    },
+    {
+      "level": "medium",
+      "cells": 688136,
+      "grid_sha256": "2ae1e3acc561eef30969eb6e7e2386be6c60cb41787187f77bcdd297d3bf9e35",
+      "case_sha256": "2f89e987b7edd49df2b3db7771ea17f973b4da92374f677b56f4fd8c504d3d1f",
+      "data_sha256": "3ce7e6dea030703996f7f1cb0c1d822cc5aa15258da5e6cc7664be4b3121239e",
+      "history_sha256": "f57e15be14b8862a05e651f90566dd7c2eeeb0623b200cda7eb628fab395e287",
+      "reference_N": 29.292492894193025,
+      "blade_N": 24.601284839114673,
+      "hub_N": -1.836121253987339,
+      "blade_deficit_N": 4.691208055078352,
+      "zones": {
+        "blade_wall": {
+          "area_x_m2": 1.0485416336542897e-08,
+          "area_moment_m3": -4.69703449930154e-09,
+          "pressure_N": 26.74492392316059,
+          "shear_N": -2.143639084046024,
+          "moment_Nm": 2.584301298145105
+        },
+        "hub_wall": {
+          "area_x_m2": -1.0485416336962178e-08,
+          "area_moment_m3": -6.226388813423249e-10,
+          "pressure_N": -1.1786451660148094,
+          "shear_N": -0.657476087972531,
+          "moment_Nm": 0.009247151584456211
+        },
+        "inflow": {
+          "area_x_m2": 7.294688807572669,
+          "area_moment_m3": 2.4940234402867636e-18,
+          "pressure_N": -22.547550682650225,
+          "shear_N": 0.0,
+          "moment_Nm": -8.563253165295371e-18,
+          "mass_kg_s": -24413.608895288384,
+          "convection_N": -81853.94790412288,
+          "excess_N": -1.0841820283897077e-11,
+          "angular_Nm": 0.0
+        },
+        "outflow": {
+          "area_x_m2": -7.294688807572669,
+          "area_moment_m3": 5.538001859433319e-18,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 0.0,
+          "mass_kg_s": 24413.608912736905,
+          "convection_N": 81854.1167174118,
+          "excess_N": 0.16875478750321807,
+          "angular_Nm": 3.746438935547817
+        },
+        "outer_slip": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": -4.6349642873755315e-18,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 5.914731347370317e-13
+        },
+        "periodic_minus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": 12.742343792472962,
+          "pressure_N": 1.9957161613665393e-10,
+          "shear_N": 0.0,
+          "moment_Nm": -13.3347909238911
+        },
+        "periodic_plus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": -12.742343792472962,
+          "pressure_N": 1.9957161613665387e-10,
+          "shear_N": 0.0,
+          "moment_Nm": 13.3347909238911
+        }
+      },
+      "periodic": {
+        "pairs": 9501,
+        "max_separation_m": 3.2578106612908924e-12,
+        "max_pressure_delta_Pa": 0.0,
+        "max_axial_delta_m_s": 2.960929806894441e-09,
+        "max_angular_delta_m2_s": 7.570412856656479e-10,
+        "convection_N": 2.2017241493242604e-10,
+        "angular_Nm": -1.5057618398500902e-11
+      },
+      "sums": {
+        "wall_N": 22.765163585127226,
+        "external_pressure_N": -22.54755068225108,
+        "convection_N": 0.16881328914503876,
+        "moment_per_Pa_Nm": -5.319673377246804e-09,
+        "imbalance_kg_s": 1.7448521248297766e-05,
+        "continuity_N": 5.8501402041292735e-05,
+        "excess_N": 0.16875478771254865,
+        "axial_difference_N": 0.04879961373110567,
+        "excess_difference_N": 0.04885811516359578,
+        "wall_moment_Nm": 2.5935484497295613,
+        "external_moment_Nm": 5.914645714838664e-13,
+        "angular_Nm": 3.746438935532759,
+        "angular_difference_Nm": -1.1528904858026063
+      }
+    },
+    {
+      "level": "fine",
+      "cells": 988541,
+      "grid_sha256": "1a6787b8fe9463f3d62c05355b23fb58b78b3731a2b378e0d2c98e67e552ace2",
+      "case_sha256": "45ad6f81a2b7d3a7313dfacb93463b407f40564b02d8d129863e16aed7b8e026",
+      "data_sha256": "f8d73f530a75c4ce0cb8317f8ac775e717aad05a4356978cb7057a211ae8cdd1",
+      "history_sha256": "6ff7254fd842fb3530b8753f50b0df24308d44418c0541b1c7ff2b6e228825cb",
+      "reference_N": 29.292492894193025,
+      "blade_N": 24.83367576397619,
+      "hub_N": -2.0037966761092294,
+      "blade_deficit_N": 4.458817130216836,
+      "zones": {
+        "blade_wall": {
+          "area_x_m2": 1.1051216855772475e-08,
+          "area_moment_m3": -1.7602666872945996e-09,
+          "pressure_N": 27.059299674719682,
+          "shear_N": -2.2256239107436318,
+          "moment_Nm": 2.604850683922886
+        },
+        "hub_wall": {
+          "area_x_m2": -1.1051216856713316e-08,
+          "area_moment_m3": -4.166243990536015e-10,
+          "pressure_N": -1.2906944255292625,
+          "shear_N": -0.7131022505799697,
+          "moment_Nm": 0.009975196918296939
+        },
+        "inflow": {
+          "area_x_m2": 7.295106010794356,
+          "area_moment_m3": 7.338871912568325e-19,
+          "pressure_N": -22.67756004525082,
+          "shear_N": 0.0,
+          "moment_Nm": -2.2542488001669167e-18,
+          "mass_kg_s": -24415.005176411934,
+          "convection_N": -81858.62935547392,
+          "excess_N": -1.0842440357277963e-11,
+          "angular_Nm": 0.0
+        },
+        "outflow": {
+          "area_x_m2": -7.295106010794356,
+          "area_moment_m3": -7.620937112798324e-19,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 0.0,
+          "mass_kg_s": 24415.005159359465,
+          "convection_N": 81858.77303165561,
+          "excess_N": 0.14373335518758035,
+          "angular_Nm": 2.8247399820351307
+        },
+        "outer_slip": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": 9.879792296774159e-17,
+          "pressure_N": 0.0,
+          "shear_N": 0.0,
+          "moment_Nm": 1.3624270991755637e-12
+        },
+        "periodic_minus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": 12.742343760311154,
+          "pressure_N": 3.1928692145198814e-11,
+          "shear_N": 0.0,
+          "moment_Nm": -13.309941155492922
+        },
+        "periodic_plus": {
+          "area_x_m2": 0.0,
+          "area_moment_m3": -12.742343760311154,
+          "pressure_N": 3.1928692145198756e-11,
+          "shear_N": 0.0,
+          "moment_Nm": 13.309941155492922
+        }
+      },
+      "periodic": {
+        "pairs": 12096,
+        "max_separation_m": 3.540488998781443e-12,
+        "max_pressure_delta_Pa": 0.0,
+        "max_axial_delta_m_s": 3.0963980338083452e-09,
+        "max_angular_delta_m2_s": 1.078467637988397e-09,
+        "convection_N": 2.1691599706687912e-10,
+        "angular_Nm": 6.144858554154174e-11
+      },
+      "sums": {
+        "wall_N": 22.829879087866818,
+        "external_pressure_N": -22.677560045186965,
+        "convection_N": 0.14367618190454018,
+        "moment_per_Pa_Nm": -2.1768909875784846e-09,
+        "imbalance_kg_s": -1.705246904748492e-05,
+        "continuity_N": -5.7173518222407426e-05,
+        "excess_N": 0.1437333553936539,
+        "axial_difference_N": 0.008642860775312677,
+        "excess_difference_N": 0.008585687286198962,
+        "wall_moment_Nm": 2.6148258808411833,
+        "external_moment_Nm": 1.3624248449267635e-12,
+        "angular_Nm": 2.8247399820965793,
+        "angular_difference_Nm": -0.20991410125403354
+      }
+    }
+  ]
+}

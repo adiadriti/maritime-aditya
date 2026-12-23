@@ -1,0 +1,35 @@
+project_name: marin_ka470_kort19a_rans
+work_dir: .
+hull:
+  file: ../../examples/wigley/wigley_half.step
+  mesh_file: ../../examples/wigley/wigley_half.stl
+waterline:
+  draft: 0.1875
+speed:
+  speed_ms: 1.44
+propeller:
+  enabled: true
+  diameter: 0.24
+  hub_ratio: 0.167
+  hand: right
+  open_water:
+    source: file
+    file: ducted_open_water_cfd.csv
+    csv_file: ducted_open_water_cfd.csv
+    Z: 4
+    AE_A0: 0.7
+    P_D: 1.0
+blade_studio:
+  design_scale: 1.0
+  inputs:
+    kind: fpp
+    Z: 4
+    D_m: 0.24
+    hub_ratio: 0.167
+    shaft_rpm: 900.0
+    ship_speed_ms: 1.44
+    wake_fraction: 0.0
+    nozzle_enabled: true
+    nozzle_profile: 19A
+    nozzle_length_over_D: 0.5
+    nozzle_tip_gap_over_D: 0.008

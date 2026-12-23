@@ -1,0 +1,305 @@
+{
+ "groups": [
+  {
+   "id": "theory-resistance",
+   "title": "Resistance at the speed of the run",
+   "intro": "Holtrop and Mennen's statistical method against the CFD for the hull as run (L 3 m), at 1.448 m/s, Fn 0.2670, Re 4.33e+06. The run's drag had not settled by its criterion: the CFD column is not final.",
+   "rows": [
+    {
+     "quantity": "Total resistance R_T",
+     "theory": "6.678 N",
+     "cfd": "6.362 N",
+     "compare": "CFD 4.7 % below",
+     "source": "Holtrop and Mennen (1984); CFD: the force on the hull"
+    },
+    {
+     "quantity": "Total resistance coefficient C_T",
+     "theory": "0.00477",
+     "cfd": "0.00454",
+     "compare": "CFD 4.7 % below",
+     "source": "C_T = R_T / (½ ρ V² S)"
+    },
+    {
+     "quantity": "Effective power P_E",
+     "theory": "9.67 W",
+     "cfd": "9.212 W",
+     "compare": "CFD 4.7 % below",
+     "source": "R_T V"
+    },
+    {
+     "quantity": "Friction of the flat plate R_F (ITTC-57)",
+     "theory": "4.889 N",
+     "cfd": "shear on the hull 4.809 N",
+     "compare": "shear / R_F 0.984",
+     "source": "the CFD's shear includes the hull form's effect on the friction (part of 1 + k)"
+    },
+    {
+     "quantity": "Form factor 1 + k₁",
+     "theory": "1.0900",
+     "cfd": "used: 1.0900",
+     "compare": "",
+     "source": "Holtrop's regression; the value the run's extrapolation used: Holtrop"
+    },
+    {
+     "quantity": "Wave-making R_W",
+     "theory": "1.349 N",
+     "cfd": "in the pressure",
+     "compare": "",
+     "source": "Holtrop and Mennen"
+    },
+    {
+     "quantity": "Immersed transom R_TR",
+     "theory": "0 N",
+     "cfd": "in the pressure",
+     "compare": "",
+     "source": "Holtrop and Mennen"
+    },
+    {
+     "quantity": "Bulbous bow R_B",
+     "theory": "0 N",
+     "cfd": "in the pressure",
+     "compare": "",
+     "source": "Holtrop and Mennen"
+    },
+    {
+     "quantity": "Appendages R_APP",
+     "theory": "0 N",
+     "cfd": "—",
+     "compare": "",
+     "source": "Holtrop and Mennen (none modelled)"
+    },
+    {
+     "quantity": "Correlation allowance R_A",
+     "theory": "0 N",
+     "cfd": "—",
+     "compare": "",
+     "source": "not in Holtrop's total (holtrop.include_correlation_allowance, normally off for a model)"
+    },
+    {
+     "quantity": "Residuary resistance (wave, transom, bulb, appendages)",
+     "theory": "1.349 N",
+     "cfd": "1.032 N",
+     "compare": "CFD 23.5 % below",
+     "source": "both less (1 + k) R_F with the 1 + k the run used (1.0900, Holtrop): theory R_T − (1 + k) R_F − R_A (with Holtrop's own 1 + k₁ this is R_W + R_TR + R_B + R_APP); CFD (C_T − (1 + k) C_F,ITTC-57) ½ ρ V² S"
+    },
+    {
+     "quantity": "Everything but the flat-plate friction",
+     "theory": "1.789 N",
+     "cfd": "pressure 1.553 N",
+     "compare": "CFD 13.2 % below",
+     "source": "Holtrop: k₁ R_F + R_W + R_B + R_TR + R_APP; CFD: the pressure force (not the same split: the form's friction increase is in the CFD's shear)"
+    },
+    {
+     "quantity": "Inside Holtrop's data",
+     "theory": "no: B over T",
+     "cfd": "—",
+     "compare": "",
+     "source": "C_P, L/B, B/T and Fn against the ranges of the regression"
+    }
+   ]
+  },
+  {
+   "id": "theory-friction",
+   "title": "Friction",
+   "intro": "The friction line the extrapolation uses against the shear the CFD computes.",
+   "rows": [
+    {
+     "quantity": "Friction coefficient C_F",
+     "theory": "0.00349",
+     "cfd": "0.00343",
+     "compare": "CFD / theory 0.984",
+     "source": "ITTC-57 line 0.075 / (log₁₀ Re − 2)²; CFD: the shear force over ½ ρ V² S"
+    }
+   ]
+  },
+  {
+   "id": "theory-waves",
+   "title": "Waves",
+   "intro": "Linear (Kelvin) wave theory against the CFD's free surface.",
+   "rows": [
+    {
+     "quantity": "Froude number Fn",
+     "theory": "0.2670",
+     "cfd": "—",
+     "compare": "",
+     "source": "V / √(g L)"
+    },
+    {
+     "quantity": "Transverse wavelength",
+     "theory": "1.343 m",
+     "cfd": "1.365 m",
+     "compare": "CFD 1.6 % above",
+     "source": "Kelvin: 2π V² / g; CFD: the sine fitting the centre-line cut best, 0.25 to 1.17 L behind the stern (up to the numerical beach), fit R² 0.94"
+    },
+    {
+     "quantity": "Kelvin wedge half-angle",
+     "theory": "19.47°",
+     "cfd": "the wave plan",
+     "compare": "",
+     "source": "arcsin(1/3), any speed in deep water"
+    },
+    {
+     "quantity": "Bow-wave rise",
+     "theory": "0.1069 m",
+     "cfd": "0.03479 m (highest on the hull)",
+     "compare": "CFD / (V²/2g) 0.325",
+     "source": "the stagnation head V² / 2g, an upper estimate of the rise at the stem"
+    },
+    {
+     "quantity": "Depth Froude number Fn_h",
+     "theory": "0.455",
+     "cfd": "",
+     "compare": "",
+     "source": "V / √(g h) of the domain's depth: below about 0.5 the water is deep for the waves"
+    }
+   ]
+  },
+  {
+   "id": "theory-boundary",
+   "title": "Boundary layer and wall",
+   "intro": "The flat-plate estimates the mesh was sized with against what the CFD computed.",
+   "rows": [
+    {
+     "quantity": "First cell height on the hull",
+     "theory": "1.494 mm",
+     "cfd": "mesh: 1.494 mm",
+     "compare": "the same",
+     "source": "flat plate (hullres.yplus): u_τ = V √(C_F,ITTC-57 / 2), h₁ = 2 y+ ν / u_τ for y+ 45"
+    },
+    {
+     "quantity": "Wall y+ (area-weighted mean)",
+     "theory": "45",
+     "cfd": "41.8",
+     "compare": "CFD 7.2 % below; 98 % of the hull in the band",
+     "source": "theory: the flat plate's y+ at the mesh's first cell (target 45); CFD: on the hull"
+    }
+   ]
+  },
+  {
+   "id": "theory-setup",
+   "title": "The set-up's estimates against the run",
+   "intro": "What the set-up estimated before the run, and what the run did.",
+   "rows": [
+    {
+     "quantity": "Cell count",
+     "theory": "0.46 M (estimate)",
+     "cfd": "0.704 M",
+     "compare": "CFD 53.2 % above",
+     "source": "the set-up's estimate from the BOIs, the core and the prism stacks"
+    },
+    {
+     "quantity": "Passes of the water past the hull",
+     "theory": "12 in 320 iterations (estimate)",
+     "cfd": "the drag had not settled by the criterion",
+     "compare": "",
+     "source": "pseudo time step about 0.0807 s (Fluent's automatic rule, limited by gravity)"
+    },
+    {
+     "quantity": "Blockage (midship area / water section)",
+     "theory": "0.67 %",
+     "cfd": "",
+     "compare": "",
+     "source": "below about 1 % the domain's sides and bottom do not speed the flow up"
+    }
+   ]
+  },
+  {
+   "id": "theory-hydrostatics",
+   "title": "Hydrostatics and stability",
+   "intro": "The hydrostatics at the design waterline (the closed hull integrated); the CFD's counterpart is only the attitude its forces imply.",
+   "rows": [
+    {
+     "quantity": "Displacement Δ",
+     "theory": "0.07484 t",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Displaced volume",
+     "theory": "0.07498 m³",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Block coefficient C_B",
+     "theory": "0.4443",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Prismatic C_P",
+     "theory": "0.6666",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Midship C_M",
+     "theory": "0.6665",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Waterplane C_WP",
+     "theory": "0.6666",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "LCB",
+     "theory": "-0.0037 % L",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "KB",
+     "theory": "0.1172 m",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "BM_T / BM_L",
+     "theory": "0.04115 m / 3.601 m",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "KM_T",
+     "theory": "0.1583 m",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "Wetted surface S",
+     "theory": "1.339 m²",
+     "cfd": "—",
+     "compare": "",
+     "source": ""
+    },
+    {
+     "quantity": "GM_T / GM_L",
+     "theory": "0.05835 m / 3.618 m",
+     "cfd": "—",
+     "compare": "",
+     "source": "KG as given (else not computed)"
+    },
+    {
+     "quantity": "Sinkage and trim at speed",
+     "theory": "0 (captive)",
+     "cfd": "sinkage 5.36 mm, trim -0.00214 °",
+     "compare": "",
+     "source": "the linear hydrostatic response to the CFD's force and moment"
+    }
+   ]
+  }
+ ]
+}

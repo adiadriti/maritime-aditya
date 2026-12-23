@@ -1,0 +1,69 @@
+{
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\mesh\\wigley_converged_selfprop_hull.msh.h5",
+  "working_unit": "mm",
+  "labels": [
+    "boi-boi_propdisk",
+    "boi-boi_wake",
+    "boi-boi_wedge_1",
+    "boi_propdisk",
+    "boi_wake",
+    "boi_wedge_1",
+    "bottom",
+    "fluid_air",
+    "fluid_water",
+    "inflow",
+    "interface",
+    "outflow",
+    "ship",
+    "side",
+    "top"
+  ],
+  "boundaries": {
+    "bottom": "symmetry",
+    "inflow": "pressure-inlet",
+    "interface": "internal",
+    "outflow": "pressure-outlet",
+    "ship": "wall",
+    "side": "symmetry",
+    "top": "symmetry"
+  },
+  "stats": {
+    "cell_count": 1306473,
+    "orthogonal_quality": [
+      1306473,
+      0.1345708259586587,
+      1.0,
+      0.9600934921172778,
+      0.0,
+      0
+    ],
+    "min_orthogonal_quality": 0.13
+  },
+  "cell_count": 1306473,
+  "hull_prisms": {
+    "enabled": true,
+    "labels": [
+      "ship"
+    ],
+    "layers": 8,
+    "growth": 1.22,
+    "first_height_m": 0.00148581,
+    "target_yplus": 50.0
+  },
+  "size_factor": 1.0,
+  "symmetry": "full",
+  "sizing_speed": 1.452,
+  "log": [
+    "imported C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\geometry\\wigley_converged_selfprop_domain.scdocx (working unit mm); labels: ['boi-boi_propdisk', 'boi-boi_wake', 'boi-boi_wedge_1', 'boi_propdisk', 'boi_wake', 'boi_wedge_1', 'bottom', 'fluid_air', 'fluid_water', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top']",
+    "local sizing: face 14 mm on ['ship']; BOIs: boi_wake=40mm on ['boi_wake'], boi_wedge_1=60mm on ['boi_wedge_1'], boi_propdisk=1.794mm on ['boi_propdisk']",
+    "surface mesh: min 1.794 max 150 mm",
+    "Describe Geometry: The geometry consists of both fluid and solid regions and/or voids",
+    "Update Boundaries: typing the geometry labels ['bottom', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top'] (previous type taken as wall)",
+    "boundaries: {'bottom': 'symmetry', 'inflow': 'pressure-inlet', 'interface': 'internal', 'outflow': 'pressure-outlet', 'ship': 'wall', 'side': 'symmetry', 'top': 'symmetry'}",
+    "prism layers on ['interface']: 10 x uniform, h1 2.5 mm, GR 1.18 (band 58.8 mm each side)",
+    "hull prism layers on ['ship']: 8 x uniform, h1 1.486 mm, GR 1.22 (target y+ 50.0 at the sizing speed)",
+    "WARN : Generate the Volume Mesh: Stair-stepping of all boundary layers occurred at 20 locations ",
+    "volume mesh: 1306473 cells, minimum orthogonal quality 0.13",
+    "mesh written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\mesh\\wigley_converged_selfprop_hull.msh.h5"
+  ]
+}

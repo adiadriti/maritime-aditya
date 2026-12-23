@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "inputs": "0f9e657da89e512c47886ef97069ddf4af4a0fe1af44e8a4fbb70054cbff14c6",
+  "outputs": {
+    "resistance_results.json": "5b6468bdce9c91f52c2bac61579b5d97b9b8080459128dfbccbe14afbc0680ac",
+    "powering.json": "b3431fbbeb97abdf0bf1d9908c0f8a383bbbf1149f5f8e3a4a4d56391b0e1aba"
+  },
+  "stages": [
+    "hydro",
+    "check",
+    "solve",
+    "post"
+  ],
+  "iterations_override": null
+}

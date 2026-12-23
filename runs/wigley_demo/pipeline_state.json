@@ -1,0 +1,20 @@
+{
+  "hull_params": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\hydro\\hull_params.json",
+  "hull_surface_mesh": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\hydro\\wigley_half_tessellated.stl",
+  "setup_checks": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\checks\\setup_checks.json",
+  "setup_checks_worst": "warn",
+  "geometry_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\geometry\\wigley_converged_selfprop_domain.scdocx",
+  "geometry_manifest": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\geometry\\geometry_manifest.json",
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\mesh\\wigley_converged_selfprop_hull.msh.h5",
+  "cell_count": 1306473,
+  "case_data_final": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\wigley_converged_selfprop_final.cas.h5",
+  "report_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\coefficients.out",
+  "iterations_run": 750,
+  "selfprop_case": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\solver\\selfprop\\wigley_converged_selfprop_selfprop.cas.h5",
+  "solve_elapsed_s": 5023.40385222435,
+  "run_id": 2,
+  "theory": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\post\\theory.json",
+  "report_pdf": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\report\\wigley_converged_selfprop_report.pdf",
+  "report_html": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\report\\wigley_converged_selfprop_report.html",
+  "report_pptx": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_converged_selfprop\\report\\wigley_converged_selfprop_results.pptx"
+}

@@ -1,0 +1,607 @@
+.ms-validation {
+  --check-ok: #198373;
+  --check-review: #b87510;
+  --check-fail: #c14639;
+  --check-marker: #4f6378;
+}
+
+html.dark .ms-validation {
+  --check-ok: #4cc2ab;
+  --check-review: #f2b45a;
+  --check-fail: #ff9088;
+  --check-marker: #c1d0de;
+}
+
+.ms-validation .ms-tag {
+  display: inline-block;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.ms-validation .ms-bench[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--blue);
+}
+
+.ms-validation .ms-bench small,
+.ms-check-head,
+.ms-check-context,
+.ms-check-context :is(div, span, label),
+.ms-check-key,
+.ms-check-key > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ms-validation .ms-bench small,
+.ms-check-head > span,
+.ms-check-key,
+.ms-check-context {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ms-validation .ms-bench small svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ms-validation .ms-check-bands {
+  border-top: 1px solid var(--line);
+  margin: 14px 16px;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ms-check-bands div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.ms-check-bands p {
+  margin-top: 13px;
+  line-height: 1.5;
+}
+
+.ms-validation .ms-check-view {
+  min-width: 0;
+  padding: 22px clamp(20px, 2.4vw, 46px) 36px;
+}
+
+.ms-check-view .ms-row {
+  margin-bottom: 16px;
+}
+
+.ms-check-view h2 {
+  text-wrap: balance;
+  font-size: clamp(18px, 1.55vw, 24px);
+}
+
+.ms-check-history {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.ms-validation .ms-check-history button {
+  display: grid;
+  flex: 1 0 208px;
+  max-width: 340px;
+  justify-content: stretch;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  gap: 5px;
+}
+
+.ms-validation aside > h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ms-check-summary {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2px 0 12px;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  gap: 12px 0;
+}
+
+.ms-check-summary > div {
+  flex: 1 0 110px;
+  padding-inline: 18px;
+  color: var(--ink);
+}
+
+.ms-check-summary > div:first-child {
+  padding-left: 0;
+}
+
+.ms-check-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.ms-check-summary div > span:first-child {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.ms-check-summary b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ms-check-history button > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ms-check-history button > span:first-child {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ms-check-history button > span:last-child,
+.ms-check-coverage {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ms-check-coverage { font-variant-numeric: tabular-nums; white-space: normal; text-align: left; }
+
+.ms-check-history strong {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.ms-check-history small {
+  margin-left: auto;
+  font-size: inherit;
+}
+
+.ms-validation .ms-check-history button[aria-pressed="true"] {
+  border-color: var(--blue);
+  box-shadow: inset 0 -2px var(--blue);
+}
+
+.ms-check-context {
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.ms-check-context div {
+  gap: 14px;
+}
+
+.ms-check-context strong,
+.ms-check-head strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ms-check-context .ms-check-scope {
+  gap: 5px;
+  color: color-mix(in srgb, var(--check-review) 52%, var(--ink));
+  background: color-mix(in srgb, var(--check-review) 12%, var(--panel));
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.ms-check-context .ms-check-selectors { gap: 7px 14px; }
+.ms-validation .ms-check-context select { width: auto; max-width: min(288px, 100%); }
+
+.ms-validation p.ms-check-reference {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ms-check-head {
+  margin: 17px 0 10px;
+}
+
+.ms-check-head > span {
+  margin-right: auto;
+}
+
+.ms-check-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.ms-check-scroll:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.ms-validation table.ms-check-table {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-validation .ms-check-table :is(td, th) {
+  padding: 7px clamp(6px, .75vw, 13px);
+  text-align: right;
+}
+
+.ms-validation .ms-check-table :is(td, th):nth-child(-n+2) {
+  text-align: left;
+}
+
+.ms-validation .ms-check-table :is(td, th):last-child {
+  text-align: center;
+}
+
+.ms-validation .ms-check-table tbody th {
+  color: var(--ink);
+  background: transparent;
+  font-weight: 600;
+}
+
+.ms-check-table .ms-check-error {
+  font-weight: 600;
+}
+
+.ms-validation .ms-check-table .ms-check-old {
+  background-color: color-mix(in srgb, var(--sub), transparent 30%);
+  color: var(--muted);
+  border-inline: 1px solid var(--line);
+}
+
+.ms-check-table .ms-condition-start {
+  border-top: 2px solid var(--line);
+}
+
+.ms-validation .ms-check-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.ms-check-axis {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-width: 104px;
+  font-size: 11px;
+}
+
+.ms-check-axis span:first-child {
+  text-align: left;
+}
+
+.ms-deviation {
+  position: relative;
+  height: 17px;
+  background: color-mix(in srgb, var(--check-fail), transparent 93%);
+  border-radius: 2px;
+}
+
+.ms-deviation > i {
+  position: absolute;
+  inset-block: 0;
+  display: block;
+}
+
+.ms-deviation-review {
+  background: color-mix(in srgb, var(--check-review) 12%, var(--panel));
+}
+
+.ms-deviation-pass {
+  background: color-mix(in srgb, var(--check-ok) 11%, var(--panel));
+}
+
+.ms-deviation-zero {
+  left: 50%;
+  border-left: 1px solid var(--muted);
+}
+
+.ms-deviation .ms-deviation-value {
+  inset-block: 5px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.ms-deviation-value.PASS { background: var(--check-ok); }
+.ms-deviation-value.REVIEW { background: var(--check-review); }
+.ms-deviation-value.FAIL { background: var(--check-fail); }
+
+.ms-deviation .ms-deviation-marker,
+.ms-check-tick {
+  height: 13px;
+  width: 3px;
+  border-radius: 1px;
+  background: var(--check-marker);
+  box-shadow: 0 0 0 1px var(--panel);
+}
+
+.ms-deviation .ms-deviation-marker {
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.ms-check-key {
+  gap: 5px 18px;
+  margin-top: 9px;
+  font-size: 11.5px;
+}
+
+.ms-check-swatch {
+  width: 16px;
+  height: 6px;
+  background: var(--check-ok);
+}
+
+.ms-check-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+.ms-diagnostics {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.ms-diagnostics summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 11px 13px;
+  cursor: pointer;
+  border-radius: inherit;
+  list-style: none;
+}
+
+.ms-diagnostics summary::-webkit-details-marker { display: none; }
+.ms-diagnostics summary:hover { background: var(--sky); }
+.ms-diagnostics summary:focus-visible { outline: 2px solid var(--blue); }
+.ms-diagnostics[open] summary { border-bottom: 1px solid var(--line); border-radius: 5px 5px 0 0; }
+.ms-diagnostics[open] summary > svg { transform: rotate(90deg); }
+.ms-diagnostics summary svg { width: 16px; height: 16px; }
+.ms-diagnostics summary strong svg { color: var(--blue); }
+
+.ms-diagnostics strong,
+.ms-monitor-summary,
+.ms-monitor-heading,
+.ms-monitor-flow,
+.ms-monitor-rule {
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+
+.ms-diagnostics strong {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ms-monitor-summary {
+  justify-content: flex-end;
+  column-gap: 20px;
+}
+
+.ms-monitor-summary > span { white-space: nowrap; }
+.ms-monitor-summary > span > span,
+.ms-monitor-flow b { color: var(--ink); font-weight: 600; margin-left: 3px; }
+.ms-monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  gap: 16px 22px;
+  padding: 13px;
+}
+
+.ms-monitor-grid > div { min-width: 0; }
+.ms-monitor-heading { margin-bottom: 8px; }
+.ms-monitor-grid table { margin: 0; white-space: nowrap; }
+.ms-validation .ms-monitor-grid :is(td, th) { text-align: right; padding: 6px 9px; }
+.ms-validation .ms-monitor-grid th:first-child { text-align: left; }
+.ms-validation .ms-monitor-grid tbody th {
+  background: transparent;
+  text-transform: capitalize;
+  color: var(--ink);
+}
+
+.ms-monitor-grid tbody tr:last-child > * { border-bottom: 0; }
+.ms-diagnostics .ms-monitor-flag {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--check-review) 58%, var(--ink));
+}
+
+.ms-diagnostics .ms-monitor-flag svg,
+.ms-grid-trend svg[aria-label],
+.ms-grid-body .ms-check-key svg,
+.ms-monitor-rule svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  color: var(--check-review);
+}
+
+.ms-monitor-flag svg { margin-right: 5px; }
+.ms-monitor-grid p.ms-monitor-rule { margin: 8px 0 0; font-size: 12px; flex-wrap: nowrap; gap: 6px; }
+.ms-monitor-rule svg { flex-shrink: 0; }
+.ms-monitor-flow { margin-top: 7px; }
+.ms-monitor-flow span { white-space: nowrap; }
+
+.ms-diagnostics + .ms-diagnostics { margin-top: 8px; }
+.ms-grid-body { padding: 13px; }
+.ms-grid-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin-bottom: 12px;
+  gap: 10px 18px;
+}
+
+.ms-grid-levels > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+  overflow-wrap: anywhere;
+}
+
+.ms-grid-levels > div:last-child { border-color: var(--blue); }
+.ms-grid-levels > div > span:last-child { width: 100%; }
+.ms-validation table.ms-grid-table { margin: 0; color: var(--ink); white-space: nowrap; }
+.ms-validation .ms-grid-table :is(td, th) {
+  text-align: right;
+  padding: 6px clamp(6px, .68vw, 12px);
+}
+
+.ms-validation .ms-grid-table tr > :nth-child(-n+2),
+.ms-validation .ms-grid-table .ms-grid-trend { text-align: left; }
+.ms-validation .ms-grid-table tbody th { color: var(--ink); background: transparent; }
+.ms-validation .ms-grid-table tbody tr:last-child > * { border-bottom: 0; }
+.ms-grid-table .ms-condition-start { border-top: 2px solid var(--line); }
+.ms-grid-fine { background: color-mix(in srgb, var(--sky) 50%, transparent); font-weight: 600; }
+.ms-grid-trend span { display: flex; align-items: center; gap: 9px; }
+.ms-grid-trace { width: 50px; height: 20px; }
+.ms-grid-body .ms-check-key i { width: 20px; border-top: 1px dashed var(--muted); }
+.ms-validation .ms-grid-body p { font-size: 12px; margin: 7px 0 0; }
+
+.ms-check-provenance {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 14px 17px;
+  background: var(--sub);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.ms-validation .ms-check-provenance h4 {
+  margin: 0 0 6px;
+}
+
+.ms-validation .ms-check-provenance p {
+  margin: 4px 0;
+}
+
+.ms-check-provenance code {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ms-check-notes summary {
+  color: var(--blue);
+  cursor: pointer;
+  width: fit-content;
+  padding: 11px 0;
+}
+
+@media (max-width: 1190px) {
+  .ms-lab.ms-validation aside { width: 232px; }
+  .ms-validation .ms-check-table :is(td, th) { padding: 6px; }
+  .ms-validation .ms-bench { padding-inline: 13px; }
+}
+
+@media (max-width: 980px) {
+  .ms-check-provenance { grid-template-columns: 1fr; gap: 10px; }
+  .ms-validation .ms-check-view { padding-inline: 14px; }
+  .ms-diagnostics summary { grid-template-columns: 1fr auto; }
+  .ms-monitor-summary { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; gap: 5px 12px; }
+  .ms-monitor-summary:empty { display: none; }
+}
+
+.ms-study-strip,
+.ms-suggest > div,
+.ms-model-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.ms-study-strip {
+  background: var(--sub);
+  border-radius: 5px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.ms-study-strip > div { flex: 1 1 auto; }
+.ms-study-strip strong, .ms-suggest strong, .ms-predict strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ms-study-strip strong { display: block; font-size: 15px; margin-top: 2px; }
+.ms-study-guide .ms-study-strip strong { font-size: 18px; }
+.ms-suggest, .ms-model-review { font-size: 12.5px; color: var(--ink); }
+.ms-suggest { margin-top: 14px; padding: 11px 14px; border-left: 3px solid var(--blue); background: var(--sky); }
+.ms-suggest > div b { display: inline-flex; gap: 7px; align-items: center; }
+.ms-model-review .ms-suggest p { margin: 4px 0 0; }
+.ms-model-head { margin: 18px 0 8px; justify-content: space-between; }
+.ms-model-review .ms-tag { color: var(--ink); }
+.ms-model-review .ms-tag.REVIEW { color: #8b560b; }
+.ms-model-warnings {
+  margin: 9px 0;
+  display: grid;
+  gap: 5px;
+  color: #85530b;
+}
+html.dark .ms-model-warnings { color: #ffcd78; }
+.ms-model-warnings li { list-style: none; display: flex; gap: 7px; align-items: start; }
+.ms-model-warnings li svg, .ms-suggest svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; }
+.ms-model-review .ms-predict div { align-items: end; }
+.ms-model-review .ms-predict label { display: grid; gap: 4px; min-width: 0; }
+.ms-model-review .ms-predict input { margin: 0; width: 176px; max-width: 100%; }
+.ms-model-review .ms-predict summary:focus-visible { outline: 2px solid var(--blue); }
+.ms-model-review .ms-predict p { line-height: 1.8; }
+.ms-model-review + p b { color: var(--ink); }
+.ms-trials { overflow-x: auto; }
+.ms-trials table { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-trials tbody :is(td, th) { padding-block: 5px; }
+.ms-trials tbody tr { cursor: pointer; }
+.ms-trials .chosen { box-shadow: inset 3px 0 var(--blue); }
+.ms-shell .ms-trials button { color: var(--blue); min-width: 32px; }
+.ms-lab:has(.ms-study-guide) .ms-row { flex-wrap: wrap; }
+.ms-shell .ms-lab .ms-study-options {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ms-study-options > .ms-title { flex: none; }
+.ms-study-inputs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-padding-block: 10px;
+}
+.ms-study-options .ms-study-inputs fieldset { padding-bottom: 8px; }
+.ms-study-run {
+  flex: none;
+  padding: 11px 17px;
+  border-top: 1px solid var(--line);
+}
+.ms-shell .ms-study-run .ms-primary { width: 100%; height: 33px; }
+.ms-study-run p[role=alert] { color: #a34c31; margin-bottom: 8px; }
+html.dark .ms-study-run p[role=alert] { color: #ffb39f; }

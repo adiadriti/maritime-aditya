@@ -1,0 +1,806 @@
+{
+  "radial_boundary": "ambient total pressure",
+  "continued_same_point": true,
+  "started": "2026-12-18T05:07:17.389435+00:00",
+  "grid": {
+    "domain": {
+      "rig": {
+        "code": "ka470",
+        "diameter": 0.24,
+        "blades": 4,
+        "hub_ratio": 0.167,
+        "rps": 15,
+        "advance_ratios": [
+          0.0,
+          0.4
+        ],
+        "rho": 998.2,
+        "mu": 0.001003
+      },
+      "sha256": "4f703df0492fec619668bfce7c5208b55ea2b2a06a5de6e3cda5e6d1eedc0cb0"
+    },
+    "sha256": "5511996bbadfcf662a33ac3cb796f1e80f6d6e0e42d3e02c650c59021a6ee299",
+    "units_per_m": 1,
+    "cells": 925591,
+    "layers": 4,
+    "diagnostic": {
+      "code": "ka470",
+      "D_m": 0.24,
+      "layer_count": 4,
+      "first_layer_m": 4.5e-06,
+      "growth": 1.23,
+      "total_thickness_m": 2.5216951499999997e-05,
+      "tetgen": "0.8.4",
+      "switches": "pq1.5/15a0.015YQzfnnS60000",
+      "source_stl_sha256": "4f703df0492fec619668bfce7c5208b55ea2b2a06a5de6e3cda5e6d1eedc0cb0",
+      "surface_changes": [
+        {
+          "zones": [
+            "blade_wall",
+            "hub_wall"
+          ],
+          "source_faces": 59192,
+          "new_faces": 47928,
+          "to_source_m": 2.94136758424858e-05,
+          "from_source_m": 3.634560207533235e-05,
+          "watertight": true,
+          "volume_change_fraction": 0.0008391274616896816
+        },
+        {
+          "zones": [
+            "nozzle_wall"
+          ],
+          "source_faces": 50400,
+          "new_faces": 42720,
+          "to_source_m": 1.8171760718048777e-05,
+          "from_source_m": 2.6119323605829743e-05,
+          "watertight": true,
+          "volume_change_fraction": 0.0001250331615448852,
+          "minimum_vertex_radius_clearance_m": 0.0009999940030514104
+        }
+      ],
+      "tetrahedral_core": {
+        "nodes": 122768,
+        "cells": 562999,
+        "faces": 1188762,
+        "water_regions": 1,
+        "minimum_volume_m3": 5.848262556459793e-13,
+        "volume_m3": 13.023772021223873,
+        "boundary_volume_m3": 13.023772021223872,
+        "nonpositive_tets": 0,
+        "orthogonality_cosine": {
+          "min": 0.006310672674670315,
+          "p01": 0.147908971731534,
+          "median": 0.7737181177722033,
+          "below_0.01": 7
+        },
+        "boundary_faces": {
+          "blade_wall": 34676,
+          "hub_wall": 13252,
+          "nozzle_wall": 42720,
+          "inflow": 7840,
+          "outer_slip": 19200,
+          "outflow": 7840
+        }
+      },
+      "nodes": 304072,
+      "cells": 925591,
+      "tets": 562999,
+      "prisms": 362592,
+      "faces": 2095242,
+      "minimum_volume_m3": 3.2453970965516796e-14,
+      "volume_m3": 13.023779330077367,
+      "boundary_volume_m3": 13.023779330077367,
+      "nonpositive_cells": 0,
+      "water_regions": 1,
+      "boundary_faces": {
+        "blade_wall": 34676,
+        "hub_wall": 13252,
+        "nozzle_wall": 42720,
+        "inflow": 7840,
+        "outer_slip": 19200,
+        "outflow": 7840
+      },
+      "orthogonality_cosine": {
+        "min": 0.006310672674670315,
+        "p01": 0.15916115058503633,
+        "median": 0.8136190920082538,
+        "below_0_01": 7
+      },
+      "units_per_m": 1,
+      "sha256": "5511996bbadfcf662a33ac3cb796f1e80f6d6e0e42d3e02c650c59021a6ee299",
+      "peak_rss_MB": 559.94,
+      "limitations": "Four pilot prism layers. Orthogonality is a geometric cosine. Check mesh quality again in the solver."
+    }
+  },
+  "cells": 925591,
+  "version": "Ansys Fluent 2026 R1",
+  "gpu_requested": true,
+  "restart": "cold",
+  "restart_history_sha256": "cb557f590b480a68cc99c8a28a07ac1e9d29beffe4613a08aafeb03c340c6032",
+  "bollard_initialization": "continued",
+  "history": {
+    "0.000": [
+      {
+        "iteration": 20,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 6468
+        },
+        "solver_iteration": 780,
+        "residual_row": [
+          "780",
+          "2.9591e-04",
+          "1.1209e-03",
+          "1.0279e-03",
+          "1.0057e-03",
+          "8.2894e-04",
+          "5.6429e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 27.752232599996205,
+        "loads": {
+          "thrust_blade": 194.7654151062067,
+          "torque_blade": 7.960454135646286,
+          "thrust_hub": -1.898348965392526,
+          "torque_hub": 0.001067901288323778,
+          "mean_shear_pa_blade": 76.84804623640031,
+          "thrust_nozzle": 183.0981496218692,
+          "mean_shear_pa_nozzle": 11.12876670298419
+        },
+        "KT_rotor": 0.2613766517587006,
+        "KT_nozzle": 0.24571909373787312,
+        "KT_total": 0.5070957454965738,
+        "10KQ": 0.4451245547794259,
+        "eta": 0.7284480637904639
+      },
+      {
+        "iteration": 40,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 6255
+        },
+        "solver_iteration": 800,
+        "residual_row": [
+          "800",
+          "2.9371e-04",
+          "1.2092e-03",
+          "1.0790e-03",
+          "1.0849e-03",
+          "7.2573e-04",
+          "5.5991e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 43.05153630000132,
+        "loads": {
+          "thrust_blade": 194.9074654993931,
+          "torque_blade": 7.955013889079638,
+          "thrust_hub": -1.927669672778289,
+          "torque_hub": 0.0009506836732687004,
+          "mean_shear_pa_blade": 75.44975789049913,
+          "thrust_nozzle": 182.7090407377393,
+          "mean_shear_pa_nozzle": 10.85273411079137
+        },
+        "KT_rotor": 0.2615672844546124,
+        "KT_nozzle": 0.24519690668917157,
+        "KT_total": 0.506764191143784,
+        "10KQ": 0.4448203526209051,
+        "eta": 0.7282314388816753
+      },
+      {
+        "iteration": 60,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 6202
+        },
+        "solver_iteration": 820,
+        "residual_row": [
+          "820",
+          "2.7696e-04",
+          "9.1362e-04",
+          "8.3620e-04",
+          "8.2856e-04",
+          "7.4590e-04",
+          "5.5340e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 59.02269019999949,
+        "loads": {
+          "thrust_blade": 195.0641582803494,
+          "torque_blade": 7.962707283466159,
+          "thrust_hub": -1.933867978521727,
+          "torque_hub": 0.001007924210900184,
+          "mean_shear_pa_blade": 75.83743135457294,
+          "thrust_nozzle": 182.5159220519129,
+          "mean_shear_pa_nozzle": 10.8244320282727
+        },
+        "KT_rotor": 0.2617775673450259,
+        "KT_nozzle": 0.24493773996049023,
+        "KT_total": 0.5067153073055162,
+        "10KQ": 0.445250544001031,
+        "eta": 0.7274225711206386
+      },
+      {
+        "iteration": 80,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 6065
+        },
+        "solver_iteration": 840,
+        "residual_row": [
+          "840",
+          "2.6644e-04",
+          "9.9424e-04",
+          "8.9017e-04",
+          "8.8178e-04",
+          "5.4563e-04",
+          "5.4849e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 75.09230879999814,
+        "loads": {
+          "thrust_blade": 195.3471025558088,
+          "torque_blade": 7.970676593966081,
+          "thrust_hub": -1.945176784356575,
+          "torque_hub": 0.0009869637824141211,
+          "mean_shear_pa_blade": 75.70694249876732,
+          "thrust_nozzle": 182.4335271123436,
+          "mean_shear_pa_nozzle": 10.80845222181457
+        },
+        "KT_rotor": 0.26215728069050637,
+        "KT_nozzle": 0.24482716533195703,
+        "KT_total": 0.5069844460224634,
+        "10KQ": 0.4456961637769546,
+        "eta": 0.7272743196776804
+      },
+      {
+        "iteration": 100,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5964
+        },
+        "solver_iteration": 860,
+        "residual_row": [
+          "860",
+          "2.0113e-04",
+          "1.2090e-03",
+          "1.0591e-03",
+          "1.0556e-03",
+          "6.4567e-04",
+          "5.0035e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 92.88720720000128,
+        "loads": {
+          "thrust_blade": 195.4666417415288,
+          "torque_blade": 7.966658202202494,
+          "thrust_hub": -1.945220673384764,
+          "torque_hub": 0.0009857946506160796,
+          "mean_shear_pa_blade": 74.93391549749308,
+          "thrust_nozzle": 182.5603186244705,
+          "mean_shear_pa_nozzle": 10.66809168106187
+        },
+        "KT_rotor": 0.2623177031767081,
+        "KT_nozzle": 0.24499732049473621,
+        "KT_total": 0.5073150236714443,
+        "10KQ": 0.44547146744503474,
+        "eta": 0.7283529579687819
+      },
+      {
+        "iteration": 120,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5916
+        },
+        "solver_iteration": 880,
+        "residual_row": [
+          "880",
+          "2.2116e-04",
+          "1.2522e-03",
+          "1.0789e-03",
+          "1.0635e-03",
+          "6.5686e-04",
+          "4.9607e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 113.0845330000011,
+        "loads": {
+          "thrust_blade": 195.7664462916656,
+          "torque_blade": 7.979886547303337,
+          "thrust_hub": -1.94129785658092,
+          "torque_hub": 0.0009855275953746532,
+          "mean_shear_pa_blade": 74.88562702319639,
+          "thrust_nozzle": 182.5439504757302,
+          "mean_shear_pa_nozzle": 10.67310069673888
+        },
+        "KT_rotor": 0.2627200431375993,
+        "KT_nozzle": 0.24497535431603404,
+        "KT_total": 0.5076953974536333,
+        "10KQ": 0.44621115655361393,
+        "eta": 0.7279635094986016
+      },
+      {
+        "iteration": 140,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5896
+        },
+        "solver_iteration": 900,
+        "residual_row": [
+          "900",
+          "2.7842e-04",
+          "9.9679e-04",
+          "8.7576e-04",
+          "8.7760e-04",
+          "6.9613e-04",
+          "5.2101e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 132.41359979999834,
+        "loads": {
+          "thrust_blade": 195.7683948437797,
+          "torque_blade": 7.979220984910965,
+          "thrust_hub": -1.938806910874738,
+          "torque_hub": 0.0009836674513934312,
+          "mean_shear_pa_blade": 74.79499704733321,
+          "thrust_nozzle": 182.451679463513,
+          "mean_shear_pa_nozzle": 10.67243333221963
+        },
+        "KT_rotor": 0.26272265810919004,
+        "KT_nozzle": 0.2448515259237367,
+        "KT_total": 0.5075741840329268,
+        "10KQ": 0.44617394031462376,
+        "eta": 0.7277635197788597
+      },
+      {
+        "iteration": 160,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5858
+        },
+        "solver_iteration": 920,
+        "residual_row": [
+          "920",
+          "3.1198e-04",
+          "1.1402e-03",
+          "1.0004e-03",
+          "9.9894e-04",
+          "6.6977e-04",
+          "5.3912e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 152.2972230000014,
+        "loads": {
+          "thrust_blade": 195.9328992315073,
+          "torque_blade": 7.985084860044724,
+          "thrust_hub": -1.93672781881742,
+          "torque_hub": 0.0009866899556628562,
+          "mean_shear_pa_blade": 74.84096016631018,
+          "thrust_nozzle": 182.431864415052,
+          "mean_shear_pa_nozzle": 10.67928258034429
+        },
+        "KT_rotor": 0.2629434242346359,
+        "KT_nozzle": 0.24482493397968777,
+        "KT_total": 0.5077683582143236,
+        "10KQ": 0.44650183050326364,
+        "eta": 0.72764642982188
+      },
+      {
+        "iteration": 180,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5792
+        },
+        "solver_iteration": 940,
+        "residual_row": [
+          "940",
+          "2.4583e-04",
+          "1.2417e-03",
+          "1.0604e-03",
+          "1.0587e-03",
+          "6.7386e-04",
+          "5.3751e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 172.16724260000046,
+        "loads": {
+          "thrust_blade": 195.9034777208087,
+          "torque_blade": 7.982978765638729,
+          "thrust_hub": -1.93671795090462,
+          "torque_hub": 0.0009824380417117762,
+          "mean_shear_pa_blade": 74.7459489566921,
+          "thrust_nozzle": 182.4546120168817,
+          "mean_shear_pa_nozzle": 10.67646023384738
+        },
+        "KT_rotor": 0.262903940346021,
+        "KT_nozzle": 0.24485546143241108,
+        "KT_total": 0.507759401778432,
+        "10KQ": 0.4463840640644629,
+        "eta": 0.7278191425435168
+      },
+      {
+        "iteration": 200,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5733
+        },
+        "solver_iteration": 960,
+        "residual_row": [
+          "960",
+          "3.5791e-04",
+          "1.0414e-03",
+          "9.0882e-04",
+          "9.0670e-04",
+          "7.0202e-04",
+          "5.2307e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 191.054822099999,
+        "loads": {
+          "thrust_blade": 196.00444920728,
+          "torque_blade": 7.984569245042151,
+          "thrust_hub": -1.933717525887116,
+          "torque_hub": 0.000981210741914868,
+          "mean_shear_pa_blade": 74.75164307496989,
+          "thrust_nozzle": 182.4266605866784,
+          "mean_shear_pa_nozzle": 10.67444060313532
+        },
+        "KT_rotor": 0.26303944484019715,
+        "KT_nozzle": 0.24481795040287627,
+        "KT_total": 0.5078573952430734,
+        "10KQ": 0.44647299886947156,
+        "eta": 0.7278848282560778
+      },
+      {
+        "iteration": 220,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5689
+        },
+        "solver_iteration": 980,
+        "residual_row": [
+          "980",
+          "3.5345e-04",
+          "1.2245e-03",
+          "1.0779e-03",
+          "1.0697e-03",
+          "6.8777e-04",
+          "5.4881e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 211.1462696000017,
+        "loads": {
+          "thrust_blade": 196.2649990953467,
+          "torque_blade": 7.993161311669786,
+          "thrust_hub": -1.928275212889261,
+          "torque_hub": 0.000983406555067016,
+          "mean_shear_pa_blade": 74.7185722434259,
+          "thrust_nozzle": 182.4240285624662,
+          "mean_shear_pa_nozzle": 10.66877027129926
+        },
+        "KT_rotor": 0.26338910474938504,
+        "KT_nozzle": 0.24481441820659,
+        "KT_total": 0.508203522955975,
+        "10KQ": 0.44695344128734005,
+        "eta": 0.7278458612920439
+      },
+      {
+        "iteration": 240,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5628
+        },
+        "solver_iteration": 1000,
+        "residual_row": [
+          "1000",
+          "3.0092e-04",
+          "1.1155e-03",
+          "9.7735e-04",
+          "9.7685e-04",
+          "6.0276e-04",
+          "5.3240e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 231.0058812999996,
+        "loads": {
+          "thrust_blade": 196.1727502715007,
+          "torque_blade": 7.989149622897965,
+          "thrust_hub": -1.928090808935008,
+          "torque_hub": 0.0009824580010884757,
+          "mean_shear_pa_blade": 74.5622585425111,
+          "thrust_nozzle": 182.3891146823535,
+          "mean_shear_pa_nozzle": 10.65210603306076
+        },
+        "KT_rotor": 0.26326530613404875,
+        "KT_nozzle": 0.24476756351691736,
+        "KT_total": 0.5080328696509662,
+        "10KQ": 0.4467291197664768,
+        "eta": 0.727844577209223
+      },
+      {
+        "iteration": 260,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5598
+        },
+        "solver_iteration": 1020,
+        "residual_row": [
+          "1020",
+          "3.0826e-04",
+          "9.7295e-04",
+          "8.6320e-04",
+          "8.5334e-04",
+          "7.3401e-04",
+          "5.2688e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 251.08987360000174,
+        "loads": {
+          "thrust_blade": 196.2351114909326,
+          "torque_blade": 7.989646430991087,
+          "thrust_hub": -1.925088236818491,
+          "torque_hub": 0.0009831982282040982,
+          "mean_shear_pa_blade": 74.72126871950032,
+          "thrust_nozzle": 182.3830710418534,
+          "mean_shear_pa_nozzle": 10.66591100479265
+        },
+        "KT_rotor": 0.26334899535949885,
+        "KT_nozzle": 0.24475945290591652,
+        "KT_total": 0.5081084482654153,
+        "10KQ": 0.446756899774689,
+        "eta": 0.7279617337635905
+      },
+      {
+        "iteration": 280,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5593
+        },
+        "solver_iteration": 1040,
+        "residual_row": [
+          "1040",
+          "3.5005e-04",
+          "1.2092e-03",
+          "1.0657e-03",
+          "1.0505e-03",
+          "7.1536e-04",
+          "5.1428e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 270.87499849999585,
+        "loads": {
+          "thrust_blade": 196.2739238285144,
+          "torque_blade": 7.993290253600879,
+          "thrust_hub": -1.924851944478359,
+          "torque_hub": 0.0009824806387089872,
+          "mean_shear_pa_blade": 74.79647133979147,
+          "thrust_nozzle": 182.3292319530105,
+          "mean_shear_pa_nozzle": 10.66253613048886
+        },
+        "KT_rotor": 0.2634010818084124,
+        "KT_nozzle": 0.24468720044380549,
+        "KT_total": 0.5080882822522179,
+        "10KQ": 0.4469606513307235,
+        "eta": 0.7275865677348168
+      },
+      {
+        "iteration": 300,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5588
+        },
+        "solver_iteration": 1060,
+        "residual_row": [
+          "1060",
+          "3.0064e-04",
+          "1.0600e-03",
+          "9.4717e-04",
+          "9.2355e-04",
+          "6.8613e-04",
+          "5.5097e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 290.88301520000095,
+        "loads": {
+          "thrust_blade": 196.332559858629,
+          "torque_blade": 7.991569424671003,
+          "thrust_hub": -1.925228133294409,
+          "torque_hub": 0.000982696921606966,
+          "mean_shear_pa_blade": 74.67420355768712,
+          "thrust_nozzle": 182.3112218745539,
+          "mean_shear_pa_nozzle": 10.65834656433991
+        },
+        "KT_rotor": 0.2634797718017842,
+        "KT_nozzle": 0.2446630307830763,
+        "KT_total": 0.5081428025848606,
+        "10KQ": 0.4468644277738497,
+        "eta": 0.7278603780424061
+      },
+      {
+        "iteration": 320,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5552
+        },
+        "solver_iteration": 1080,
+        "residual_row": [
+          "1080",
+          "3.0788e-04",
+          "1.0361e-03",
+          "9.1887e-04",
+          "8.9699e-04",
+          "5.0986e-04",
+          "5.1465e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 310.6631871999998,
+        "loads": {
+          "thrust_blade": 196.3395640786855,
+          "torque_blade": 7.991923087345995,
+          "thrust_hub": -1.924178113180264,
+          "torque_hub": 0.0009822362031854353,
+          "mean_shear_pa_blade": 74.70961467762348,
+          "thrust_nozzle": 182.3256701386895,
+          "mean_shear_pa_nozzle": 10.65851264458637
+        },
+        "KT_rotor": 0.2634891715177736,
+        "KT_nozzle": 0.24468242046220096,
+        "KT_total": 0.5081715919799745,
+        "10KQ": 0.4468842035225778,
+        "eta": 0.7278900231385742
+      },
+      {
+        "iteration": 340,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5499
+        },
+        "solver_iteration": 1100,
+        "residual_row": [
+          "1100",
+          "3.4773e-04",
+          "1.0841e-03",
+          "9.3932e-04",
+          "9.3639e-04",
+          "6.6725e-04",
+          "5.3030e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 330.94687509999494,
+        "loads": {
+          "thrust_blade": 196.4153281843842,
+          "torque_blade": 7.994630831461611,
+          "thrust_hub": -1.923209414511997,
+          "torque_hub": 0.0009828132559308706,
+          "mean_shear_pa_blade": 74.72314685907554,
+          "thrust_nozzle": 182.3132086113583,
+          "mean_shear_pa_nozzle": 10.66810591180624
+        },
+        "KT_rotor": 0.2635908475173869,
+        "KT_nozzle": 0.24466569699880858,
+        "KT_total": 0.5082565445161955,
+        "10KQ": 0.4470356123961649,
+        "eta": 0.7278259612598091
+      },
+      {
+        "iteration": 360,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5442
+        },
+        "solver_iteration": 1120,
+        "residual_row": [
+          "1120",
+          "3.0992e-04",
+          "1.1535e-03",
+          "9.8487e-04",
+          "9.8704e-04",
+          "6.5477e-04",
+          "5.2788e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 350.86728980000044,
+        "loads": {
+          "thrust_blade": 196.5935911704012,
+          "torque_blade": 8.000276965497543,
+          "thrust_hub": -1.920271921492705,
+          "torque_hub": 0.0009817554058753721,
+          "mean_shear_pa_blade": 74.58403991563291,
+          "thrust_nozzle": 182.2982051025587,
+          "mean_shear_pa_nozzle": 10.66396154576673
+        },
+        "KT_rotor": 0.26383007778520534,
+        "KT_nozzle": 0.24464556217716926,
+        "KT_total": 0.5084756399623747,
+        "10KQ": 0.4473513271601901,
+        "eta": 0.7277826409120067
+      },
+      {
+        "iteration": 380,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5373
+        },
+        "solver_iteration": 1140,
+        "residual_row": [
+          "1140",
+          "3.3176e-04",
+          "1.1602e-03",
+          "1.0239e-03",
+          "1.0165e-03",
+          "5.7453e-04",
+          "5.2284e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 371.95593830000143,
+        "loads": {
+          "thrust_blade": 196.8870970951853,
+          "torque_blade": 8.012841163994862,
+          "thrust_hub": -1.914130539195471,
+          "torque_hub": 0.000982876552211059,
+          "mean_shear_pa_blade": 74.68243251219464,
+          "thrust_nozzle": 182.284243099263,
+          "mean_shear_pa_nozzle": 10.6629019109329
+        },
+        "KT_rotor": 0.2642239649435059,
+        "KT_nozzle": 0.24462682506374855,
+        "KT_total": 0.5088507900072545,
+        "10KQ": 0.4480538791964158,
+        "eta": 0.7274457873490386
+      },
+      {
+        "iteration": 400,
+        "last_reverse_flow_faces": {
+          "inlet": 9600,
+          "outlet": 5310
+        },
+        "solver_iteration": 1160,
+        "residual_row": [
+          "1160",
+          "3.3128e-04",
+          "1.1297e-03",
+          "9.7760e-04",
+          "9.6600e-04",
+          "5.1572e-04",
+          "5.1356e-04",
+          "0:00:00",
+          "0"
+        ],
+        "elapsed_s": 391.91196050000144,
+        "loads": {
+          "thrust_blade": 196.6924361397262,
+          "torque_blade": 8.005788979795836,
+          "thrust_hub": -1.916421360491212,
+          "torque_hub": 0.0009809854325726745,
+          "mean_shear_pa_blade": 74.712916664688,
+          "thrust_nozzle": 182.237119488922,
+          "mean_shear_pa_nozzle": 10.67512991621535
+        },
+        "KT_rotor": 0.26396272847737917,
+        "KT_nozzle": 0.24456358482428922,
+        "KT_total": 0.5085263133016684,
+        "10KQ": 0.4476595423535268,
+        "eta": 0.7273902811127569
+      }
+    ]
+  }
+}

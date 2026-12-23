@@ -1,0 +1,114 @@
+{
+  "files": {
+    "scdocx": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\geometry\\wigley_fn0267_vof_domain.scdocx",
+    "pmdb": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\geometry\\wigley_fn0267_vof_domain.pmdb",
+    "fmd": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\geometry\\wigley_fn0267_vof_domain.fmd"
+  },
+  "preferred_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\geometry\\wigley_fn0267_vof_domain.scdocx",
+  "bodies": {
+    "water": "fluid_water",
+    "air": "fluid_air",
+    "bois": {
+      "boi_wake": "boi_wake"
+    }
+  },
+  "named_selections": {
+    "inflow": 2,
+    "outflow": 2,
+    "side": 2,
+    "midplane": 2,
+    "midplane_finer": 3,
+    "top": 1,
+    "bottom": 1,
+    "interface": 2,
+    "ship": 3,
+    "boi_wake": 6
+  },
+  "hull_bbox_cfd": [
+    [
+      -1.5000000000000773,
+      -1.8369701987211248e-16,
+      -0.18750000000000003
+    ],
+    [
+      1.5000000000000773,
+      0.18060564607451646,
+      0.18750000000001996
+    ]
+  ],
+  "domain": {
+    "symmetry": "half",
+    "x_in": -3.7499999240604396,
+    "x_out": 5.999999878496703,
+    "y_min": 0.0,
+    "y_max": 2.6999999453235164,
+    "z_bottom": -1.03125,
+    "z_top": 0.28125,
+    "free_surface_z": 0.0,
+    "boi": {
+      "x_min": -4.049999917985275,
+      "x_max": 6.299999872421537,
+      "y_min": -0.14999999696241756,
+      "y_max": 1.049999978736923,
+      "z_min": -0.24375000000000002,
+      "z_max": 0.1875
+    },
+    "bois": [
+      {
+        "name": "boi_wake",
+        "shape": "box",
+        "enabled": true,
+        "center": [
+          1.1249999772181316,
+          0.4499999908872527,
+          -0.02812500000000001
+        ],
+        "size": [
+          10.349999790406812,
+          1.1999999756993405,
+          0.43125
+        ],
+        "yaw_deg": 0.0,
+        "radius": 0.5,
+        "height": 1.0,
+        "axis": "z",
+        "apex": [
+          0.0,
+          0.0
+        ],
+        "half_angle_deg": 19.47,
+        "length": 1.0,
+        "z_range": [
+          -0.3,
+          0.2
+        ],
+        "size_mesh": 0.04719999904417406,
+        "growth_rate": 1.2,
+        "auto": true,
+        "rule": "the wave zone around the hull and its near wake"
+      }
+    ],
+    "midplane_finer_band_z": [
+      -0.24375000000000002,
+      0.1875
+    ],
+    "midplane_finer": true,
+    "derivation": {
+      "x_in": "0.75 L ahead of the hull",
+      "x_out": "1.5 L behind the hull",
+      "z_bottom": "5.5 T below the free surface",
+      "z_top": "1.5 T above the free surface"
+    }
+  },
+  "log": [
+    "hull re-oriented to the CFD axes (axis=[0.0, 0.0, 1.0], angle=180.00 deg)",
+    "hull input: half hull on -y (hydro classification)",
+    "half hull mirrored from -y to +y",
+    "attitude trim=0.0 heel=0.0 drift=0.0 deg about the hydro-stage pivot, translate=(-0.00000,0,-0.00000)",
+    "fluid blocks: x[-3.75,6] y[0,2.7] z[-1.031,0] and z[0,0.2812]",
+    "hull subtracted from water and air blocks; hull solid removed",
+    "midplane imprinted at z = -0.2438 (water) and z = 0.1875 (air)",
+    "BOI boi_wake: box 10.3 x 1.2 x 0.431 m at (1.12, 0.45, -0.0281), yaw 0.0 deg -> named selection 'boi_wake' (6 faces)",
+    "named selections: {'inflow': 2, 'outflow': 2, 'side': 2, 'midplane': 2, 'midplane_finer': 3, 'top': 1, 'bottom': 1, 'interface': 2, 'ship': 3}"
+  ]
+}

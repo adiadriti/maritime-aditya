@@ -1,0 +1,107 @@
+{
+  "sector_multiplier": 4,
+  "j": "0.000",
+  "solver_iteration": 960,
+  "grid_sha256": "4ae00f565e89cd9b82fb4d6a7ff3c8f070718843512f7cc63aac61f5f646182d",
+  "history_sha256": "5b0a16eb08e28095f582d1aeb619eb2a3a37d34f1094b25dd6789e7c83f7c236",
+  "case_sha256": "f3710e09db5da5cc1a8c6979c95f60b167963a17237b05106b88278452a1f21b",
+  "data_sha256": "ec14c9ab6ad15e590850662f1801f3206081319ce7edec0bde04265cc38d07d9",
+  "wall_field": "SV_WALL_YPLUS_UTAU",
+  "walls": {
+    "blade": {
+      "faces": 13454,
+      "area_m2": 0.0160862175346521,
+      "mean": 0.27654085776812015,
+      "p95": 0.46513748912452046,
+      "maximum": 1.643534277095649,
+      "area_over_1_pct": 0.048667511377488704,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0,
+      "by_sector": [
+        {
+          "faces": 13454,
+          "area_m2": 0.0160862175346521,
+          "mean": 0.27654085776812015,
+          "p95": 0.46513748912452046,
+          "maximum": 1.643534277095649,
+          "area_over_1_pct": 0.048667511377488704,
+          "area_over_5_pct": 0.0,
+          "area_over_30_pct": 0.0
+        }
+      ]
+    },
+    "hub": {
+      "faces": 1802,
+      "area_m2": 0.004197232835149032,
+      "mean": 0.14315077660873782,
+      "p95": 0.18686112854128753,
+      "maximum": 0.30854303600103555,
+      "area_over_1_pct": 0.0,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0
+    },
+    "nozzle": {
+      "faces": 27434,
+      "area_m2": 0.05228460967968087,
+      "mean": 0.09440049649715399,
+      "p95": 0.21035147488490688,
+      "maximum": 0.46142073481731904,
+      "area_over_1_pct": 0.0,
+      "area_over_5_pct": 0.0,
+      "area_over_30_pct": 0.0
+    }
+  },
+  "flux": {
+    "inflow": {
+      "entering_kg_s": 11.298034863365217,
+      "leaving_kg_s": 1.8145384066810344,
+      "net_kg_s": -9.483496456684183,
+      "area_m2": 2.5435274734061903,
+      "mean_normal_m_s": 0.0037352053915578106,
+      "mean_normal_over_nD": 0.001037557053210503,
+      "reverse_faces": 135,
+      "faces": 570,
+      "reverse_kg_s": 1.8145384066810344
+    },
+    "outflow": {
+      "entering_kg_s": 0.15777666606132132,
+      "leaving_kg_s": 9.643224161954436,
+      "net_kg_s": 9.485447495893116,
+      "area_m2": 2.5435274734061903,
+      "mean_normal_m_s": 0.003735973835159349,
+      "mean_normal_over_nD": 0.001037770509766486,
+      "reverse_faces": 42,
+      "faces": 570,
+      "reverse_kg_s": 0.15777666606132132
+    }
+  },
+  "blade_integral": {
+    "pressure_N": 198.8835581011261,
+    "shear_N": -1.8286981709784769,
+    "thrust_N": 197.05485993014767,
+    "torque_Nm": 7.989471481955748,
+    "thrust_by_sector_N": [
+      49.26371498253692,
+      49.26371498253692,
+      49.26371498253692,
+      49.26371498253692
+    ],
+    "thrust_difference_N": 8.810729923425242e-13,
+    "torque_difference_Nm": 3.6415315207705135e-14
+  },
+  "nozzle_integral": {
+    "pressure_N": 187.3523657102294,
+    "shear_N": -0.34712626397396285,
+    "thrust_N": 187.00523944625544,
+    "thrust_difference_N": -3.979039320256561e-13
+  },
+  "radial_geometry": {
+    "max_grid_normal_m_s": 2.7491799819393644e-09,
+    "rms_grid_normal_m_s": 1.3565332547401844e-09,
+    "pressure_min_Pa": -257.9965431458291,
+    "pressure_max_Pa": 270.91486411104245
+  },
+  "imbalance_pct": 0.0205687629368858,
+  "net_imbalance_kg_s": 0.0019510392089330253,
+  "earlier_points": {}
+}

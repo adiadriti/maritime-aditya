@@ -1,0 +1,566 @@
+project_name: commercial_retrofit_demo
+work_dir: runs/commercial_retrofit_demo
+hull:
+  file: examples/transom/transom_full.step
+  mesh_file: null
+  units_scale: 22.0
+  cad_units_scale: 22.0
+  length_axis: +x
+  up_axis: +z
+  heel_deg: 0.0
+  drift_deg: 0.0
+  scale_ratio: 1.0
+waterline:
+  draft: 5.5
+  displacement_t: null
+  volume_m3: null
+  waterline_z: null
+  trim_deg: 0.0
+  lpp: null
+stability:
+  lcg: null
+  kg: 0.1
+  tcg: 0.0
+  tow_height: null
+  gz_max_deg: 90
+  gz_step_deg: 5
+  hydrostatic_curves: true
+speed:
+  speed_ms: null
+  speed_knots: 12.5
+  froude: null
+  at_scale: model
+waves:
+  enabled: false
+  spectrum: regular_stokes5
+  wave_height_m: 0.06
+  wave_period_s: 1.25
+  heading_deg: 180.0
+  gamma: 3.3
+  n_components: 24
+  at_scale: model
+sweep:
+  enabled: false
+  unit: m/s
+  speeds: []
+  speed_min: 0.9
+  speed_max: 1.7
+  n_speeds: 5
+  include_design_speed: true
+  scale_iterations_with_speed: true
+  max_iteration_factor: 2.0
+  iterations_per_speed: null
+  warm_start: true
+  size_mesh_for_max_speed: true
+  waves_sized_for: top
+  reuse_mesh: true
+  free_motion: false
+gravity: 9.81
+fluids:
+  water:
+    type: sea
+    temperature_c: 15.0
+    table_file: null
+    density: 1026.021
+    viscosity: 0.001220144
+  air:
+    density_option: constant
+    density: 1.225
+    viscosity: 1.7894e-05
+holtrop:
+  c_stern: 0
+  include_correlation_allowance: false
+domain:
+  preset: ittc
+  symmetry: full
+  upstream_L: 1.5
+  downstream_L: 2.5
+  wave_window_wavelengths: 1.6
+  half_width_L: 1.5
+  depth_T: 6.0
+  min_depth_L: 1.0
+  air_height_T: 2.0
+  min_air_L: 0.5
+  boi:
+    x_margin_L: 0.1
+    y_margin_L: 0.05
+    half_width_L: 0.4
+    below_T: 1.3
+    above_T: 1.0
+  bois:
+  - name: boi_wake
+    shape: box
+    enabled: true
+    center:
+    - 44.0
+    - 0.0
+    - -0.8250000000000002
+    size:
+    - 457.6
+    - 70.4
+    - 12.65
+    yaw_deg: 0.0
+    radius: 0.5
+    height: 1.0
+    axis: z
+    apex:
+    - 0.0
+    - 0.0
+    half_angle_deg: 19.47
+    length: 1.0
+    z_range:
+    - -0.3
+    - 0.2
+    size_mesh: 0.8025903067816552
+    growth_rate: 1.2
+    auto: true
+    rule: the wave zone around the hull and its near wake
+boundaries:
+  types: {}
+  hull_face_groups: {}
+  auto_groups: false
+propeller:
+  enabled: true
+  name: propeller
+  arrangement: single
+  twin_hand: outward
+  y_over_B: 0.0
+  placement: auto
+  x: null
+  y: 0.0
+  z: null
+  diameter: null
+  hub_diameter: null
+  x_over_L_from_fp: 1.0
+  z_over_T: -0.6
+  diameter_over_T: 0.5
+  hub_ratio: 0.175
+  tip_clearance_over_D: 0.25
+  clearance_07R_over_D: null
+  baseline_clearance_over_D: null
+  tip_immersion_over_D: null
+  n_radial: 12
+  n_circ: 72
+  model: disk
+  hand: right
+  open_water:
+    source: synthesized_blade
+    Z: 5
+    AE_A0: 0.81902
+    P_D: 0.98242
+    table:
+    - - 0.0
+      - 0.469439
+      - 0.0563007
+    - - 0.102708
+      - 0.444337
+      - 0.0545953
+    - - 0.205416
+      - 0.402868
+      - 0.0515262
+    - - 0.308124
+      - 0.35831
+      - 0.0479018
+    - - 0.410832
+      - 0.310847
+      - 0.0436895
+    - - 0.51354
+      - 0.26036
+      - 0.0388337
+    - - 0.567843
+      - 0.232006
+      - 0.035896
+    - - 0.616248
+      - 0.206731
+      - 0.0332773
+    - - 0.718956
+      - 0.149846
+      - 0.0269619
+    - - 0.821664
+      - 0.089594
+      - 0.0198292
+    - - 0.924372
+      - 0.025869
+      - 0.0118206
+    - - 1.02708
+      - -0.04143
+      - 0.0028783
+    - - 1.129788
+      - -0.112401
+      - 1.0e-05
+    file: runs/commercial_retrofit_demo/blade_design/synthesized_open_water.csv
+    chord_07_over_D: 0.39307
+    thickness_07_over_c: 0.0352
+    test_reynolds: null
+    radial_loading:
+      r_over_R:
+      - 0.189909
+      - 0.217072
+      - 0.269547
+      - 0.343759
+      - 0.434649
+      - 0.536024
+      - 0.640976
+      - 0.742351
+      - 0.833241
+      - 0.907453
+      - 0.959928
+      - 0.987091
+      dT_dr:
+      - 15320.024866
+      - 21492.526986
+      - 36578.109983
+      - 62258.117756
+      - 97811.375346
+      - 141969.025029
+      - 185850.880968
+      - 216843.05137
+      - 210176.87074
+      - 166879.551918
+      - 103586.23717
+      - 54215.747553
+      dQ_dr:
+      - 5886.973268
+      - 8045.514419
+      - 14504.891656
+      - 26936.215797
+      - 45850.733332
+      - 70288.019881
+      - 94031.023533
+      - 107297.60935
+      - 99264.176153
+      - 74293.109295
+      - 44494.652222
+      - 23831.96279
+    synthesized_summary:
+      Z: 5
+      D_m: 3.08
+      D_ship_m: 3.08
+      D_model_m: 3.08
+      scale_eff: 1.0
+      hub_ratio: 0.175
+      hand: right
+      n_propellers: 1
+      AE_A0: 0.81902
+      P_D_07: 0.98242
+      P_D_07R: 0.98242
+      J_design: 0.56784
+      KT_design: 0.23201
+      KQ_design: 0.035896
+      eta_0: 0.58412
+      RPM_ship: 166.57
+      open_water_csv: runs/commercial_retrofit_demo/blade_design/synthesized_open_water.csv
+  synthesized_D_model_m: 3.08
+propeller_design:
+  enabled: true
+  blades:
+  - 3
+  - 4
+  - 5
+  - 6
+  shaft_rpm: null
+  diameter_rule: efficiency
+  diameter_tolerance: 0.01
+  max_diameter_over_T: 0.75
+  wake_source: auto
+  cavitation_line: '5'
+  keller_K: null
+  shaft_efficiency: 0.99
+  sea_margin: 0.15
+  engine_margin: 0.1
+  vapour_pressure_Pa: 1705.0
+  atmospheric_pressure_Pa: 101325.0
+  behind_diameter_factor: null
+powering:
+  propeller_update: synthesized_blade
+  max_passes: 2
+  pass_tolerance: 0.01
+  same_mesh_floor: 0.6
+  settle_iterations: 200
+  bare_iterations: 1500
+  self_propelled_iterations: null
+  thickness_over_D: 0.05
+  inflow_offset_over_D: 0.5
+  relax: 0.6
+  max_step: 0.15
+  tolerance: 0.005
+  inflow_to_disk: true
+  rpm_start: null
+  window: 100
+  rudder_wake: 0.04
+  twin_wake_scaling: null
+  blade_roughness: 3.0e-05
+open_water_check:
+  J:
+  - 0.3
+  - 0.5
+  - 0.7
+  upstream_over_D: 4.0
+  downstream_over_D: 8.0
+  half_width_over_D: 7.0
+  growth: 1.15
+  cells_across: 3
+  cells_radius: 12
+  iterations: 800
+  min_iterations: 200
+mesh:
+  reference_length: 3.014
+  scale_with_length: true
+  auto_size: true
+  cells_per_wavelength: 33
+  auto_bois: true
+  quality: medium
+  size_factor: 1.0
+  yplus_factor: 1.0
+  min_size: 0.01
+  max_size: 0.08
+  growth_rate: 1.2
+  curvature_normal_angle: 18
+  face_size_ship: 0.01
+  boi_size: 0.04
+  prism_first_height: 0.001
+  prism_layers: 25
+  prism_growth: 1.05
+  adapt_prism_band_to_speed: true
+  prism_band_fraction_of_head: 0.44
+  hull_prisms:
+    enabled: true
+    target_yplus: 150.0
+    layers: 10
+    growth: 1.2
+    auto: true
+    first_height: null
+    target_mode: auto
+  refinement:
+    levels:
+      coarse: 1.4142
+      medium: 1.0
+      fine: 0.7071
+    run_levels:
+    - coarse
+    - medium
+    - fine
+  volume_fill: poly-hexcore
+  peel_layers: 1
+  parallel_meshing: true
+  improve_surface_mesh: false
+  midplane_finer: false
+  fluent_share_topology: false
+  processor_count: 8
+solver:
+  processor_count: 16
+  gpu: false
+  precision: double
+  ui_mode: hidden_gui
+  product_version: null
+  motion: captive
+  iterations: 3000
+  time_scale_factor: 0.1
+  length_scale_method: conservative
+  autosave_every: 500
+  convergence_criterion: none
+  report_frequency: 1
+  stop_check_every: 20
+  divergence_retry:
+    enabled: true
+    max_retries: 2
+    factor: 0.5
+  convergence:
+    stop_on: none
+    residual_target: 0.001
+    equations: []
+    quantity: cd_drag
+    window: 200
+    tolerance_pct: 0.5
+    min_iterations: 200
+  bottom_level: null
+  turbulence:
+    specification: viscosity_ratio
+    intensity: 0.005
+    viscosity_ratio: 2.0
+    length_scale_L: 0.03
+  numerical_beach:
+    enabled: true
+    wavelengths: 2.0
+    max_share_behind_stern: 0.5
+    min_wavelengths: 0.5
+    damping_type: One Dimensional
+    relative: true
+    linear_resistance: null
+    quadratic_resistance: null
+  interface_adaption:
+    enabled: false
+    frequency: 100
+    max_level: 2
+    min_cell_length: null
+    stop_after_iteration: null
+  advanced:
+    turbulence_model: sst
+    wall_treatment: default
+    curvature_correction: false
+    production_limiter: true
+    turbulence_damping: true
+    turbulence_damping_factor: 10.0
+    vof_formulation: implicit
+    vof_scheme: compressive
+    interface_type: sharp
+    anti_diffusion: true
+    anti_diffusion_factor: 1.0
+    vof_cutoff: 1.0e-08
+    pressure_scheme: modified-body-force-weighted
+    momentum_scheme: second-order-upwind
+    turbulence_scheme: second-order-upwind
+    gradient_scheme: green-gauss-node-based
+    warped_face_gradient_correction: true
+    urf_pressure: 0.7
+    urf_momentum: 0.3
+    urf_volume_fraction: 0.5
+    urf_turbulence: null
+post:
+  save_pictures: true
+  fluent_scenes: true
+  pyfluent_visualization: false
+  picture_resolution:
+  - 1920
+  - 1080
+  mesh_pictures: true
+  surfaces_3d: true
+  cfd_views: true
+  renders_3d: true
+  flow_field: true
+  flow_field_studies: false
+  flow_field_density: 1.0
+  flow_field_timeout_s: 900
+  wave_profile_csv: true
+  free_surface_csv: true
+  yplus_report: true
+  nominal_wake: true
+  ittc78_extrapolation:
+    enabled: false
+    scale: 1.0
+    ship_speed_ms: null
+    roughness_ks: 0.00015
+    one_plus_k: null
+    air_transverse_area_m2: null
+    air_drag_coefficient: 0.8
+    air_density: 1.226
+sequence:
+  enabled: false
+  levels: 5
+  ratio: null
+  free_motion: true
+  level_iterations: 600
+  level_tolerance_pct: 2.0
+  level_window: 100
+  step_limit: 0.25
+  attitude_tolerance: 0.0001
+  interpolate: true
+  resume: true
+  level_attitude_stop: true
+  repeat_last: 1
+report:
+  pdf: true
+  html: true
+  pptx: true
+  html_plotlyjs: embed
+  author: Adriti Techno Engineering
+  client: WDB
+  title: null
+  project_number: null
+  revision: null
+  checked_by: null
+  approved_by: null
+  date: null
+  client_logo: null
+database:
+  path: runs/index.sqlite
+tank:
+  extrapolate_to_full_scale: false
+  scale: 1.0
+commercial:
+  simulation_scale_mode: full_scale
+  design_scale_ratio: 22.0
+  cad_drawn_at: ship
+  vessel_class: general_cargo
+  sfoc_g_kwh: 176.0
+  sea_margin_pct: 15.0
+  sea_days_per_year: 260.0
+  base_scale_factor: 22.0
+  native_hull_length_m: 88.0
+blade_studio:
+  inputs:
+    kind: fpp
+    operating_regime: transit
+    bollard_pull_req_kN: 0.0
+    bollard_deduction_t: 0.04
+    transit_speed_ms: 6.5
+    transit_weight_pct: 25.0
+    arrangement: single
+    y_shaft_m: 0.0
+    shaft_inclination_deg: 0.0
+    Z: 5
+    hand: right
+    D_m: 3.08
+    hub_ratio: 0.175
+    ship_speed_ms: 6.431
+    thrust_req_kN: 165.99
+    engine_mode: free_rpm
+    shaft_rpm: 166.57
+    light_running_margin_pct: 4.0
+    wake_fraction_eff: 0.245
+    thrust_deduction: 0.175
+    shaft_immersion_m: 3.9
+    enable_rans_bem_coupling: false
+    section_mode: inverse_eppler
+    nozzle_profile: none
+    rudder_mode: twisted_rudder
+    rudder_span_over_D: 1.05
+    rudder_chord_over_D: 0.62
+    rudder_yield_MPa: 355.0
+    costa_bulb: true
+    pbcf_enabled: true
+    pss_enabled: false
+    max_skew_deg: 24.0
+    optimize_skew: true
+    allow_tip_rake: true
+    rake_deg: 4.0
+    tip_unloading_pct: 14.0
+    max_pressure_pulse_kPa: 2.5
+    urn_notation: DNV_SILENT_E
+    material: Cu3_NAB
+    class_society: DNV+ABS
+    ice_class: none
+    iso_class: S
+    opt_mode: parametric_opt
+    sobol_samples: 24
+    tsearch_iters: 12
+    fillet_enabled: true
+    fillet_r_le_over_t: 0.24
+    fillet_r_mid_over_t: 0.72
+    fillet_r_te_over_t: 0.2
+    auto_inject_vof: true
+    auto_run_mrf: false
+    mrf_mode: full_mrf
+    mrf_multi_j: true
+    mrf_iterations: 180
+    rans_gpu: false
+    export_cad: true
+  design_scale: 1.0
+  model_disk_cfd:
+  - 42.11049093680674
+  - 0.0
+  - -4.034574078939658
+  pinned_client_blade:
+    label: Client Existing 4-Blade Stock B4-72 (D=2.42m, 232 RPM)
+    Z: 4
+    D_m: 2.42
+    D_ship_m: 2.42
+    P_D: 0.6381
+    AE_A0: 0.3564
+    skew_deg: 5.9
+    rpm: 336.53
+    eta_0: 0.5466
+    P_D_kW: 1455.076
+    pulse_kpa: 2.415
+    urn_margin_db: 8.0
+    eri: 1.7223

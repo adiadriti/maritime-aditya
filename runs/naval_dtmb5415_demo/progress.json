@@ -1,0 +1,24 @@
+{
+ "stages": [
+  "report"
+ ],
+ "stage_count": 1,
+ "stage_index": 0,
+ "stage": "report",
+ "task": null,
+ "run_started": 1796534283.4625401,
+ "finished": true,
+ "failed": null,
+ "fraction": 1.0,
+ "updated": 1796534311.5599155,
+ "elapsed_s": 28.09737539291382,
+ "rate_s_per_iter": null,
+ "eta_s": null,
+ "eta": "\u2014",
+ "elapsed": "0:28",
+ "stage_fraction": 0.0,
+ "percent": 100.0,
+ "summary": "report \u00b7 finished",
+ "stage_started": 1796534283.4675858,
+ "stage_elapsed_s": 28.092329740524292
+}

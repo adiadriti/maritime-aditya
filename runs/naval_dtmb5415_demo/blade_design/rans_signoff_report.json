@@ -1,0 +1,131 @@
+{
+  "solver": "Ansys Fluent 2026 R1 (3D Poly-Hexcore MRF [full_mrf] k-omega SST, Native GPU)",
+  "mrf_mode": "full_mrf",
+  "gpu_active": true,
+  "gpu_hardware": {
+    "available": true,
+    "count": 1,
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_mib": 8151,
+    "vram_free_mib": 4972,
+    "driver": "621.40",
+    "label": "NVIDIA GeForce RTX 5070 Laptop GPU (8151 MiB VRAM, driver 621.40)",
+    "devices": [
+      {
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_mib": 8151,
+        "vram_free_mib": 4972,
+        "driver": "621.40"
+      }
+    ]
+  },
+  "domain": {
+    "domain_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_full_mrf_domain.step",
+    "domain_pmdb": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_full_mrf_domain.pmdb",
+    "domain_stl": null,
+    "mode": "full_mrf",
+    "x_inlet_m": 49.58,
+    "x_outlet_m": 95.84,
+    "R_outer_m": 17.99,
+    "R_mrf_m": 4.051275615800523,
+    "brep_valid": true,
+    "xcaf_named_selections": {
+      "outer_slip": 1,
+      "inflow": 1,
+      "outflow": 1,
+      "dummy_shaft": 3,
+      "mrf_interface": 6,
+      "rotor_wall": 25
+    },
+    "stl_zone_facets": {}
+  },
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_propeller.msh.h5",
+  "case_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_final.cas.h5",
+  "data_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_final.dat.h5",
+  "scene_npz": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_openwater\\openwater_mrf_scene.npz",
+  "mesh_cells": 575332,
+  "min_orthogonal_quality": 0.0,
+  "J_design": 1.02156,
+  "sigma_n": 3.2119,
+  "T_rans_N": 322995.8983,
+  "Q_rans_Nm": 430575.03359,
+  "P_D_rans_W": 5032552.944,
+  "P_D_rans_kW": 5032.55294,
+  "KT_rans": 0.13034,
+  "KQ_rans": 0.033803,
+  "10KQ_rans": 0.33803,
+  "eta_0_rans": 0.6269,
+  "KT_bem_vs_rans_pct": 28.53,
+  "10KQ_bem_vs_rans_pct": 24.88,
+  "operating_points": [
+    {
+      "J": 0.73552,
+      "V_A_ms": 7.03262,
+      "iterations": 220,
+      "T_N": 699529.0071,
+      "Q_Nm": 735678.44969,
+      "KT": 0.28228,
+      "KQ": 0.057756,
+      "10KQ": 0.57756,
+      "eta_0": 0.5721,
+      "KT_bem": null,
+      "10KQ_bem": null,
+      "is_design": false
+    },
+    {
+      "J": 1.02156,
+      "V_A_ms": 9.76757,
+      "iterations": 220,
+      "T_N": 322995.8983,
+      "Q_Nm": 430575.03359,
+      "KT": 0.13034,
+      "KQ": 0.033803,
+      "10KQ": 0.33803,
+      "eta_0": 0.6269,
+      "KT_bem": null,
+      "10KQ_bem": null,
+      "is_design": true
+    },
+    {
+      "J": 1.2463,
+      "V_A_ms": 11.91641,
+      "iterations": 165,
+      "T_N": 2852.9816,
+      "Q_Nm": 141579.15299,
+      "KT": 0.00115,
+      "KQ": 0.011115,
+      "10KQ": 0.11115,
+      "eta_0": 0.0205,
+      "KT_bem": null,
+      "10KQ_bem": null,
+      "is_design": false
+    }
+  ],
+  "cavitation": {
+    "enabled": false
+  },
+  "viscous_pitch_trim": {
+    "KT_cfd": 0.13033738442523335,
+    "KT_target": 0.10874661222992445,
+    "relative_error": -0.19854202124162945,
+    "delta_P_D_07": -0.04906993680752023,
+    "delta_phi_deg": -0.9526850271977353
+  },
+  "open_water_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\open_water_cfd.csv",
+  "viscous_trimmed_running_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_running.step",
+  "viscous_trimmed_running_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_running.igs",
+  "viscous_trimmed_brep_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_brep.usdc",
+  "viscous_trimmed_brep_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_brep.usda",
+  "viscous_trimmed_stern_assembly_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_stern_assembly.usdc",
+  "viscous_trimmed_stern_assembly_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_stern_assembly.usda",
+  "viscous_trimmed_unloaded_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_unloaded.step",
+  "viscous_trimmed_unloaded_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_unloaded.igs",
+  "viscous_trimmed_cmm_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_viscous_trimmed_cmm_inspection.csv",
+  "port_viscous_trimmed_running_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_port_viscous_trimmed_running.step",
+  "port_viscous_trimmed_unloaded_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_port_viscous_trimmed_unloaded.step",
+  "port_viscous_trimmed_cmm_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\propeller_port_viscous_trimmed_cmm_inspection.csv",
+  "report_json": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\blade_design\\rans_signoff_report.json",
+  "KT_ow_bem": 0.10141,
+  "10KQ_ow_bem": 0.27068,
+  "eta_0_ow_bem": 0.6091
+}

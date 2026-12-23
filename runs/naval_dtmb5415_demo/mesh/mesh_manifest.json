@@ -1,0 +1,73 @@
+{
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\mesh\\naval_dtmb5415_combatant_cpp_hull.msh.h5",
+  "working_unit": "m",
+  "labels": [
+    "boi-boi_propdisk_port",
+    "boi-boi_propdisk_stbd",
+    "boi-boi_wake",
+    "boi_propdisk_port",
+    "boi_propdisk_stbd",
+    "boi_wake",
+    "bottom",
+    "fluid_air",
+    "fluid_water",
+    "inflow",
+    "interface",
+    "outflow",
+    "ship",
+    "side",
+    "top"
+  ],
+  "boundaries": {
+    "bottom": "symmetry",
+    "inflow": "pressure-inlet",
+    "interface": "internal",
+    "outflow": "pressure-outlet",
+    "ship": "wall",
+    "side": "symmetry",
+    "top": "symmetry"
+  },
+  "stats": {
+    "cell_count": 989797,
+    "orthogonal_quality": [
+      989797,
+      0.1006634332041954,
+      1.0,
+      0.9264649185060037,
+      0.0,
+      0
+    ],
+    "min_orthogonal_quality": 0.1006634332041954,
+    "mean_orthogonal_quality": 0.9264649185060037
+  },
+  "cell_count": 989797,
+  "hull_prisms": {
+    "enabled": true,
+    "offset_method": "smooth-transition",
+    "labels": [
+      "ship"
+    ],
+    "layers": 8,
+    "growth": 1.22,
+    "transition_ratio": 0.272,
+    "target_yplus": 300.0
+  },
+  "size_factor": 1.44,
+  "symmetry": "full",
+  "sizing_speed": 10.28888888888889,
+  "log": [
+    "imported C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\geometry\\naval_dtmb5415_combatant_cpp_domain.scdocx (working unit m); labels: ['boi-boi_propdisk_port', 'boi-boi_propdisk_stbd', 'boi-boi_wake', 'boi_propdisk_port', 'boi_propdisk_stbd', 'boi_wake', 'bottom', 'fluid_air', 'fluid_water', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top']",
+    "local sizing: face 0.9498 m on ['ship']; BOIs: boi_wake=2.985m on ['boi_wake'], boi_propdisk_stbd=0.246m on ['boi_propdisk_stbd'], boi_propdisk_port=0.246m on ['boi_propdisk_port']",
+    "WARN : Generate the Surface Mesh: To improve the quality, insert the 'Improve Surface Mesh' task\n",
+    "surface mesh: min 0.246 max 8.141 m",
+    "Describe Geometry: The geometry consists of both fluid and solid regions and/or voids",
+    "Update Boundaries: typing the geometry labels ['bottom', 'inflow', 'interface', 'outflow', 'ship', 'side', 'top'] (previous type taken as wall)",
+    "boundaries: {'bottom': 'symmetry', 'inflow': 'pressure-inlet', 'interface': 'internal', 'outflow': 'pressure-outlet', 'ship': 'wall', 'side': 'symmetry', 'top': 'symmetry'}",
+    "prism layers on ['interface']: 8 x uniform, h1 0.1018 m, GR 1.25 (band 2.019 m each side)",
+    "hull prism layers on ['ship']: 8 x smooth-transition (ratio 0.272, GR 1.22)",
+    "WARN : Generate the Volume Mesh: Stair-stepping of all boundary layers occurred at 1 locations ",
+    "auto-node-move quality improvement skipped: An error or interrupt occurred in the previous operation.\n       Details have been printed to the text console transcript.\nError Object: #f",
+    "volume mesh: 989797 cells, minimum orthogonal quality 0.1006634332041954",
+    "mesh written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\mesh\\naval_dtmb5415_combatant_cpp_hull.msh.h5"
+  ]
+}

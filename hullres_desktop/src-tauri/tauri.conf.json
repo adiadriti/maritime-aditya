@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Adriti Maritime Studio",
+  "version": "0.46.0",
+  "identifier": "com.adriti.maritimestudio",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Adriti Maritime Studio 0.46.0  \u00b7  Engineering Preview",
+        "width": 1480,
+        "height": 900,
+        "minWidth": 1160,
+        "minHeight": 720,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' tauri://localhost http://tauri.localhost https://tauri.localhost blob:; style-src 'self' 'unsafe-inline' tauri://localhost http://tauri.localhost https://tauri.localhost blob: data:; img-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost http://127.0.0.1:* http://localhost:* blob: data:; font-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost blob: data:; media-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost http://127.0.0.1:* http://localhost:* blob: data:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost tauri://localhost http://tauri.localhost https://tauri.localhost http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:* blob: data:; frame-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost http://127.0.0.1:* http://localhost:* blob: data:; child-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost http://127.0.0.1:* http://localhost:* blob: data:; object-src 'self' http://127.0.0.1:* http://localhost:* blob: data:; worker-src 'self' tauri://localhost http://tauri.localhost https://tauri.localhost blob:; base-uri 'self'; form-action 'self' http://127.0.0.1:* http://localhost:*"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

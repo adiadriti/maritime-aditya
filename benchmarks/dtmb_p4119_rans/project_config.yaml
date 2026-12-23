@@ -1,0 +1,33 @@
+project_name: dtmb_p4119_rans
+work_dir: .
+hull:
+  file: ../../examples/wigley/wigley_half.step
+  mesh_file: ../../examples/wigley/wigley_half.stl
+waterline:
+  draft: 0.1875
+speed:
+  speed_ms: 2.539
+propeller:
+  enabled: true
+  diameter: 0.3048
+  hub_ratio: 0.2
+  hand: right
+  open_water:
+    source: file
+    file: open_water_cfd.csv
+    csv_file: open_water_cfd.csv
+    Z: 3
+    AE_A0: 0.608
+    P_D: 1.084
+blade_studio:
+  design_scale: 1.0
+  inputs:
+    benchmark_preset: P4119
+    kind: fpp
+    Z: 3
+    D_m: 0.3048
+    hub_ratio: 0.2
+    shaft_rpm: 600.0
+    ship_speed_ms: 2.539
+    wake_fraction: 0.0
+    section_mode: naca66_a08

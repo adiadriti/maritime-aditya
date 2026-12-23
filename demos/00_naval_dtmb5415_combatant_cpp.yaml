@@ -1,0 +1,655 @@
+project_name: naval_dtmb5415_combatant_cpp
+work_dir: runs/naval_dtmb5415_demo
+hull:
+  file: examples/dtmb5415/dtmb5415_full.step
+  mesh_file: examples/dtmb5415/dtmb5415_full.stl
+  units_scale: 1.0
+  cad_units_scale: 1.0
+  length_axis: +x
+  up_axis: +z
+  heel_deg: 0.0
+  drift_deg: 0.0
+  scale_ratio: 1.0
+waterline:
+  draft: 6.15
+  displacement_t: null
+  volume_m3: null
+  waterline_z: null
+  trim_deg: 0.0
+  lpp: null
+stability:
+  lcg: null
+  kg: 7.55
+  tcg: 0.0
+  tow_height: null
+  gz_max_deg: 90
+  gz_step_deg: 5
+  hydrostatic_curves: true
+speed:
+  speed_ms: null
+  speed_knots: 20.0
+  froude: null
+  at_scale: ship
+waves:
+  enabled: false
+  spectrum: jonswap
+  wave_height_m: 2.5
+  wave_period_s: 8.8
+  heading_deg: 180.0
+  gamma: 3.3
+  n_components: 32
+  at_scale: ship
+  preset_id: wmo_ss4
+sweep:
+  enabled: false
+  unit: m/s
+  speeds: []
+  speed_min: 0.9
+  speed_max: 1.7
+  n_speeds: 5
+  include_design_speed: true
+  scale_iterations_with_speed: true
+  max_iteration_factor: 2.0
+  iterations_per_speed: null
+  warm_start: true
+  size_mesh_for_max_speed: true
+  waves_sized_for: top
+  reuse_mesh: true
+  free_motion: false
+gravity: 9.81
+fluids:
+  water:
+    type: sea
+    temperature_c: 15.0
+    table_file: null
+    density: 1026.021
+    viscosity: 0.001220144
+  air:
+    density_option: constant
+    density: 1.225
+    viscosity: 1.7894e-05
+holtrop:
+  c_stern: 0
+  include_correlation_allowance: false
+domain:
+  preset: ittc
+  symmetry: full
+  upstream_L: 1.5
+  downstream_L: 2.5
+  wave_window_wavelengths: 1.6
+  half_width_L: 1.5
+  depth_T: 18.0
+  min_depth_L: 0.78
+  air_height_T: 6.0
+  min_air_L: 0.26
+  boi:
+    x_margin_L: 0.1
+    y_margin_L: 0.05
+    half_width_L: 0.43
+    below_T: 1.5
+    above_T: 1.15
+  bois:
+  - name: boi_wake
+    shape: box
+    enabled: true
+    center:
+    - 68.67499924743399
+    - 0.0
+    - -1.0762500000000008
+    size:
+    - 743.0500015694472
+    - 122.12000000892114
+    - 16.2975
+    yaw_deg: 0.0
+    radius: 0.5
+    height: 1.0
+    axis: z
+    apex:
+    - 0.0
+    - 0.0
+    half_angle_deg: 19.47
+    length: 1.0
+    z_range:
+    - -0.3
+    - 0.2
+    size_mesh: 2.072992700881364
+    growth_rate: 1.2
+    auto: true
+    rule: the wave zone around the hull and its near wake
+boundaries:
+  types: {}
+  hull_face_groups: {}
+  auto_groups: false
+propeller:
+  enabled: true
+  name: propeller
+  arrangement: twin
+  twin_hand: outward
+  y_over_B: 0.244
+  placement: absolute
+  x: 65.0
+  y: 4.65064
+  z: -5.0706
+  diameter: 5.14
+  hub_diameter: 1.5419999999999998
+  x_over_L_from_fp: null
+  z_over_T: null
+  diameter_over_T: null
+  hub_ratio: 0.3
+  tip_clearance_over_D: 0.28
+  clearance_07R_over_D: null
+  baseline_clearance_over_D: -0.3
+  tip_immersion_over_D: null
+  n_radial: 12
+  n_circ: 72
+  model: disk
+  hand: right
+  open_water:
+    source: synthesized_blade
+    Z: 5
+    AE_A0: 0.74062
+    P_D: 1.30262
+    table:
+    - - 0.0
+      - 0.564626
+      - 0.095962
+    - - 0.136183
+      - 0.527603
+      - 0.0926911
+    - - 0.272366
+      - 0.477167
+      - 0.0876731
+    - - 0.408549
+      - 0.423077
+      - 0.0813738
+    - - 0.544732
+      - 0.365276
+      - 0.0736831
+    - - 0.680915
+      - 0.303569
+      - 0.0644792
+    - - 0.817098
+      - 0.23777
+      - 0.0536413
+    - - 0.953281
+      - 0.1677
+      - 0.0410512
+    - - 1.02156
+      - 0.13034
+      - 0.033803
+    - - 1.089464
+      - 0.093186
+      - 0.0265947
+    - - 1.225647
+      - 0.014065
+      - 0.0101619
+    - - 1.36183
+      - -0.069819
+      - 1.0e-05
+    - - 1.498013
+      - -0.158614
+      - 1.0e-05
+    file: runs/naval_dtmb5415_demo/blade_design/synthesized_open_water.csv
+    chord_07_over_D: 0.4173
+    thickness_07_over_c: 0.06001
+    test_reynolds: 40745529.8
+    radial_loading:
+      r_over_R:
+      - 0.313844
+      - 0.33682
+      - 0.381208
+      - 0.443981
+      - 0.520863
+      - 0.606613
+      - 0.695387
+      - 0.781137
+      - 0.858019
+      - 0.920792
+      - 0.96518
+      - 0.988156
+      dT_dr:
+      - 0.0
+      - 0.0
+      - 57366.740137
+      - 101519.73349
+      - 159619.818608
+      - 219517.148708
+      - 254488.993706
+      - 253811.948605
+      - 222806.88418
+      - 175430.341882
+      - 118258.770117
+      - 74829.440928
+      dQ_dr:
+      - 0.0
+      - 0.0
+      - 78411.742201
+      - 135175.36096
+      - 209662.786992
+      - 274228.103194
+      - 307154.365573
+      - 299309.444922
+      - 257708.64705
+      - 200669.856977
+      - 138783.921118
+      - 87145.732847
+    synthesized_summary:
+      Z: 5
+      D_m: 5.14
+      D_ship_m: 5.14
+      D_model_m: 5.14
+      scale_eff: 1.0
+      hub_ratio: 0.3
+      hand: right
+      n_propellers: 2
+      AE_A0: 0.74062
+      P_D_07: 1.30262
+      P_D_07R: 1.30262
+      J_design: 1.02156
+      KT_design: 0.13034
+      KQ_design: 0.033803
+      KT_active_design: 0.13034
+      KQ_active_design: 0.033803
+      eta_0: 0.6269
+      RPM_ship: 108.825
+      curve_scale: ship
+      Re_ship_07R: 40745529.8
+      Re_test_07R: 40745529.8
+      dKT_ittc78: 0.0
+      dKQ_ittc78: 0.0
+      open_water_csv: runs\naval_dtmb5415_demo\blade_design\synthesized_open_water.csv
+    curve_scale: ship
+    ship_table:
+    - - 0.0
+      - 0.564626
+      - 0.095962
+    - - 0.136183
+      - 0.527603
+      - 0.0926911
+    - - 0.272366
+      - 0.477167
+      - 0.0876731
+    - - 0.408549
+      - 0.423077
+      - 0.0813738
+    - - 0.544732
+      - 0.365276
+      - 0.0736831
+    - - 0.680915
+      - 0.303569
+      - 0.0644792
+    - - 0.817098
+      - 0.23777
+      - 0.0536413
+    - - 0.953281
+      - 0.1677
+      - 0.0410512
+    - - 1.02156
+      - 0.13034
+      - 0.033803
+    - - 1.089464
+      - 0.093186
+      - 0.0265947
+    - - 1.225647
+      - 0.014065
+      - 0.0101619
+    - - 1.36183
+      - -0.069819
+      - 1.0e-05
+    - - 1.498013
+      - -0.158614
+      - 1.0e-05
+    ship_reynolds: 40745529.8
+  shaft_inclination_deg: 4.0
+  synthesized_D_model_m: 5.14
+  z_over_L: null
+  diameter_over_L: null
+propeller_design:
+  enabled: true
+  blades:
+  - 3
+  - 4
+  - 5
+  shaft_rpm: null
+  diameter_rule: efficiency
+  diameter_tolerance: 0.01
+  max_diameter_over_T: 0.75
+  wake_source: auto
+  cavitation_line: '5'
+  keller_K: null
+  shaft_efficiency: 0.99
+  sea_margin: 0.15
+  engine_margin: 0.1
+  vapour_pressure_Pa: 1705.0
+  atmospheric_pressure_Pa: 101325.0
+  behind_diameter_factor: null
+powering:
+  propeller_update: synthesized_blade
+  max_passes: 2
+  pass_tolerance: 0.01
+  same_mesh_floor: 0.6
+  settle_iterations: 200
+  bare_iterations: 450
+  self_propelled_iterations: 500
+  thickness_over_D: 0.12
+  inflow_offset_over_D: 0.5
+  relax: 0.6
+  max_step: 0.15
+  tolerance: 0.0045
+  inflow_to_disk: true
+  rpm_start: null
+  window: 70
+  rudder_wake: 0.04
+  twin_wake_scaling: null
+  blade_roughness: 3.0e-05
+open_water_check:
+  J:
+  - 0.3
+  - 0.5
+  - 0.7
+  upstream_over_D: 4.0
+  downstream_over_D: 8.0
+  half_width_over_D: 7.0
+  growth: 1.15
+  cells_across: 3
+  cells_radius: 12
+  iterations: 800
+  min_iterations: 200
+mesh:
+  reference_length: 3.014
+  scale_with_length: true
+  auto_size: false
+  cells_per_wavelength: 32
+  auto_bois: true
+  quality: medium
+  size_factor: 1.44
+  yplus_factor: 1.0
+  min_size: 0.0055
+  max_size: 0.12
+  growth_rate: 1.2
+  curvature_normal_angle: 20
+  face_size_ship: 0.014
+  boi_size: 0.044
+  prism_first_height: 0.0015
+  prism_layers: 8
+  prism_growth: 1.25
+  adapt_prism_band_to_speed: false
+  prism_band_fraction_of_head: 0.44
+  hull_prisms:
+    enabled: true
+    target_yplus: 300.0
+    layers: 8
+    growth: 1.22
+    auto: false
+    first_height: null
+    target_mode: exact
+    offset_method: smooth-transition
+    transition_ratio: 0.272
+  refinement:
+    levels:
+      coarse: 1.4142
+      medium: 1.0
+      fine: 0.7071
+    run_levels:
+    - coarse
+    - medium
+    - fine
+  volume_fill: poly-hexcore
+  peel_layers: 1
+  parallel_meshing: true
+  improve_surface_mesh: true
+  midplane_finer: false
+  fluent_share_topology: false
+  processor_count: 8
+  improve_volume_mesh: true
+  quality_limit: 0.15
+solver:
+  processor_count: 8
+  gpu: true
+  precision: double
+  ui_mode: hidden_gui
+  product_version: null
+  motion: captive
+  iterations: 1200
+  time_scale_factor: 0.08
+  length_scale_method: conservative
+  autosave_every: 150
+  convergence_criterion: none
+  report_frequency: 1
+  stop_check_every: 20
+  divergence_retry:
+    enabled: true
+    max_retries: 2
+    factor: 0.5
+  convergence:
+    stop_on: engineering
+    residual_target: 0.001
+    equations: []
+    quantity: cd_drag
+    window: 70
+    tolerance_pct: 0.5
+    min_iterations: 200
+  bottom_level: null
+  turbulence:
+    specification: viscosity_ratio
+    intensity: 0.005
+    viscosity_ratio: 2.0
+    length_scale_L: 0.03
+  numerical_beach:
+    enabled: true
+    wavelengths: 2.0
+    max_share_behind_stern: 0.5
+    min_wavelengths: 0.5
+    damping_type: One Dimensional
+    relative: true
+    linear_resistance: null
+    quadratic_resistance: null
+  interface_adaption:
+    enabled: false
+    frequency: 100
+    max_level: 2
+    min_cell_length: null
+    stop_after_iteration: null
+  advanced:
+    turbulence_model: sst
+    wall_treatment: default
+    curvature_correction: false
+    production_limiter: true
+    turbulence_damping: true
+    turbulence_damping_factor: 10.0
+    vof_formulation: implicit
+    vof_scheme: compressive
+    interface_type: sharp
+    anti_diffusion: true
+    anti_diffusion_factor: 1.0
+    vof_cutoff: 1.0e-08
+    pressure_scheme: modified-body-force-weighted
+    momentum_scheme: second-order-upwind
+    turbulence_scheme: first-order-upwind
+    gradient_scheme: least-squares-cell-based
+    warped_face_gradient_correction: false
+    urf_pressure: 0.5
+    urf_momentum: 0.25
+    urf_volume_fraction: 0.4
+    urf_turbulence: 0.5
+    high_order_term_relaxation: true
+post:
+  save_pictures: true
+  fluent_scenes: true
+  pyfluent_visualization: false
+  picture_resolution:
+  - 1920
+  - 1080
+  mesh_pictures: true
+  surfaces_3d: true
+  cfd_views: true
+  renders_3d: true
+  flow_field: true
+  flow_field_studies: false
+  flow_field_density: 1.0
+  flow_field_timeout_s: 900
+  wave_profile_csv: true
+  free_surface_csv: true
+  yplus_report: true
+  nominal_wake: true
+  ittc78_extrapolation:
+    enabled: false
+    scale: 1.0
+    ship_speed_ms: null
+    roughness_ks: 0.00015
+    one_plus_k: null
+    air_transverse_area_m2: null
+    air_drag_coefficient: 0.8
+    air_density: 1.226
+    form_factor_mode: naval_transom_k0
+sequence:
+  enabled: false
+  levels: 5
+  ratio: null
+  free_motion: true
+  level_iterations: 600
+  level_tolerance_pct: 2.0
+  level_window: 100
+  step_limit: 0.25
+  attitude_tolerance: 0.0001
+  interpolate: true
+  resume: true
+  level_attitude_stop: true
+  repeat_last: 1
+report:
+  pdf: true
+  html: true
+  pptx: true
+  html_plotlyjs: embed
+  author: Adriti Techno Engineering
+  client: WDB
+  title: DTMB 5415 Naval Surface Combatant — Twin Z=5 Stealth CPP Engineering Dossier
+  project_number: WDB-2026-NV01
+  revision: Rev A
+  checked_by: null
+  approved_by: null
+  date: null
+  client_logo: null
+database:
+  path: runs/index.sqlite
+commercial:
+  simulation_scale_mode: full_scale
+  design_scale_ratio: 24.824
+  cad_drawn_at: ship
+  vessel_class: naval_combatant
+  sfoc_g_kwh: 172.0
+  sea_margin_pct: 15.0
+  sea_days_per_year: 220.0
+  base_scale_factor: 1.0
+  native_hull_length_m: 142.0000000103734
+tank:
+  extrapolate_to_full_scale: false
+  scale: 1.0
+fossen_defaults:
+  seakeeping_criteria: stanag_4154_naval
+  machinery_mode: cpp_slew
+  seakeeping_Hs_m: 2.5
+  seakeeping_Tp_s: 8.8
+  seakeeping_heading_deg: 180.0
+blade_studio:
+  inputs:
+    kind: cpp
+    operating_regime: transit
+    bollard_pull_req_kN: 0.0
+    bollard_deduction_t: 0.04
+    transit_speed_ms: 6.5
+    transit_weight_pct: 25.0
+    n_propellers: 2
+    arrangement: twin_outward
+    y_shaft_m: 4.65064
+    shaft_inclination_deg: 4.0
+    Z: 5
+    hand: right
+    D_m: 5.14
+    hub_ratio: 0.3
+    ship_speed_ms: 10.2889
+    thrust_req_kN: 267.93
+    engine_mode: fixed_mcr
+    shaft_rpm: 108.38
+    light_running_margin_pct: 4.0
+    wake_fraction_eff: 0.0512
+    thrust_deduction: 0.0275
+    shaft_immersion_m: 5.0706
+    enable_rans_bem_coupling: false
+    section_mode: inverse_eppler
+    nozzle_profile: none
+    rudder_mode: twisted_costa
+    rudder_span_over_D: 1.08
+    rudder_chord_over_D: 0.64
+    rudder_yield_MPa: 355.0
+    costa_bulb: false
+    pbcf_enabled: false
+    pss_enabled: false
+    max_skew_deg: 24.0
+    optimize_skew: true
+    allow_tip_rake: true
+    rake_deg: 2.0
+    tip_unloading_pct: 18.0
+    max_pressure_pulse_kPa: 1.8
+    urn_notation: DNV_SILENT_E
+    material: Cu3_NAB
+    class_society: DNV+ABS
+    ice_class: none
+    iso_class: S
+    opt_mode: parametric_opt
+    sobol_samples: 8
+    tsearch_iters: 4
+    fillet_enabled: true
+    fillet_r_le_over_t: 0.26
+    fillet_r_mid_over_t: 0.75
+    fillet_r_te_over_t: 0.22
+    auto_inject_vof: true
+    auto_run_mrf: false
+    mrf_mode: full_mrf
+    mrf_multi_j: true
+    mrf_iterations: 180
+    rans_gpu: false
+    cpp_mission_profile: naval_combatant
+    cpp_control_mode: combinator
+    cpp_simultaneous_multimode: false
+    cpp_engine_mcr_kw: 0.0
+    cpp_engine_mcr_rpm: 0.0
+    spindle_tilt_deg: 2.5
+    cpp_astern_max_deg: -26.0
+    cpp_ahead_max_deg: 20.0
+    cpp_reversal_time_s: 15.0
+    thrust_trial_kN: 267.93
+    thrust_sea_margin_kN: 308.12
+    sea_margin_pct: 15.0
+    realistic_envelope_mode: auto
+    lock_user_diameter: false
+  design_scale: 1.0
+  model_disk_cfd:
+  - 65.0
+  - 4.65064
+  - -5.0706
+  pinned_client_blade:
+    label: Legacy 4-Blade Gawn-Burrill Stock Screw (D=5.14 m, 168 RPM, Skew=8.2°)
+    Z: 4
+    D_m: 5.14
+    D_ship_m: 5.14
+    hub_ratio: 0.3
+    P_D: 0.7811
+    AE_A0: 0.803
+    skew_deg: 8.18
+    rpm: 168.19
+    eta_0: 0.5527
+    P_D_kW: 4699.813
+    pulse_kpa: 13.211
+    urn_margin_db: -18.26
+    cis_tip_vortex_kn: 11.2
+    eri: 0.0171
+appendages:
+  enabled: true
+  twin_v_struts: true
+  shafts: true
+  bilge_keels: true
+  twin_rudders: true
+  beta_scale_factor: 0.75
+  active_fin_stabilizer: true
+  fin_damping_factor: 1.85

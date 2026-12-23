@@ -1,0 +1,9 @@
+Design,Label,State,Speed [m/s],Draught [m],Trim [deg],Drift β [deg],Yaw Rate r',Heel φ [deg],Displacement [t],Hull file,V [m/s],Fn,R_T [N],F_y [N],M_z [N·m],M_x [N·m],C_T,C_F,P_E [W],Sinkage [mm],Trim free [deg],Ship R_T [N],Ship P_E [kW],Self-propelled [rpm],P_D [W],Ship [rpm],Ship P_D [kW],Verdict,Cells,Iterations,Folder
+1,Steady Drift beta=0 deg,not run,1.452,,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,,01_Steady_Drift_beta_0_deg
+2,Steady Drift beta=2 deg,not run,1.452,,,2.0,0.0,,,,,,,,,,,,,,,,,,,,,,,,02_Steady_Drift_beta_2_deg
+3,Steady Drift beta=4 deg,not run,1.452,,,4.0,0.0,,,,,,,,,,,,,,,,,,,,,,,,03_Steady_Drift_beta_4_deg
+4,Steady Drift beta=8 deg,not run,1.452,,,8.0,0.0,,,,,,,,,,,,,,,,,,,,,,,,04_Steady_Drift_beta_8_deg
+5,Steady Drift beta=12 deg,not run,1.452,,,12.0,0.0,,,,,,,,,,,,,,,,,,,,,,,,05_Steady_Drift_beta_12_deg
+6,Steady Rotating-Arm MRF r'=0.12,not run,1.452,,,0.0,0.12,,,,,,,,,,,,,,,,,,,,,,,,06_Steady_Rotating-Arm_MRF_r_0.12
+7,Steady Rotating-Arm MRF r'=0.24,not run,1.452,,,0.0,0.24,,,,,,,,,,,,,,,,,,,,,,,,07_Steady_Rotating-Arm_MRF_r_0.24
+8,Steady Rotating-Arm MRF r'=0.35,not run,1.452,,,0.0,0.35,,,,,,,,,,,,,,,,,,,,,,,,08_Steady_Rotating-Arm_MRF_r_0.35

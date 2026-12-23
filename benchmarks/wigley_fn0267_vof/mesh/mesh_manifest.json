@@ -1,0 +1,69 @@
+{
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\mesh\\wigley_fn0267_vof_hull.msh.h5",
+  "working_unit": "cm",
+  "labels": [
+    "boi-boi_wake",
+    "boi_wake",
+    "bottom",
+    "fluid_air",
+    "fluid_water",
+    "inflow",
+    "interface",
+    "midplane",
+    "midplane_finer",
+    "outflow",
+    "ship",
+    "side",
+    "top"
+  ],
+  "boundaries": {
+    "bottom": "symmetry",
+    "inflow": "pressure-inlet",
+    "interface": "internal",
+    "midplane": "symmetry",
+    "midplane_finer": "symmetry",
+    "outflow": "pressure-outlet",
+    "ship": "wall",
+    "side": "symmetry",
+    "top": "symmetry"
+  },
+  "stats": {
+    "cell_count": 704262,
+    "orthogonal_quality": [
+      704262,
+      0.173128211732294,
+      1.0,
+      0.9498329277958775,
+      0.0,
+      0
+    ],
+    "min_orthogonal_quality": 0.17
+  },
+  "cell_count": 704262,
+  "hull_prisms": {
+    "enabled": true,
+    "labels": [
+      "ship"
+    ],
+    "layers": 8,
+    "growth": 1.2,
+    "first_height_m": 0.00149369,
+    "target_yplus": 45.0
+  },
+  "size_factor": 1.18,
+  "symmetry": "half",
+  "sizing_speed": 1.44805,
+  "log": [
+    "imported C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\geometry\\wigley_fn0267_vof_domain.scdocx (working unit cm); labels: ['boi-boi_wake', 'boi_wake', 'bottom', 'fluid_air', 'fluid_water', 'inflow', 'interface', 'midplane', 'midplane_finer', 'outflow', 'ship', 'side', 'top']",
+    "local sizing: face 1.18 cm on ['ship', 'midplane_finer']; BOIs: boi_wake=4.72cm on ['boi_wake']",
+    "surface mesh: min 1.18 max 10.62 cm",
+    "Describe Geometry: The geometry consists of only fluid regions with no voids",
+    "Update Boundaries: typing the geometry labels ['bottom', 'inflow', 'interface', 'midplane', 'midplane_finer', 'outflow', 'ship', 'side', 'top'] (previous type taken as wall)",
+    "boundaries: {'bottom': 'symmetry', 'inflow': 'pressure-inlet', 'interface': 'internal', 'midplane': 'symmetry', 'midplane_finer': 'symmetry', 'outflow': 'pressure-outlet', 'ship': 'wall', 'side': 'symmetry', 'top': 'symmetry'}",
+    "prism layers on ['interface']: 16 x uniform, h1 0.1262 cm, GR 1.09 (band 4.163 cm each side)",
+    "hull prism layers on ['ship']: 8 x uniform, h1 0.1494 cm, GR 1.2 (target y+ 45.0 at the sizing speed)",
+    "WARN : Generate the Volume Mesh: Stair-stepping of all boundary layers occurred at 19 locations ",
+    "volume mesh: 704262 cells, minimum orthogonal quality 0.17",
+    "mesh written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\wigley_fn0267_vof\\mesh\\wigley_fn0267_vof_hull.msh.h5"
+  ]
+}

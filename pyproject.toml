@@ -1,0 +1,102 @@
+[project]
+name = "hullres"
+version = "0.46.0"
+description = "Adriti Maritime Studio — Unified Single-Application Hull Hydrostatics, Tow-Tank VOF CFD, 3D Propulsor Synthesis, Parametric Studies & Unified Engineering Reports"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "Proprietary - Adriti Techno Engineering" }
+authors = [{ name = "Adriti Techno Engineering" }]
+
+# Core: hydrostatics, Holtrop baseline, reporting — runs anywhere, no Ansys licence
+dependencies = [
+    "numpy>=2.0",             # np.trapezoid (NumPy 2) is used; the lock carries 2.x
+    "scipy>=1.11",
+    "numba>=0.59",            # JIT-compiled N x N Morino 3D BEM & Tet10 FEM kernels
+    "trimesh>=4.4",
+    "shapely>=2.0",
+    "rtree>=1.1",
+    "manifold3d>=2.5",
+    "networkx>=3.1",          # trimesh: hole filling / connected components
+    "mapbox-earcut>=1.0",     # trimesh: capping the waterplane section
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "reportlab>=4.0",         # Adriti-style PDF report
+    "pillow>=10.0",           # figure sizes in the PDF report
+    "plotly>=5.24,<7",        # interactive HTML report (Plotly.js is embedded from this package; 6.x verified)
+    "python-pptx>=1.0",       # the PowerPoint deck of a run (MIT licence)
+    "XlsxWriter>=3.0",       # the Excel table of a study (BSD licence)
+    "openpyxl>=3.1",         # ISO 484 / ITTC .xlsx propeller offset workbook reader & writer (MIT licence)
+    "psutil>=5.9",           # Workstation RAM / CPU / child-process health diagnostics (BSD-3-Clause)
+    "h5py>=3.10",             # Fluent HDF5 mesh / case inspection without launching Fluent
+    "jax>=0.4.30",            # Pure functional float64 forward/reverse autodiff & persistent XLA @jax.jit kernel
+    "jaxlib>=0.4.30",         # XLA runtime for <15 ms real-time interactive NURBS MetaSurface evaluation
+    "pydantic>=2.7.0",        # Declarative parametric propulsor & operating-point schema validation
+    "rhino3dm>=8.6.0",        # OpenNURBS .3dm Class-A multi-patch rational NURBS CAD archive writer
+    "fidgetpy>=0.1.0",        # Implicit F-Rep variable-radius root fillet & clearance SDF engine
+    "geomdl>=5.5",            # Object-oriented NURBS curve/surface/curvature evaluation
+    "pymoo>=0.6.2",           # Constrained multi-objective NSGA-II / NSGA-III / AGEMOEA optimization
+]
+
+[project.optional-dependencies]
+# the desktop GUI (PySide6 + PyVista/VTK + pyqtgraph)
+gui = [
+    "PySide6>=6.8,<7",
+    "qtpy>=2.4",
+    "pyvista>=0.44",
+    "pyvistaqt>=0.11",
+    "pyqtgraph>=0.13",
+    "vtk>=9.3",
+]
+# Flagship commercial desktop studio sidecar + native WebView2 fallback host
+studio = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "websockets>=13.0",
+    "python-multipart>=0.0.12",
+    "pywebview>=5.3",
+]
+# PyAnsys stack (compatible with Ansys 2024 R2, 2025 R1/R2, 2026 R1/R2, 2027 R1+)
+ansys = [
+    "ansys-fluent-core>=0.39",
+    "ansys-geometry-core>=0.17",
+    "ansys-fluent-visualization>=0.26",
+    "ansys-units>=0.12",
+    "pyvista>=0.44",
+]
+# licence-free STEP/IGES + NVIDIA OpenUSD BRep (SMLib) analytical solid modeling
+cad = ["cadquery>=2.4", "usd-brep>=1.0.2", "usd-core>=26.0"]
+test = ["pytest>=8", "pytest-timeout>=2.3", "httpx>=0.27"]
+
+[project.scripts]
+hullres-studio = "hullres_api.launcher:main"
+hullres-api = "hullres_api.server:main"
+hullres-gui = "hullres_api.launcher:main"
+hullres-run = "run_hull_resistance:main"
+hullres-doctor = "hullres_gui.doctor:main"
+propforge = "propforge.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["run_hull_resistance"]
+
+[tool.setuptools.packages.find]
+include = ["hullres*", "hullres_gui*", "hullres_api*", "propforge*"]
+
+[tool.setuptools.package-data]
+hullres = ["data/*.json", "data/*.yaml"]   # Wageningen B-series coefficients + packaged defaults
+hullres_gui = ["assets/*.png", "assets/fonts/*.ttf", "assets/fonts/OFL.txt"]
+propforge = ["studio/static/*", "studio/static/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]          # tests import run_hull_resistance / hullres from the checkout without an install
+timeout = 900
+
+[tool.uv]
+# uv installs a private CPython 3.12 when the machine has none (python-downloads = automatic);
+# tools/vendor_wheels supplies non-PyPI binary wheels (fidgetpy, usd-brep) for both online & air-gapped installs.
+python-downloads = "automatic"
+find-links = ["./tools/vendor_wheels"]

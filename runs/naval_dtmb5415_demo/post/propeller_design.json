@@ -1,0 +1,694 @@
+{
+ "basis": {
+  "scale": 1.0,
+  "at": "the hull's own scale",
+  "V": 10.28888888888889,
+  "knots": 20.00000172786192,
+  "rho": 1026.021,
+  "mu": 0.0012201441732,
+  "L": 142.0000000103734,
+  "B": 19.059999433235777,
+  "T": 6.15,
+  "S": 2885.3800471389745,
+  "holtrop": {
+   "R_T": 454426.2875271793,
+   "C_F": 0.0014922516445215726,
+   "one_plus_k1": 1.1086726972483305,
+   "C_A": 0.00044310627510245944,
+   "P_E": 4675541.580557423
+  },
+  "R_T": 521120.8545693133,
+  "R_T_source": "the CFD resistance",
+  "C_F": 0.0014922516445215726,
+  "one_plus_k": 1.0,
+  "P_E": 5361754.5703464905
+ },
+ "factors": {
+  "holtrop": {
+   "screws": 2,
+   "C_V": 0.0020975249308074484,
+   "D": 4.428000000000001,
+   "T_A": 6.15,
+   "method": "Holtrop and Mennen (1982), twin screw",
+   "w": 0.07324691572815428,
+   "t": 0.0874478201931105,
+   "eta_R": 0.982420246554975,
+   "eta_H": 0.9846767119462959,
+   "outside_typical": [
+    "w"
+   ],
+   "typical_ranges": {
+    "w": [
+     0.1,
+     0.35
+    ],
+    "t": [
+     0.05,
+     0.25
+    ],
+    "eta_R": [
+     0.95,
+     1.02
+    ]
+   }
+  },
+  "nominal": {
+   "w_n_model": 0.05722312098519988,
+   "disk": {
+    "x": 65.0,
+    "z": -4.65,
+    "diameter": 6.15,
+    "hub_diameter": 1.845,
+    "y": 4.6506,
+    "n_radial": 12,
+    "n_circ": 72,
+    "name": "propeller"
+   }
+  },
+  "w": 0.05120581855155848,
+  "t": 0.027495378289377457,
+  "eta_R_fixed": 0.9999999999999998,
+  "source": "the CFD self-propulsion point",
+  "tested_D": 5.14,
+  "self_propelled": true,
+  "eta_H": 1.024990077643588
+ },
+ "room": {
+  "D0_model": 4.612500000000001,
+  "max_diameter_over_T": 0.75,
+  "sources": {
+   "tip_clearance_over_D": "ABS Guidance Notes on Ship Vibration (2023) 3/5.1, single and twin-screw strut sterns: a vertical tip clearance not less than 25 % of D (DNV twin screw: (0.30 - 0.01 Z) D)",
+   "clearance_07R_over_D": "twin screws: no propeller post, so the 0.7 R circle keeps the tip clearance's figure",
+   "baseline_clearance_over_D": "DNV single screw: 0.035 D to the heel; the propeller does not reach below the base line (MAN)",
+   "tip_immersion_over_D": "0.2 D under the still waterline for the run (about 0.5 D in design practice, Schneekluth and Bertram 2.6)",
+   "max_overhang_over_D": "the disk at most half a diameter behind the hull's aftmost point (a propeller on a shaft from the hull)",
+   "transom_gap_over_D": "a transom stern: the disk plane at least a quarter of a diameter from the transom plane, out of its corner flow",
+   "tip_to_tip_over_D": "a project choice, the tip clearance's figure: no class or industry rule for the distance between the two propellers' tips was found",
+   "lateral_position": "a project choice: twin disks under the hull (the hull's section above each across its width); of the lateral positions, the one whose disk is nearest the stern end, and of those within 0.5 D of it the one farthest out; a fine stern with no room under it: the pair behind the aft end, near the centre plane",
+   "beam_margin_over_D": "a project choice: the tips within the waterline beam (no class rule was found; on twin-screw ships the tips may reach below the base line (Wartsila), which hullres does not allow)"
+  },
+  "D_model": 4.612500000000001,
+  "x_model": 61.601718751556014,
+  "y_model": 4.6506398617095295,
+  "z_model": -5.2275,
+  "rule": "the largest disk that fits the stern: D 4.613 m, 9.4 m ahead of the transom (2.04 D ahead of the hull's aft end), the tip -0.300 D above the base line; tip clearance 0.28 D (asked 0.28 D), 0.7 R clearance 0.43 D (asked 0.25 D), tip immersion 0.63 D; twin screws: the starboard shaft 4.651 m out from the centre line (0.244 B), the tips 1.02 D apart, the port shaft its mirror image, under the hull (the hull above each disk across its width), the lateral position whose disk is nearest the stern end; the shaft centre 0.9225 m above the base line, 9.398 m forward of the aft end of the waterline",
+  "clearances": {
+   "tip_clearance_over_D": 0.28289710546644253,
+   "clearance_07R_over_D": 0.4313984199610782,
+   "tip_immersion_over_D": 0.6333333333333332,
+   "baseline_clearance_over_D": -0.3,
+   "gap_above_tip_over_D": 0.3051755942266773
+  },
+  "requirements": {
+   "tip_clearance_over_D": 0.28,
+   "clearance_07R_over_D": 0.25,
+   "baseline_clearance_over_D": -0.3,
+   "tip_immersion_over_D": 0.2,
+   "max_overhang_over_D": 0.5,
+   "transom_gap_over_D": 0.25,
+   "tip_to_tip_over_D": 0.25,
+   "beam_margin_over_D": 0.0,
+   "Z": 5,
+   "n_propellers": 2
+  },
+  "measured": true,
+  "D": 4.612500000000001,
+  "h_shaft": 5.2275,
+  "D_over_T": 0.7500000000000001,
+  "chosen_factor": 0.96
+ },
+ "required": {
+  "T": 267927.1866352001,
+  "T_total": 535854.3732704002,
+  "n_propellers": 2,
+  "V_A": 9.7620379113473,
+  "h_shaft": 5.2275
+ },
+ "n_propellers": 2,
+ "settings": {
+  "enabled": true,
+  "blades": [
+   3,
+   4,
+   5
+  ],
+  "shaft_rpm": null,
+  "max_diameter_over_T": 0.75,
+  "wake_source": "auto",
+  "cavitation_line": "5",
+  "keller_K": null,
+  "shaft_efficiency": 0.99,
+  "sea_margin": 0.15,
+  "engine_margin": 0.1,
+  "vapour_pressure_Pa": 1705.0,
+  "atmospheric_pressure_Pa": 101325.0,
+  "behind_diameter_factor": 0.97,
+  "prefer_blades": null,
+  "tie_tolerance": 0.005,
+  "diameter_rule": "efficiency",
+  "diameter_tolerance": 0.01,
+  "diameter_floor": 0.5,
+  "diameter_step": 0.02,
+  "reynolds_correction": true,
+  "n_propellers": 2
+ },
+ "candidates": [
+  {
+   "Z": 3,
+   "D": 4.428000000000001,
+   "AE_keller": 0.2974956929810081,
+   "mode": "the largest diameter the stern allows",
+   "AE_series": [
+    0.35,
+    0.8
+   ],
+   "AE_start": 0.35,
+   "AE_A0": 0.4,
+   "P_D": 1.0624837428421325,
+   "J": 0.901139694475164,
+   "KT": 0.11348764151365968,
+   "KQ": 0.020876042282995253,
+   "eta_0": 0.7796732872448041,
+   "eta_d_bollard": 0.38532942612639404,
+   "n": 2.446474859911712,
+   "rpm": 146.78849159470272,
+   "T": 267927.1866352001,
+   "Q": 218234.79409802123,
+   "eta_R": 0.9999999999999998,
+   "eta_H": 1.024990077643588,
+   "eta_D": 0.7991573832296831,
+   "P_D_W": 6709259.881548872,
+   "P_B_W": 6777030.183382699,
+   "P_service_W": 7793584.710890103,
+   "P_MCR_W": 8659538.56765567,
+   "n_propellers": 2,
+   "P_D_shaft_W": 3354629.940774436,
+   "P_B_shaft_W": 3388515.0916913496,
+   "P_MCR_shaft_W": 4329769.283827835,
+   "tip_speed": 34.03284393571786,
+   "blade_rate_Hz": 7.339424579735136,
+   "sigma_n": 2.5283874049225954,
+   "sigma_07R_top": 0.40178926544486787,
+   "Re_075R": 28125104.647409037,
+   "reynolds_corrected": true,
+   "burrill": {
+    "V_R": 25.74552917878202,
+    "q_07R": 340039.91563166317,
+    "sigma_07R": 0.4476480650117431,
+    "A_P": 5.073755502852188,
+    "tau_c": 0.15529495553170597,
+    "tau_limit": 0.1797063166414214,
+    "line_pct": "5",
+    "margin": 0.15719352264942987,
+    "AE_min": 0.34566387745084143
+   },
+   "cavitation_ok": true,
+   "passes": true,
+   "at_series_edge": false,
+   "reasons": [],
+   "area_trail": [
+    {
+     "AE_A0": 0.35,
+     "P_D": 1.0926489425745451,
+     "rpm": 143.17729361133885,
+     "eta_0": 0.7818359220703214,
+     "tau_c": 0.1867517969844711,
+     "tau_limit": 0.18454798131391675,
+     "margin": -0.011800773572945178,
+     "sigma_07R": 0.4670836503237709
+    },
+    {
+     "AE_A0": 0.4,
+     "P_D": 1.0624837428421325,
+     "rpm": 146.78849159470272,
+     "eta_0": 0.7796732872448041,
+     "tau_c": 0.15529495553170597,
+     "tau_limit": 0.1797063166414214,
+     "margin": 0.15719352264942987,
+     "sigma_07R": 0.4476480650117431
+    }
+   ]
+  },
+  {
+   "Z": 4,
+   "D": 4.428000000000001,
+   "AE_keller": 0.32442692384205457,
+   "mode": "the largest diameter the stern allows",
+   "AE_series": [
+    0.4,
+    1.0
+   ],
+   "AE_start": 0.4,
+   "AE_A0": 0.45,
+   "P_D": 1.3999996843673457,
+   "J": 1.132461870278305,
+   "KT": 0.1792303308455628,
+   "KQ": 0.04217230592290723,
+   "eta_0": 0.7659984276499743,
+   "eta_d_bollard": 0.3312653680575859,
+   "n": 1.9467459926577662,
+   "rpm": 116.80475955946596,
+   "T": 267927.1866352001,
+   "Q": 279151.6748262712,
+   "eta_R": 0.9999999999999998,
+   "eta_H": 1.024990077643588,
+   "eta_D": 0.7851407878318133,
+   "P_D_W": 6829035.828278792,
+   "P_B_W": 6898015.988160396,
+   "P_service_W": 7932718.386384455,
+   "P_MCR_W": 8814131.54042717,
+   "n_propellers": 2,
+   "P_D_shaft_W": 3414517.914139396,
+   "P_B_shaft_W": 3449007.994080198,
+   "P_MCR_shaft_W": 4407065.770213585,
+   "tip_speed": 27.081129520781932,
+   "blade_rate_Hz": 7.786983970631065,
+   "sigma_n": 3.9930666021936565,
+   "sigma_07R_top": 0.5857574353697794,
+   "Re_075R": 19568737.74743068,
+   "reynolds_corrected": true,
+   "burrill": {
+    "V_R": 21.322694400146794,
+    "q_07R": 233243.96699690545,
+    "sigma_07R": 0.6526137083806757,
+    "A_P": 5.172366525131787,
+    "tau_c": 0.22208389833294345,
+    "tau_limit": 0.2240020115716586,
+    "line_pct": "5",
+    "margin": 0.00863688566849441,
+    "AE_min": 0.4461466821151929
+   },
+   "cavitation_ok": true,
+   "passes": true,
+   "at_series_edge": true,
+   "reasons": [
+    "the pitch ratio 1.400 is at the edge of the series (0.5 to 1.4)",
+    "eta_D 0.785, 1.8 % below the recommended"
+   ],
+   "area_trail": [
+    {
+     "AE_A0": 0.4,
+     "P_D": 1.3999996843673457,
+     "rpm": 116.56609348985356,
+     "eta_0": 0.7631102961669847,
+     "tau_c": 0.2506531739748948,
+     "tau_limit": 0.22439521114653066,
+     "margin": -0.10475815012417955,
+     "sigma_07R": 0.6547263288555633
+    },
+    {
+     "AE_A0": 0.45,
+     "P_D": 1.3999996843673457,
+     "rpm": 116.80475955946596,
+     "eta_0": 0.7659984276499743,
+     "tau_c": 0.22208389833294345,
+     "tau_limit": 0.2240020115716586,
+     "margin": 0.00863688566849441,
+     "sigma_07R": 0.6526137083806757
+    }
+   ]
+  },
+  {
+   "Z": 5,
+   "D": 4.428000000000001,
+   "AE_keller": 0.35135815470310106,
+   "mode": "the largest diameter the stern allows",
+   "AE_series": [
+    0.45,
+    1.05
+   ],
+   "AE_start": 0.45,
+   "AE_A0": 0.5,
+   "P_D": 1.3999996843673457,
+   "J": 1.1492878146659162,
+   "KT": 0.18459585035302645,
+   "KQ": 0.04463563477959686,
+   "eta_0": 0.7564655458988101,
+   "eta_d_bollard": 0.33819109450745183,
+   "n": 1.9182450032700156,
+   "rpm": 115.09470019620093,
+   "T": 267927.1866352001,
+   "Q": 286869.36851988995,
+   "eta_R": 0.9999999999999998,
+   "eta_H": 1.024990077643588,
+   "eta_D": 0.7753696786255204,
+   "P_D_W": 6915094.461587854,
+   "P_B_W": 6984943.900593792,
+   "P_service_W": 8032685.48568286,
+   "P_MCR_W": 8925206.095203178,
+   "n_propellers": 2,
+   "P_D_shaft_W": 3457547.230793927,
+   "P_B_shaft_W": 3492471.950296896,
+   "P_MCR_shaft_W": 4462603.047601589,
+   "tip_speed": 26.684653047738642,
+   "blade_rate_Hz": 9.591225016350078,
+   "sigma_n": 4.1126048335215515,
+   "sigma_07R_top": 0.5995310194924904,
+   "Re_075R": 17187849.74324208,
+   "reynolds_corrected": true,
+   "burrill": {
+    "V_R": 21.076338183823434,
+    "q_07R": 227885.43625188043,
+    "sigma_07R": 0.667959360470164,
+    "A_P": 5.747073916813097,
+    "tau_c": 0.20457540979693545,
+    "tau_limit": 0.22683485143954168,
+    "line_pct": "5",
+    "margin": 0.10880800221640174,
+    "AE_min": 0.4509346965394798
+   },
+   "cavitation_ok": true,
+   "passes": true,
+   "at_series_edge": true,
+   "reasons": [
+    "the pitch ratio 1.400 is at the edge of the series (0.5 to 1.4)",
+    "eta_D 0.775, 3.0 % below the recommended"
+   ],
+   "area_trail": [
+    {
+     "AE_A0": 0.45,
+     "P_D": 1.3999996843673457,
+     "rpm": 114.89719089405118,
+     "eta_0": 0.7510214670721701,
+     "tau_c": 0.22791991505803,
+     "tau_limit": 0.22716437729595457,
+     "margin": -0.003314926481448821,
+     "sigma_07R": 0.6697633736455592
+    },
+    {
+     "AE_A0": 0.5,
+     "P_D": 1.3999996843673457,
+     "rpm": 115.09470019620093,
+     "eta_0": 0.7564655458988101,
+     "tau_c": 0.20457540979693545,
+     "tau_limit": 0.22683485143954168,
+     "margin": 0.10880800221640174,
+     "sigma_07R": 0.667959360470164
+    }
+   ]
+  }
+ ],
+ "candidates_at_shaft_speed": [],
+ "recommended": {
+  "Z": 3,
+  "D": 4.428000000000001,
+  "AE_A0": 0.4,
+  "P_D": 1.0624837428421325,
+  "rpm": 146.78849159470272,
+  "eta_0": 0.7796732872448041,
+  "eta_D": 0.7991573832296831,
+  "P_D_W": 6709259.881548872,
+  "P_B_W": 6777030.183382699,
+  "P_MCR_W": 8659538.56765567,
+  "mode": "the largest diameter the stern allows",
+  "P_D_shaft_W": 3354629.940774436,
+  "P_B_shaft_W": 3388515.0916913496,
+  "P_MCR_shaft_W": 4329769.283827835,
+  "n_propellers": 2,
+  "y_over_B": 0.244,
+  "why": "the best quasi-propulsive efficiency eta_D 0.799 among the B-series candidates that stay below Burrill's 5 % line within the series, at the largest diameter the stern allows",
+  "D_model": 4.428000000000001,
+  "diameter_over_T": 0.7208676691499917
+ },
+ "decision": {
+  "feasible": [
+   3,
+   4,
+   5
+  ],
+  "inside_series": [
+   3
+  ],
+  "edge_only": false,
+  "best_eta_D": 3,
+  "within_tolerance": [
+   3
+  ],
+  "prefer_blades": null,
+  "decided_by": "eta_D"
+ },
+ "realistic_envelope": {
+  "archetype": "naval_combatant",
+  "archetype_label": "Naval Surface Combatant (Destroyer / Frigate / Corvette)",
+  "classification_reason": "Slender high-Fn naval combatant form (L/B=7.45, C_B=0.506, Fn=0.276, twin=True)",
+  "mode": "auto",
+  "scale_regime": "full_scale",
+  "enforced": true,
+  "badge_summary": "Naval Surface Combatant \u00b7 100% Flank Sprint MCR (32.3 MW/shaft) + Quiet Acoustic Cruise \u00b7 D/T = 0.780 \u00b7 AE/A0 = 0.78",
+  "invariants": {
+   "L_WL_m": 142.0000000103734,
+   "B_WL_m": 19.059999433235777,
+   "T_m": 6.15,
+   "C_B": 0.5062821892140209,
+   "C_P": 0.6180101829180966,
+   "L_over_B": 7.4501576197720984,
+   "B_over_T": 3.099186899713134,
+   "Fn": 0.27571726844270894,
+   "V_S_ms": 10.28888888888889,
+   "V_S_kn": 19.999999999999954,
+   "n_propellers": 2,
+   "kind": "fpp",
+   "ice_class": "none",
+   "urn_notation": "DNV_SILENT_E",
+   "nozzle_enabled": false,
+   "nozzle_profile": "none",
+   "bollard_mode": false,
+   "cpp_mission_profile": "commercial_multi",
+   "transom_immersed": true,
+   "bulb_or_sonar_dome": false,
+   "scale_regime": "full_scale"
+  },
+  "diameter_law": {
+   "D_over_T_min": 0.78,
+   "D_over_T_target": 0.8358,
+   "D_over_T_max": 0.85,
+   "D_user_m": 4.428000000000001,
+   "D_recommended_m": 5.14,
+   "D_applied_m": 4.797,
+   "D_over_T_applied": 0.78,
+   "diameter_adjusted": true,
+   "lock_user_diameter": false
+  },
+  "clearances": {
+   "tip_clearance_over_D_min": 0.28,
+   "keel_clearance_over_D_min": -0.32,
+   "z_shaft_recommended_m": -4.5,
+   "shaft_immersion_m": 4.5,
+   "tip_clearance_m": 1.3432,
+   "tip_clearance_over_D": 0.28
+  },
+  "mcr_structural_point": {
+   "label": "100% Flank Sprint MCR (29.7 kn, Fn=0.410)",
+   "speed_ms": 15.2999,
+   "speed_kn": 29.74,
+   "Fn_mcr": 0.41,
+   "thrust_per_shaft_N": 1510764.4,
+   "thrust_per_shaft_kN": 1510.76,
+   "V_A_mcr_ms": 14.634,
+   "rpm_mcr": 199.07,
+   "P_D_mcr_per_shaft_kW": 32275.14,
+   "P_B_mcr_per_shaft_kW": 32601.16,
+   "P_D_mcr_total_MW": 64.55,
+   "sigma_07R_mcr": 0.1734,
+   "ae_a0_burrill_keller_mcr": 1.268,
+   "ae_a0_min": 0.72,
+   "ae_a0_max": 0.78,
+   "ae_a0_target": 0.78,
+   "toc_outer_floor": 0.04,
+   "t_tip_over_D_floor": 0.0042
+  },
+  "service_cruise_point": {
+   "label": "Quiet Acoustic Cruise (20.0 kn, DNV SILENT-E)",
+   "speed_ms": 10.2889,
+   "speed_kn": 20.0,
+   "Fn_service": 0.2757,
+   "thrust_per_shaft_N": 267927.19,
+   "thrust_per_shaft_kN": 267.93,
+   "rpm_service": 133.88,
+   "P_D_service_per_shaft_kW": 3736.45,
+   "max_pressure_pulse_kPa": 1.8,
+   "skew_min_deg": 30.0,
+   "skew_max_deg": 36.0,
+   "recommended_Z": 3
+  }
+ },
+ "blade_number_note": "Blade number: twin screws on open shafts or struts show no preference between odd and even numbers (ABS); four is the most common on merchant ships (MAN), fewer blades are slightly more efficient, six turn about 10 % slower at the same diameter. Keep the blade-rate frequency Z n at least 20 % from the hull's and the shafting's natural frequencies (ABS).",
+ "out_of_scope": "more than two propellers, ducted, controllable-pitch and highly skewed propellers, the blade sections, strength, and the hull-excitation analysis: the later propeller-design subsystem",
+ "units": "SI (N, W, m, m/s) at the hull's own scale",
+ "diameter_choice": {
+  "rule": "efficiency",
+  "tolerance": 0.01,
+  "D_largest": 4.612500000000001,
+  "D_chosen": 4.428000000000001,
+  "factor": 0.96,
+  "eta_D_best": 0.8058948181391338,
+  "eta_D_chosen": 0.7991573832296831,
+  "table": [
+   {
+    "factor": 1.0,
+    "D": 4.612500000000001,
+    "Z": 3,
+    "eta_D": 0.8058948181391338,
+    "rpm": 133.05971576018476,
+    "P_D_W": 6653169.184940472
+   },
+   {
+    "factor": 0.98,
+    "D": 4.520250000000001,
+    "Z": 3,
+    "eta_D": 0.8037207264400987,
+    "rpm": 137.96898610472155,
+    "P_D_W": 6671166.232200062
+   },
+   {
+    "factor": 0.96,
+    "D": 4.428000000000001,
+    "Z": 3,
+    "eta_D": 0.7991573832296831,
+    "rpm": 146.78849159470272,
+    "P_D_W": 6709259.881548872
+   },
+   {
+    "factor": 0.94,
+    "D": 4.33575,
+    "Z": 3,
+    "eta_D": 0.7965517101147193,
+    "rpm": 152.50297245643637,
+    "P_D_W": 6731207.154867939
+   },
+   {
+    "factor": 0.92,
+    "D": 4.243500000000001,
+    "Z": 3,
+    "eta_D": 0.7937699408373465,
+    "rpm": 158.57197964825278,
+    "P_D_W": 6754796.69170942
+   },
+   {
+    "factor": 0.9,
+    "D": 4.151250000000001,
+    "Z": 3,
+    "eta_D": 0.79080248780011,
+    "rpm": 165.02756806384622,
+    "P_D_W": 6780143.781871579
+   },
+   {
+    "factor": 0.88,
+    "D": 4.059000000000001,
+    "Z": 3,
+    "eta_D": 0.7876388965944898,
+    "rpm": 171.90494283375762,
+    "P_D_W": 6807376.570061586
+   },
+   {
+    "factor": 0.86,
+    "D": 3.9667500000000007,
+    "Z": 3,
+    "eta_D": 0.7810238145133835,
+    "rpm": 182.62459370064397,
+    "P_D_W": 6865033.396820465
+   }
+  ],
+  "why": "the smallest diameter whose best eta_D (0.799) is within 1.0 % of the best over the diameters that fit (0.806): 4.43 m, 0.96 of the largest that fits (4.61 m)"
+ },
+ "rpm_note": "No shaft speed given: the recommended is about 147 rpm at D 4.43 m; give propeller_design.shaft_rpm for a chosen engine and gearbox.",
+ "alternatives": {
+  "holtrop": {
+   "w": 0.07520664108174988,
+   "t": 0.0890539429285573,
+   "source": "Holtrop and Mennen (1982), twin screw: the effective wake, the thrust deduction and eta_R",
+   "recommended": {
+    "Z": 3,
+    "D": 4.33575,
+    "AE_A0": 0.4,
+    "P_D": 1.015278020568927,
+    "rpm": 156.00318653820463,
+    "eta_0": 0.7698802183697894,
+    "eta_D": 0.7442880208448699,
+    "P_D_W": 7203870.571852221,
+    "P_B_W": 7276636.94126487,
+    "P_MCR_W": 9297924.98050511,
+    "mode": "the largest diameter the stern allows",
+    "P_D_shaft_W": 3601935.2859261106,
+    "P_B_shaft_W": 3638318.470632435,
+    "P_MCR_shaft_W": 4648962.490252555,
+    "n_propellers": 2,
+    "y_over_B": 0.244,
+    "why": "the best quasi-propulsive efficiency eta_D 0.744 among the B-series candidates that stay below Burrill's 5 % line within the series, at the largest diameter the stern allows",
+    "D_model": 4.33575,
+    "diameter_over_T": 0.7058495927093666
+   },
+   "decision": {
+    "feasible": [
+     3,
+     4,
+     5
+    ],
+    "inside_series": [
+     3
+    ],
+    "edge_only": false,
+    "best_eta_D": 3,
+    "within_tolerance": [
+     3
+    ],
+    "prefer_blades": null,
+    "decided_by": "eta_D"
+   },
+   "no_recommendation": null,
+   "candidates": [
+    {
+     "Z": 3,
+     "AE_A0": 0.4,
+     "P_D": 1.015278020568927,
+     "rpm": 156.00318653820463,
+     "eta_0": 0.7698802183697894,
+     "eta_H": 0.9850265989550305,
+     "eta_D": 0.7442880208448699,
+     "P_D_W": 7203870.571852221,
+     "P_MCR_shaft_W": 4648962.490252555,
+     "passes": true,
+     "at_series_edge": false,
+     "margin": 0.07657571619259373
+    },
+    {
+     "Z": 4,
+     "AE_A0": 0.5,
+     "P_D": 1.3999996843673457,
+     "rpm": 120.60047907972537,
+     "eta_0": 0.754702985041692,
+     "eta_H": 0.9850265989550305,
+     "eta_D": 0.7115256128824746,
+     "P_D_W": 7535574.929798222,
+     "P_MCR_shaft_W": 4863025.347512881,
+     "passes": true,
+     "at_series_edge": true,
+     "margin": 0.00968862970526585
+    },
+    {
+     "Z": 5,
+     "AE_A0": 0.55,
+     "P_D": 1.3999996843673457,
+     "rpm": 118.65337165651286,
+     "eta_0": 0.749998349457276,
+     "eta_H": 0.9850265989550305,
+     "eta_D": 0.7070901345765217,
+     "P_D_W": 7582844.545777266,
+     "P_MCR_shaft_W": 4893530.430776574,
+     "passes": true,
+     "at_series_edge": true,
+     "margin": 0.09748834016342078
+    }
+   ],
+   "required": {
+    "T": 286032.7735786244,
+    "T_total": 572065.5471572488,
+    "n_propellers": 2,
+    "V_A": 9.515096115092218,
+    "h_shaft": 5.2275
+   }
+  }
+ },
+ "csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\post\\propeller_design.csv",
+ "figure": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\naval_dtmb5415_demo\\post\\propeller_design.png"
+}

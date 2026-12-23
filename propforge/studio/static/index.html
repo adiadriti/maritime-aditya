@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropForge Studio — Parametric Marine Propulsion CAD &amp; Optimization</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- TOP COMMAND RIBBON -->
+  <header id="top-ribbon" class="ribbon">
+    <div class="ribbon-brand">
+      <div class="brand-logo">PF</div>
+      <div class="brand-titles">
+        <span class="brand-name">PROPFORGE STUDIO</span>
+        <span class="brand-sub">Differentiable NURBS &bull; F-Rep &bull; Manifold3D</span>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <button id="btn-new" class="tb-btn" title="Reset to active preset baseline">New</button>
+      <button id="btn-open" class="tb-btn" title="Open *.propforge.json / *.yaml">Open</button>
+      <button id="btn-save" class="tb-btn" title="Save *.propforge.json">Save</button>
+      <input id="file-open-input" type="file" accept=".json,.yaml,.yml" style="display:none;" />
+    </div>
+
+    <div class="ribbon-group">
+      <label class="tb-label" for="preset-select">Preset</label>
+      <select id="preset-select" class="tb-select">
+        <option value="high_skew_5blade_merchant">High-Skew 5-Blade Merchant</option>
+        <option value="low_noise_auv_propulsor">Low-Noise AUV Propulsor</option>
+        <option value="kort_nozzle_ducted_thruster">Kort-Nozzle Ducted Thruster</option>
+        <option value="rotor_stator_pumpjet">Rotor-Stator Pump-Jet</option>
+      </select>
+    </div>
+
+    <div class="ribbon-group">
+      <span class="tb-label">View</span>
+      <button id="cam-aft" class="tb-btn compact" data-view="aft">+X Aft</button>
+      <button id="cam-fwd" class="tb-btn compact" data-view="fwd">-X Fwd</button>
+      <button id="cam-stbd" class="tb-btn compact" data-view="stbd">+Y Stbd</button>
+      <button id="cam-top" class="tb-btn compact" data-view="top">+Z Top</button>
+      <button id="cam-iso" class="tb-btn compact" data-view="iso">Iso</button>
+      <button id="cam-proj" class="tb-btn compact" title="Toggle Orthographic / Perspective">Persp</button>
+    </div>
+
+    <div class="ribbon-group">
+      <label class="tb-label" for="shader-select">Shader</label>
+      <select id="shader-select" class="tb-select shader-dropdown">
+        <option value="metallic">1. CAD Metallic (Ni-Al-Bronze / CFRP)</option>
+        <option value="zebra">2. Class-A Zebra Stripes (G1/G2)</option>
+        <option value="curvature">3. Surface Curvature Heatmap (H / K)</option>
+        <option value="cfd_zones">4. Semantic CFD Boundary Zones</option>
+        <option value="sensitivity">5. JAX Adjoint Sensitivity (n &middot; dS/dp)</option>
+      </select>
+
+      <div id="zebra-controls" class="inline-subctrl" style="display:none;">
+        <label class="tb-micro">Stripes <input id="zebra-freq" type="range" min="6" max="42" step="1" value="18" /></label>
+        <label class="tb-micro">Angle <input id="zebra-angle" type="range" min="0" max="180" step="2" value="35" /></label>
+      </div>
+
+      <div id="curv-controls" class="inline-subctrl" style="display:none;">
+        <select id="curv-mode" class="tb-select compact">
+          <option value="H">Mean H</option>
+          <option value="K">Gaussian K</option>
+        </select>
+      </div>
+
+      <button id="btn-wireframe" class="tb-btn toggle-btn" title="Overlay analytical cosine-clustered wireframe">Wireframe</button>
+      <button id="btn-mrf" class="tb-btn toggle-btn" title="Toggle boolean-subtracted cylindrical MRF CFD fluid zone">MRF Zone</button>
+    </div>
+
+    <div class="ribbon-group">
+      <button id="btn-clip" class="tb-btn toggle-btn" title="Toggle 3D section clipping plane">3D Clip</button>
+      <select id="clip-mode" class="tb-select compact" title="Clipping axis/mode">
+        <option value="x">X Axial</option>
+        <option value="r">R Radial</option>
+      </select>
+      <input id="clip-slider" type="range" min="-100" max="100" value="15" class="clip-range" title="Section plane position" />
+    </div>
+
+    <div class="ribbon-group ribbon-exports">
+      <button id="btn-export-3dm" class="tb-btn accent-amber" title="Export clocked-seam Rhino NURBS .3dm">Export .3dm (NURBS)</button>
+      <button id="btn-export-stl" class="tb-btn accent-cyan" title="Export multi-solid named CFD .stl">Export Named .stl (CFD)</button>
+    </div>
+  </header>
+
+  <!-- 4-PANE WORKBENCH BODY -->
+  <main id="workbench" class="workbench">
+    <!-- LEFT DOCK: PARAMETRIC FEATURE & DAG TREE -->
+    <aside id="left-dock" class="dock left-dock">
+      <div class="pane-header">
+        <span>PARAMETRIC FEATURE &amp; DAG TREE</span>
+        <span id="dag-total-badge" class="pill pill-cyan">0.0 ms</span>
+      </div>
+      <div id="dag-tree-list" class="dag-tree-list"></div>
+      <div class="dag-footer-note">
+        <div class="note-row"><span class="dot dot-cached"></span> <strong>Cached</strong>: SHA-256 node hit</div>
+        <div class="note-row"><span class="dot dot-pass"></span> <strong>Pass</strong>: Recomputed &amp; verified</div>
+        <div class="note-row"><span class="dot dot-fail"></span> <strong>Rule Violation</strong>: Gate exceeded</div>
+      </div>
+    </aside>
+
+    <div class="splitter-v" id="split-left" data-target="left"></div>
+
+    <!-- CENTER COLUMN: 3D CAD VIEWPORT + BOTTOM 2D ENGINEERING PLOTS -->
+    <section id="center-col" class="center-col">
+      <!-- CENTER 3D VIEWPORT -->
+      <div id="viewport-pane" class="viewport-pane">
+        <canvas id="cad-canvas"></canvas>
+
+        <!-- Top-Left Viewport Overlay Info -->
+        <div class="vp-hud vp-hud-tl">
+          <div id="vp-title" class="vp-title">High-Skew 5-Blade Merchant</div>
+          <div id="vp-subtitle" class="vp-subtitle">Z = 5 &bull; D = 6.20 m &bull; Cu3_NAB &bull; 100% Offline WebGL2</div>
+        </div>
+
+        <!-- Top-Right Semantic CFD Legend / Heatmap Colorbar -->
+        <div id="cfd-legend" class="vp-legend" style="display:none;"></div>
+        <div id="scalar-colorbar" class="vp-colorbar" style="display:none;">
+          <div id="colorbar-title" class="cb-title">Mean Curvature H [1/m]</div>
+          <div class="cb-gradient"></div>
+          <div class="cb-labels"><span id="cb-min">-1.0</span><span>0.0</span><span id="cb-max">+1.0</span></div>
+        </div>
+
+        <!-- Bottom-Left Telemetry Pill -->
+        <div id="vp-telemetry" class="vp-hud vp-hud-bl">
+          <span id="hud-tris">0 tris</span> &bull;
+          <span id="hud-shader">CAD Metallic</span> &bull;
+          <span id="hud-sens-var">dS/dp: pitch_over_D[0]</span>
+        </div>
+      </div>
+
+      <div class="splitter-h" id="split-bottom"></div>
+
+      <!-- BOTTOM DOCK: 3 SWITCHABLE 2D ENGINEERING TABS -->
+      <div id="bottom-dock" class="bottom-dock">
+        <div class="tabs-bar">
+          <button id="tab-btn-spline" class="tab-btn active" data-tab="spline">Tab A &mdash; Interactive Radial Law Spline Editor</button>
+          <button id="tab-btn-foils" class="tab-btn" data-tab="foils">Tab B &mdash; Expanded Cylindrical Hydrofoil Stack</button>
+          <button id="tab-btn-openwater" class="tab-btn" data-tab="openwater">Tab C &mdash; Open-Water &amp; Structural Envelope</button>
+          <div id="tab-status-right" class="tab-status-right">Drag any unlocked Bernstein control point to update 3D CAD &amp; JAX sensitivities</div>
+        </div>
+
+        <!-- TAB A: Radial Law Spline Editor -->
+        <div id="tab-panel-spline" class="tab-panel active">
+          <div class="law-selector-strip" id="law-selector-strip">
+            <button id="law-btn-pitch_over_D" class="law-pill active" data-law="pitch_over_D">Pitch P/D</button>
+            <button id="law-btn-rake_over_D" class="law-pill" data-law="rake_over_D">Rake x_G/D</button>
+            <button id="law-btn-skew_deg" class="law-pill" data-law="skew_deg">Skew &theta;_s (deg)</button>
+            <button id="law-btn-chord_over_D" class="law-pill" data-law="chord_over_D">Chord c/D</button>
+            <button id="law-btn-thickness_over_c" class="law-pill" data-law="thickness_over_c">Thickness t_max/c</button>
+            <button id="law-btn-camber_over_c" class="law-pill" data-law="camber_over_c">Camber f_max/c</button>
+            <button id="law-btn-tip_rake_over_D" class="law-pill" data-law="tip_rake_over_D">Tip-Rake / CLT</button>
+            <span id="law-fairness-readout" class="fairness-badge">C2 Fairness: 0.000</span>
+          </div>
+          <div class="svg-plot-wrap">
+            <svg id="spline-svg" class="eng-svg" viewBox="0 0 880 210" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+
+        <!-- TAB B: Expanded Cylindrical Hydrofoil Stack -->
+        <div id="tab-panel-foils" class="tab-panel">
+          <div class="svg-plot-wrap full-tab">
+            <svg id="foils-svg" class="eng-svg" viewBox="0 0 880 245" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+
+        <!-- TAB C: Open-Water, Cavitation & DNV/ABS Envelope -->
+        <div id="tab-panel-openwater" class="tab-panel">
+          <div class="svg-plot-wrap full-tab triple-charts">
+            <svg id="ow-svg" class="eng-svg" viewBox="0 0 320 240"></svg>
+            <svg id="cav-svg" class="eng-svg" viewBox="0 0 280 240"></svg>
+            <svg id="dnv-svg" class="eng-svg" viewBox="0 0 280 240"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter-v" id="split-right" data-target="right"></div>
+
+    <!-- RIGHT DOCK: PARAMETER INSPECTOR, KPI TELEMETRY & LIVE PARETO RUNNER -->
+    <aside id="right-dock" class="dock right-dock">
+      <div class="pane-header">
+        <span>KPI TELEMETRY &amp; MANIFOLD GATE</span>
+      </div>
+
+      <div id="manifold-banner" class="manifold-banner pass">
+        <span id="manifold-icon">&#10003;</span>
+        <span id="manifold-text">2-Manifold Watertight (&chi;=2 &bull; 0 Open Edges)</span>
+      </div>
+
+      <div id="kpi-grid" class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-lbl">K_T (Design)</span><span id="kpi-kt" class="kpi-val">0.0000</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">10 &middot; K_Q</span><span id="kpi-10kq" class="kpi-val">0.0000</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">Efficiency &eta;_0</span><span id="kpi-eta" class="kpi-val accent">0.0000</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">Thrust T (kN)</span><span id="kpi-thrust" class="kpi-val">0.0</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">Torque Q (kN&middot;m)</span><span id="kpi-torque" class="kpi-val">0.0</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">Cavitation Margin</span><span id="kpi-cav" class="kpi-val">0.0%</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">DNV/ABS 0.25R</span><span id="kpi-dnv" class="kpi-val">0.0%</span></div>
+        <div class="kpi-card"><span class="kpi-lbl">Blade Mass</span><span id="kpi-mass" class="kpi-val">0.0 kg</span></div>
+        <div class="kpi-card wide"><span class="kpi-lbl">Rotor Polar Inertia I_xx</span><span id="kpi-ixx" class="kpi-val">0.0 kg&middot;m&sup2;</span></div>
+      </div>
+
+      <div class="pane-header sub-header">
+        <span>PARAMETER INSPECTOR</span>
+        <span id="active-law-tag" class="pill pill-slate">pitch_over_D</span>
+      </div>
+      <div id="param-inspector" class="param-inspector">
+        <div class="op-grid">
+          <label>V_s [m/s]<input id="inp-vs" type="number" step="0.2" /></label>
+          <label>RPM<input id="inp-rpm" type="number" step="2" /></label>
+          <label>Target T [kN]<input id="inp-thrust" type="number" step="5" /></label>
+          <label>Material
+            <select id="inp-material">
+              <option value="Cu3_NAB">Cu3 Ni-Al-Bronze</option>
+              <option value="CFRP">CFRP Composite</option>
+            </select>
+          </label>
+        </div>
+        <div id="cp-table-wrap" class="cp-table-wrap"></div>
+      </div>
+
+      <!-- INTERACTIVE OPTIMIZATION DRAWER -->
+      <div id="pareto-drawer" class="pareto-drawer">
+        <div class="pane-header sub-header">
+          <span>MULTI-OBJECTIVE PARETO RUNNER</span>
+          <span id="opt-status-pill" class="pill pill-slate">Idle</span>
+        </div>
+        <div class="opt-controls">
+          <select id="opt-algo" class="tb-select compact">
+            <option value="nsga2">NSGA-II</option>
+            <option value="nsga3">NSGA-III</option>
+          </select>
+          <label class="opt-eval-lbl">Evals <input id="opt-evals" type="number" min="4" max="60" step="2" value="12" /></label>
+          <button id="btn-run-opt" class="tb-btn accent-emerald">Run Pareto</button>
+        </div>
+        <div class="opt-progress-track"><div id="opt-progress-bar" class="opt-progress-bar" style="width:0%;"></div></div>
+        <div class="pareto-plot-wrap">
+          <svg id="pareto-svg" class="eng-svg" viewBox="0 0 310 165"></svg>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

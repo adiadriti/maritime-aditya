@@ -1,0 +1,486 @@
+# =============================================================================
+# hullres — hull still-water resistance pipeline (PyAnsys Geometry -> PyFluent
+# Meshing -> PyFluent Solver -> post-processing)
+#
+# Defaults reproduce the Ansys 2023 R2 workshop "Free Surface Flow Around a
+# Wigley Hull" (L = 3.014 m, V = 1.452 m/s, Fn = 0.267, Re = 4.9e6 with the viscosity set
+# below; the workshop slide quotes 4.4e6, which corresponds to a different viscosity),
+# upgraded with ITTC 7.5-03-02-03 domain clearances and calm-water marine VOF defaults.
+# Every length below is in METRES, every speed in m/s unless stated otherwise.
+# =============================================================================
+
+project_name: wigley_demo
+work_dir: runs/wigley_demo          # all stage outputs land here
+
+# -----------------------------------------------------------------------------
+# Hull geometry input
+# -----------------------------------------------------------------------------
+hull:
+  # CAD solid (.step/.stp/.iges/.x_t/.scdocx/.dsco/.pmdb) for the geometry stage,
+  # or a closed surface mesh (.stl/.obj/.ply) if you only want the hydrostatics.
+  file: examples/wigley/wigley_half.step
+  # An optional separate surface mesh for the hydrostatics stage; when omitted the
+  # geometry stage tessellates the CAD body and writes one.
+  mesh_file: examples/wigley/wigley_half.stl
+  units_scale: 1.0            # for STL/OBJ mesh_file inputs (no units in the file): multiply by this to get metres (0.001 for mm)
+  cad_units_scale: 1.0        # for the CAD solid: normally 1.0 (STEP/IGES/x_t/scdocx carry units); use 0.001 only if the file lies about its unit
+  length_axis: "+x"           # model axis pointing from STERN to BOW   (the suite re-orients bow -> -x)
+  up_axis: "+z"               # model axis pointing UP
+  # full hull or half hull are both accepted; a half hull may be on +y or -y.
+  heel_deg: 0.0               # static heel (full domain only), starboard down positive
+  drift_deg: 0.0              # static drift / yaw angle (full domain only), bow to starboard positive
+  scale_ratio: 1.0            # lambda = ship / model: a ship-size file runs as a model at 1/lambda; the post stage then
+                              # extrapolates to the ship with the same lambda (ITTC-78). 1 = run at the file's size
+
+# -----------------------------------------------------------------------------
+# Water baseline: exactly one of draft / displacement_t / volume_m3 / waterline_z
+# -----------------------------------------------------------------------------
+waterline:
+  draft: 0.188375             # m, measured from the lowest point of the hull  (Wigley: T = L/16)
+  displacement_t: null        # tonnes (uses water density below) -> solves the waterline
+  volume_m3: null
+  waterline_z: null           # explicit waterline height in the (re-oriented) model frame
+  trim_deg: 0.0               # static trim, bow-down positive (rotation about y through the centroid)
+  draft_ap: null              # draughts at the aft and forward perpendiculars (m, from the baseline through the lowest
+  draft_fp: null              # point): when both are set they give the trim and the waterline (draft/trim_deg not used)
+  lpp: null                   # m between the perpendiculars; null = the waterline length at the mean draught
+
+# -----------------------------------------------------------------------------
+# Centre of gravity and stability (hullres/stability.py).  The hydro stage adds GM, the trim and
+# heel the CG takes at rest, the righting-arm curve GZ and the hydrostatic curves; the solve stage
+# takes the pitch-moment monitor about the CG; the post stage gives the forces and moments about
+# the CG and the sinkage and trim of the free hull.  Changing these values needs no new mesh.
+# -----------------------------------------------------------------------------
+stability:
+  lcg: null                   # m from midship (middle of the waterline length), + forward, as the LCB; null = at the LCB (floats level, as modelled)
+  kg: 0.100                   # m above the keel (VCG).  EXAMPLE for a ballasted Wigley model: set your model's value; null = unknown (KM only, cross curves KN)
+  tcg: 0.0                    # m from the centre plane, + starboard
+  tow_height: null            # m above the keel where the tow or thrust force acts (trim estimate); null = at the CG (on the still waterline without a KG)
+  gz_max_deg: 90              # righting-arm curve from upright to this heel (fixed trim)
+  gz_step_deg: 5
+  hydrostatic_curves: true    # displacement, KB, KM, LCB, LCF, TPC, MCT over 35..135 % of the draught
+
+speed:
+  speed_ms: 1.452             # design speed (workshop); alternatively speed_knots: or froude:
+  speed_knots: null
+  froude: null
+  at_scale: model             # model | ship: a speed in m/s or knots given for the ship runs at V / sqrt(hull.scale_ratio)
+
+waves:
+  enabled: false              # true: transient Open-Channel Stokes / JONSWAP wave BC on velocity-inlet
+  spectrum: regular_stokes5   # regular_stokes5 | irregular_jonswap | irregular_pm
+  wave_height_m: 0.06         # wave height H (regular) or significant wave height Hs (irregular) [m]
+  wave_period_s: 1.25         # wave period T (regular) or spectral peak period Tp (irregular) [s]
+  heading_deg: 180.0          # 180 = head waves (+x in CFD frame meeting bow at -x), 90 = beam, 0 = following
+  gamma: 3.3                  # JONSWAP peak enhancement factor (1.0 = Pierson-Moskowitz)
+  n_components: 24            # superposition components for irregular random waves
+  at_scale: model             # model | ship (ship Froude-scales H by 1/lambda and T by 1/sqrt(lambda))
+
+# -----------------------------------------------------------------------------
+# Speed sweep -> resistance curve.  The mesh (free-surface band and the hull
+# prism layers / y+) is sized for the HIGHEST speed of the sweep, so every
+# lower speed runs on the safe side.  Speeds are given as a list or a range.
+# -----------------------------------------------------------------------------
+sweep:
+  enabled: false
+  unit: m/s                   # m/s | kn | Fn  (unit of the numbers below)
+  speeds: []                  # explicit list, e.g. [1.0, 1.2, 1.452, 1.6]; empty -> use the range
+  speed_min: 0.9
+  speed_max: 1.7
+  n_speeds: 5
+  include_design_speed: true  # add speed.speed_ms to the list when it is not in it
+  scale_iterations_with_speed: true   # a slower speed gets more iterations, so the water passes the hull as often as at the fastest
+  max_iteration_factor: 2.0  # ... at most this many times iterations_per_speed
+  iterations_per_speed: null  # null -> solver.iterations; the checks warn below about 15 passes of the water past the hull at any speed
+  warm_start: true            # each speed starts from the solution of the speed before (not with interface adaption); false: a clean start
+  size_mesh_for_max_speed: true
+  waves_sized_for: top        # top: the wave-zone cells and the first free-surface cell follow the HIGHEST speed, like the rest of
+                              # the mesh (the lower speeds then have fewer cells per wavelength; the checks say how many).
+                              # lowest: the shortest waves of the sweep are resolved too, with a finer, larger mesh
+  reuse_mesh: true            # one mesh for the whole sweep (the speed only changes the boundary conditions)
+  free_motion: false          # true: update hull sinkage and trim quasi-statically at each speed (hydrostatic re-pose)
+
+gravity: 9.81
+
+fluids:
+  # water: type fresh | sea takes density and viscosity from the ITTC 7.5-02-01-03 (2011) table at temperature_c
+  # (0.1 .. 50 C; sea = standard seawater, 35.16504 g/kg), or from table_file (CSV: temperature_c, density,
+  # kinematic_viscosity); type own uses density and viscosity as written (the workshop values here).
+  water:  { type: own, temperature_c: null, table_file: null, density: 998.2,  viscosity: 8.889e-4 }
+  air:    { density_option: constant, density: 1.225, viscosity: 1.7894e-5 }
+
+holtrop:
+  c_stern: 0                  # -25 pram+gondola, -10 V sections, 0 normal, +10 U sections/Hogner
+  include_correlation_allowance: false   # false for model-scale comparisons with CFD
+
+# -----------------------------------------------------------------------------
+# Domain (ITTC 7.5-03-02-03 ratios by default, hull midship at x = 0).  symmetry: half -> one side
+# (y >= 0) with a symmetry midplane, the standard still-water set-up; full -> both
+# sides (-y_max .. y_max), needed for heel/drift or asymmetric hulls.
+# -----------------------------------------------------------------------------
+domain:
+  preset: ittc                # ittc (ITTC 7.5-03-02-03 clearances) | workshop (compact Ansys 2023 R2 Wigley workshop box) | custom
+  symmetry: auto              # auto | half | full. auto: half only for a symmetric hull, upright, without drift and
+                              # without a working propeller model; full otherwise
+  upstream_L: 1.5             # inflow is 1.5 L ahead of the bow
+  downstream_L: 2.5           # outflow is 2.5 L behind the stern (at least; see wave_window_wavelengths)
+  wave_window_wavelengths: 1.6   # with the numerical beach on: this many Kelvin wavelengths of undamped waves between
+                              # 0.25 L behind the stern and the beach, so the wavelength can be measured (0: not kept)
+  half_width_L: 1.5           # side boundary at 1.5 L (each side for a full domain)
+  depth_T: 6.0                # bottom at 6 T below the free surface
+  min_depth_L: 1.0            # minimum depth below the free surface in hull lengths (ITTC deep water: 1.0 L; 0: off)
+  air_height_T: 2.0           # top at 2 T above the free surface
+  min_air_L: 0.5              # minimum air clearance above the free surface in hull lengths (ITTC: 0.5 L; 0: off)
+  boi:                        # default body of influence (refinement box around hull + near wake), parametric
+    x_margin_L: 0.1           # extends beyond inflow/outflow so it never shares topology with the domain faces
+    y_margin_L: 0.05          # extends past the midplane (y < 0) for the same reason
+    half_width_L: 0.40        # covers the Kelvin wedge (19.5 deg) over ~1 L downstream
+    below_T: 1.3              # "slightly more than the full height of the hull"
+    above_T: 1.0
+  # Optional explicit list of BOIs (the GUI writes this; absolute metres in the CFD frame:
+  # free surface z = 0, midship x = 0, bow towards -x).  When present it replaces the box above.
+  # Every entry becomes a solid + named selection in the geometry stage and one
+  # "Body Of Influence" local sizing in Fluent Meshing.  Shapes:
+  #   - {name: boi_wake,   shape: box,      center: [x, y, z], size: [lx, ly, lz], yaw_deg: 0, size_mesh: 0.04, growth_rate: 1.2}
+  #   - {name: boi_kelvin, shape: wedge,    apex: [x_stern, 0], half_angle_deg: 19.47, length: 3.0, z_range: [-0.25, 0.19], size_mesh: 0.06}
+  #   - {name: boi_bow,    shape: cylinder, center: [x, y, z], radius: 0.24, height: 0.4, axis: z, size_mesh: 0.016}
+  bois: null
+
+# -----------------------------------------------------------------------------
+# Boundaries: Fluent types per named selection and extra hull named selections.
+# The domain sides are fixed by construction (inflow = the x_min face the bow
+# looks at, outflow x_max, midplane y=0, side y_max, bottom z_min, top z_max,
+# free surface z=0); pick the opposite end face as the inflow in the GUI and the
+# hull is turned around instead.
+# -----------------------------------------------------------------------------
+boundaries:
+  types: {}                   # e.g. {side: pressure-outlet, top: pressure-outlet}; defaults: inflow pressure-inlet,
+                              # outflow pressure-outlet, ship wall, interface internal, side/top/bottom/midplane symmetry
+  hull_face_groups: {}        # e.g. {transom: [[1.49, 0.02, -0.05]]}: CFD-frame centroids of CAD faces picked in the GUI
+                              # -> named selection "ship_transom" (wall) next to "ship"
+  auto_groups: false          # true: the GUI assigns the faces of a loaded STEP hull by itself (transom, deck; the rest stays 'ship').
+                              # It switches this on when a hull is loaded into a project; 'Clear hull groups' switches it off
+
+# -----------------------------------------------------------------------------
+# Propeller plane: the nominal wake (1 - u/V over the disk) is extracted here in
+# the post stage.  Absolute CFD-frame metres, or ratios of LWL / draft:
+#   x_over_L_from_fp (0 = bow, 1 = stern), y_over_L (0 single screw), z_over_L or z_over_T (negative = below WL),
+#   diameter_over_L or diameter_over_T, hub_ratio.
+# -----------------------------------------------------------------------------
+propeller:
+  enabled: true
+  name: propeller
+  arrangement: single         # single: one propeller on the centre line | twin: two mirrored about it (twin screws)
+  twin_hand: outward          # twin: outward (starboard right-handed, port left-handed: the tops turn away from the
+                              # centre line) | inward (the reverse)
+  y_over_B: 0.0               # twin: the starboard shaft's distance out over the waterline beam (0: searched)
+  placement: auto             # auto: the largest disk (from diameter_over_T x T down) that keeps the clearances below to the
+                              # loaded hull, at the most forward station where it does (any stern) | ratios: the ratios below |
+                              # absolute: x, z, diameter in metres
+  x: null                     # m behind midship (null -> from x_over_L_from_fp)
+  y: 0.0
+  z: null                     # m (negative below the free surface; null -> from z_over_T)
+  diameter: null
+  hub_diameter: null
+  x_over_L_from_fp: 1.0         # Wigley demo: at the stern (the parabolic hull has no propeller aperture)
+  z_over_T: -0.6
+  diameter_over_T: 0.5
+  hub_ratio: 0.18
+  # the clearances the automatic placement keeps and the checks ask for, over the diameter (null: the class figures)
+  tip_clearance_over_D: 0.25  # the blade tips to the hull: ABS 25 % D "accepted as the standard" (DNV single screw (0.24 - 0.01 Z) D)
+  clearance_07R_over_D: null  # the 0.7 R circle to the hull: DNV (0.35 - 0.02 Z) D to the propeller post
+  baseline_clearance_over_D: null   # the tip above the base line: DNV 0.035 D
+  tip_immersion_over_D: null  # the tip under the still waterline: 0.2 D
+  n_radial: 12
+  n_circ: 72
+  # the working propeller (a self-propelled run): none = a towed hull; disk = a body-force disk with the thrust and
+  # torque of an open-water curve (a full domain: the swirl turns one way)
+  model: none
+  hand: right                 # right: turning clockwise seen from aft | left
+  open_water:
+    source: bseries           # bseries (Wageningen B-series, below) | table (J, KT, KQ rows) | file (a CSV with columns J, KT, KQ; relative to the project file)
+    Z: 4
+    AE_A0: 0.55
+    P_D: 1.0
+    table: null
+    file: null
+    # for the ship's powering (ITTC-78) with a table or file curve: the blade section at 0.7 R and the Reynolds number of
+    # the open-water test (the B-series takes them from its own tables and Re 2e6)
+    chord_07_over_D: null       # chord at 0.7 R / D
+    thickness_07_over_c: null   # maximum thickness / chord at 0.7 R
+    test_reynolds: null         # Re at 0.7 R of the open-water test (at least 2e5 by the procedure)
+
+# Recommended data for the design of the propeller (Wageningen B-series, single screw), made after every post stage
+# and after a self-propelled phase: post/propeller_design.json, .csv and .png (python -m hullres.propdesign <run folder>)
+propeller_design:
+  enabled: true
+  blades: [3, 4, 5, 6]
+  shaft_rpm: null             # the ship's engine or shaft speed [rpm]: also the best diameter at that speed (null or 0: free)
+  diameter_rule: efficiency   # no shaft speed: efficiency (the smallest diameter within diameter_tolerance of the best eta_D) | largest (the largest that fits)
+  diameter_tolerance: 0.01    # efficiency rule: 1 %
+  max_diameter_over_T: 0.75   # the largest diameter looked at; the stern's room may allow less (MAN: 0.65 tankers, 0.75 container ships)
+  wake_source: auto           # auto: the CFD self-propulsion point, else Holtrop 1984 | holtrop | cfd_nominal (an upper estimate)
+  cavitation_line: "5"        # Burrill's back-cavitation line, %: 5 (the merchant limit) | 10 (ABS, modern sections)
+  keller_K: null              # Keller's constant: null = 0.2 (single screw)
+  shaft_efficiency: 0.99      # MAN: 0.99 direct drive and a short shaft, 0.98 a long shaft, 0.95-0.96 with a gearbox
+  sea_margin: 0.15            # MAN: 15 % as a first estimate
+  engine_margin: 0.10         # MAN: 10 %
+  vapour_pressure_Pa: 1705.0  # water at 15 C
+  atmospheric_pressure_Pa: 101325.0
+  behind_diameter_factor: null   # null = auto: 0.95 single screw, 0.97 twin screw
+
+# The self-propelled run (propeller.model: disk): the bare hull first, then the disk with the rpm loop.
+powering:
+  # the propeller the working disk carries: given (the curve and diameter of propeller:, as before 0.19.0) | before_run
+  # (designed by the program from Holtrop and Mennen's estimate) | after_bare_hull (redesigned from the bare hull's CFD
+  # resistance before the disk is switched on) | second_pass (then again from the CFD resistance and the CFD's own w and t,
+  # on the same mesh). Every option but given builds the mesh around the largest disk that fits the stern.
+  propeller_update: after_bare_hull
+  max_passes: 2               # second_pass: at most this many self-propelled passes (2 or 3)
+  pass_tolerance: 0.01        # second_pass: ends early when the recommendation changes less than this (P/D, D, power)
+  same_mesh_floor: 0.6        # a chosen diameter down to this share of the mesh's disk runs on the same mesh; smaller: a new mesh
+  settle_iterations: 200      # a new mesh: iterations without the disk after the bare hull is interpolated onto it
+  bare_iterations: 1500       # phase 1 at most (it ends once the drag has settled); in a sweep at least the sweep's budget of each speed
+  self_propelled_iterations: null   # phase 2 at most (null: solver.iterations; in a sweep at least the sweep's budget of each speed); it ends once the thrust balance holds and the drag has settled
+  thickness_over_D: 0.05      # the disk's thickness along the shaft
+  inflow_offset_over_D: 0.5   # the plane upstream of the disk the speed of advance is taken on
+  relax: 0.6                  # the share of the step to the new rate of revolutions taken at each update
+  max_step: 0.15              # the largest change of the rate per update (of the rate)
+  tolerance: 0.005            # the thrust balance |T - (R_T - F_D)| / (R_T - F_D) that counts as reached (the point is reported at the balance)
+  inflow_to_disk: true        # take the speed of advance from the inflow plane to the disk plane by the bare hull's difference between them
+  rpm_start: null             # null: from the bare hull's resistance and nominal wake
+  window: 100                 # iterations the drag is averaged over at each update
+  # the ship's powering (ITTC-78, 7.5-02-03-01.4, 2021), when the run is at a scale
+  rudder_wake: 0.04           # w_R of the full-scale wake formula (0.04 with a rudder behind the propeller; 0 without)
+  twin_wake_scaling: null     # twin screws: null = automatic (scaled as for a single screw when twin skegs are found on the hull, the procedure's
+                              # advice for a twin skeg; else w_TS = w_TM, open shafts, ITTC 7.5-02-03-01.4 2.4.4); true / false force it
+  blade_roughness: 30.0e-6    # k_p of the ship's propeller blade [m]
+
+# The disk alone in uniform flow (python -m hullres.openwater <run folder>): the check of the inflow correction and of
+# the thrust the discrete disk carries.  Every length is relative to the disk's diameter.
+open_water_check:
+  J: [0.3, 0.5, 0.7]          # advance ratios (each below the curve's zero thrust)
+  upstream_over_D: 4.0
+  downstream_over_D: 8.0
+  half_width_over_D: 7.0      # the slip walls far enough that they do not block the flow through the disk
+  growth: 1.15                # cell growth from the disk to the boundaries
+  cells_across: 3             # cells across the disk's thickness
+  cells_radius: 12            # cells over the radius
+  iterations: 800             # per J at most (it ends once the thrust and the inflow have settled)
+  min_iterations: 200
+
+# -----------------------------------------------------------------------------
+# Mesh (Fluent Meshing watertight workflow).  Workshop values for L = 3.014 m;
+# scaled linearly with LWL unless scale_with_length is false.
+# -----------------------------------------------------------------------------
+mesh:
+  reference_length: 3.014
+  scale_with_length: true
+  auto_size: true             # tighten the length-scaled sizes where the hull and the speeds ask for it (hullres/autosize.py):
+                              # wave-zone cells from the wavelength at the highest speed, hull faces from T and B, the free-surface
+                              # band from V^2/2g and the air height, the domain from the wavelength and the deck.  The rule that
+                              # set each value is written to hydro/hydrostatics.md.  false: the length-scaled values as they are.
+  cells_per_wavelength: 33    # wave-zone cells per transverse wavelength at the speed the mesh is sized for (the validated demo mesh has 34)
+  auto_bois: true             # add the refinement boxes the hull asks for: behind an immersed transom, around a disk under the run
+  quality: medium             # coarse | medium | fine: the choice of the Mesh page; it sets the two factors below together
+  size_factor: 1.0            # every isotropic size times this (1.41 coarse, 1.0 medium, 0.71 fine; the refinement study uses it too)
+  yplus_factor: 1.0           # the target y+ of the hull prisms times this, kept inside 30..300 (the Mesh page sets it equal to size_factor)
+  min_size: 0.010             # surface mesh min size (10 mm in workshop)
+  max_size: 0.080             # surface mesh max size (80 mm)
+  growth_rate: 1.2
+  curvature_normal_angle: 18
+  face_size_ship: 0.010       # face sizing on 'ship' and 'midplane_finer' (10 mm)
+  boi_size: 0.040             # BOI target size (40 mm)
+  prism_first_height: 0.001   # uniform prism layers on the free-surface interface (1 mm)
+  prism_layers: 25
+  prism_growth: 1.05
+  adapt_prism_band_to_speed: true      # add layers if the band is thinner than prism_band_fraction_of_head * V^2/2g
+  prism_band_fraction_of_head: 0.44
+  # Hull boundary layers sized by the prism-layer calculator (y+ at the sizing speed,
+  # i.e. the highest sweep speed): first height = 2 y+ nu / u_tau with u_tau from
+  # the ITTC-57 line.  layers: null -> chosen to reach the boundary-layer thickness.
+  hull_prisms:
+    enabled: true
+    target_yplus: 50
+    layers: 8
+    growth: 1.2
+    auto: true                # above Re 1e7 the target y+ rises (to 300 at Re 1e9: wall functions), and a layer count that would
+                              # end below 0.3 of the hull face size (a model-scale count on a ship) gives way to the automatic count
+    first_height: null        # m; null -> computed from target_yplus at the sizing speed (fixed value overrides)
+    target_mode: auto         # auto: target_yplus is adjusted (Reynolds number, mesh quality) | exact: target_yplus is used as it is
+                              # (the Mesh page's 'use exactly this target y+' and 'Use recommended')
+  # Mesh refinement study (coarse / medium / fine, GCI).  Factors multiply every
+  # isotropic size (surface, BOI, free-surface band); the hull prism first height
+  # (y+) is kept constant as the ITTC procedure recommends.
+  refinement:
+    levels: {coarse: 1.4142, medium: 1.0, fine: 0.7071}
+    run_levels: [coarse, medium, fine]
+  volume_fill: poly-hexcore
+  peel_layers: 1
+  parallel_meshing: true
+  improve_surface_mesh: false # optional 'Improve Surface Mesh' task (quality limit 0.4); not part of the workshop and in the
+                              # live 2026 R1 runs it reported a deteriorated surface mesh (max skewness 0.50 -> 0.55)
+  midplane_finer: true        # imprint a refined band on the symmetry plane (as in the workshop; half domain only)
+  fluent_share_topology: false # true: let Fluent Meshing apply share topology (Describe Geometry + "Apply Share Topology" task)
+                              # instead of the shared topology set on the fluid component by the geometry stage
+  processor_count: 8
+
+# -----------------------------------------------------------------------------
+# Solver (Fluent, pressure based, steady or DFBI transient, VOF open channel, SST).
+# The turbulence and VOF scheme choices under 'advanced' are the Fluent / marine
+# defaults; the GUI keeps them folded away unless the user opens them.
+# -----------------------------------------------------------------------------
+solver:
+  processor_count: 16
+  gpu: false                  # true: attempt Fluent 2026 R1 GPU acceleration (Native GPU / AMG GPGPU with CPU MPI fallback)
+  precision: double
+  ui_mode: hidden_gui         # hidden_gui keeps the graphics driver alive so pictures can be saved; gui shows the Fluent window; no_gui on clusters
+  product_version: null       # e.g. "26.1" ; null = newest installed
+  motion: captive             # captive | quasi_static | dfbi_2dof
+  iterations: 3000
+  time_scale_factor: 0.1
+  length_scale_method: conservative
+  autosave_every: 500
+  convergence_criterion: none
+  report_frequency: 1
+  stop_check_every: 20        # iterations per block; between blocks the Stop button and the convergence auto-stop are checked
+  # After a blow-up (the divergence check fires) the solve goes back to the older of its last two healthy block ends
+  # (their data are kept in solver/rollback/ while it runs) and carries on with the pseudo time-scale factor times
+  # `factor`, at most `max_retries` times; the iteration count stays. Not with interface adaption.
+  divergence_retry:
+    enabled: true
+    max_retries: 2
+    factor: 0.5
+  # The two convergence marks shown live with the progress bar (GUI, progress.json, reports).
+  # numerical  : every scaled residual below residual_target (Fluent's default criterion is 1e-3)
+  # engineering: the monitored quantity stays within tolerance_pct of its mean over the window, the two
+  #              half-window means differ by less than half of it and the fitted linear trend across the
+  #              window is below a quarter of it (no drift, no steady ramp)
+  # stop_on    : none = run the full iteration count | numerical | engineering | either | both -> stop early,
+  #              write case+data, post-process and report the converged state
+  convergence:
+    stop_on: none
+    residual_target: 1.0e-3
+    equations: []             # residuals that count (empty = all: continuity, x/y/z-velocity, k, omega, vf-water)
+    quantity: cd_drag         # report definition judged for the engineering mark (cd_drag, rt_drag_force, cf_friction, ...)
+    window: 200               # iterations
+    tolerance_pct: 0.5        # % of the mean over the window
+    min_iterations: 200       # nothing is declared converged before this iteration
+  bottom_level: null          # open-channel 'Bottom Level'; null -> domain bottom (workshop used -1000)
+  turbulence:
+    specification: viscosity_ratio   # viscosity_ratio (calm-water marine default) | length_scale
+    intensity: 0.005          # 0.5 % calm-water freestream intensity
+    viscosity_ratio: 2.0      # turbulent-to-molecular viscosity ratio mu_t / mu
+    length_scale_L: 0.03      # 3 % of hull length (used when specification is length_scale or omitted)
+  # Steady interface adaption (Fluent predefined VOF criterion: refine at the
+  # air/water interface, coarsen away from it, every N iterations).  Optional.
+  numerical_beach:            # waves damped over the last part of the domain before the outlet (Fluent's numerical beach)
+    enabled: true
+    wavelengths: 2.0          # beach length in Kelvin transverse wavelengths (2 pi V^2 / g at the sizing speed) ...
+    max_share_behind_stern: 0.5   # ... but at most this share of the water between the stern and the outlet
+    min_wavelengths: 0.5      # no beach when less than this fits
+    damping_type: One Dimensional   # One Dimensional: the vertical velocity only (the current is not slowed); Two Dimensional
+    relative: true            # damping relative to the open-channel inflow
+    linear_resistance: null   # 1/s; null -> Fluent's default
+    quadratic_resistance: null   # 1/m; null -> Fluent's default
+  interface_adaption:
+    enabled: false
+    frequency: 100            # iterations between adaptions
+    max_level: 2              # maximum refinement level
+    min_cell_length: null     # m; null -> half the free-surface prism first height
+    stop_after_iteration: null   # freeze the mesh after this iteration (null -> keep adapting)
+  advanced:                   # hidden by default in the GUI
+    turbulence_model: sst     # sst | k-omega-bsl | k-epsilon-realizable | k-omega-geko | spalart-allmaras
+    wall_treatment: default   # default (automatic) | enhanced-wall-treatment | scalable-wall-functions
+    curvature_correction: false
+    production_limiter: true
+    turbulence_damping: true  # Egorov VOF interfacial turbulence damping at the free surface
+    turbulence_damping_factor: 10.0
+    vof_formulation: implicit # implicit (steady / URANS) | explicit (transient / dfbi_2dof only)
+    vof_scheme: compressive   # compressive | modified-hric | hric | geo-reconstruct (explicit/transient)
+    interface_type: sharp     # sharp | sharp/dispersed | dispersed
+    anti_diffusion: true
+    anti_diffusion_factor: 1.0
+    vof_cutoff: 1.0e-8
+    pressure_scheme: modified-body-force-weighted   # or body-force-weighted | presto!
+    momentum_scheme: second-order-upwind
+    turbulence_scheme: second-order-upwind
+    gradient_scheme: green-gauss-node-based
+    warped_face_gradient_correction: true
+    urf_pressure: 0.7
+    urf_momentum: 0.3
+    urf_volume_fraction: 0.5
+    urf_turbulence: null      # null -> Fluent default
+
+post:
+  save_pictures: true                # Fluent saves the wave-elevation contour itself (needs ui_mode hidden_gui/gui)
+  fluent_scenes: true                # and five scenes of the solution rendered by Fluent (hull Cp and shear, centre and
+                                     # propeller planes, pathlines), shown with the other views; false: none
+  pyfluent_visualization: false      # extra PyVista/Qt rendering through ansys-fluent-visualization (CLI runs only, not from the GUI)
+  picture_resolution: [1920, 1080]
+  mesh_pictures: true                # Fluent pictures of the mesh: hull surface, centre-plane, midship and still-water cuts
+  surfaces_3d: true                  # CFD hull / free-surface / propeller-plane surfaces for the 3-D views (post/surfaces_3d.npz, *.vtp)
+  cfd_views: true                    # results drawn on the geometry: C_p and skin friction on the hull with the wave profile, resistance along the hull,
+                                     # wave pattern with the Kelvin wedge, wave cuts, flow at half draught, wake plane (post/views/)
+  renders_3d: true                   # two PyVista 3-D renderings for the PDF (free surface from the bow quarter, hull C_p), drawn off screen in a subprocess
+  flow_field: true                   # read the flow back from the saved case and data (no licence, own process): transverse sections with
+                                     # secondary flow and axial vorticity, centre plane, depth planes, propeller disk, boundary-layer
+                                     # profiles, 3-D streamlines (post/flowfield.npz, views in post/views/)
+  flow_field_studies: false          # also for every point of a speed sweep or refinement study (about 20 s and 1-2 GB each, Fluent still open)
+  flow_field_density: 1.0            # grid density of the planes: 0.5 quick, 1 normal, 2 fine
+  flow_field_timeout_s: 900
+  wave_profile_csv: true
+  free_surface_csv: true
+  yplus_report: true                 # y+ statistics, histogram and the hull surface coloured by y+ (hull_yplus.vtp)
+  nominal_wake: true                 # needs propeller.enabled
+  ittc78_extrapolation:
+    enabled: false
+    scale: 1.0
+    ship_speed_ms: null
+    roughness_ks: 150.0e-6
+    one_plus_k: null            # the form factor 1+k (from a low-speed or double-body run, or a Prohaska test); null: Holtrop's
+                                # regression. It is the largest single lever on the ship's power (±0.05 moves P_D by 3-4 %)
+    air_transverse_area_m2: null  # the ship's projected area above the water seen from ahead [m^2]; null: no air resistance
+    air_drag_coefficient: 0.8   # C_DA of ITTC-78 (0.5 to 1.0)
+    air_density: 1.226
+
+# -----------------------------------------------------------------------------
+# Mesh sequence (the Tow tank page's "Mesh sequence", pipeline stage 'sequence'): the run on several meshes, coarse
+# to fine, each started from the previous one's solution; with free_motion the hull is moved between the meshes to
+# the sinkage and trim its forces give (quasi-static).  The last level is the run's own mesh (mesh.size_factor).
+# -----------------------------------------------------------------------------
+sequence:
+  enabled: false
+  levels: 5                   # meshes, coarse to fine
+  ratio: null                 # size factor between two levels; null = 2^(1/3) = 1.26, about twice the cells per level
+  free_motion: true           # move the hull to its sinkage and trim between the levels (an upright hull without drift)
+  level_iterations: 600       # iteration cap of every level before the last (the last: solver.iterations)
+  level_tolerance_pct: 2.0    # steady-drag tolerance of the first level; it falls to solver.convergence.tolerance_pct at the last
+  level_window: 100           # steady-drag window of the levels before the last (iterations)
+  step_limit: 0.25            # largest move of the hull per level, in draughts (the trim as its change of draught over the length)
+  attitude_tolerance: 1.0e-4  # sinkage and trim settled when they change by less than this x the length (or 2 % of their size)
+  interpolate: true           # start each level from the previous level's solution (Fluent's interpolation file)
+  resume: true                # an interrupted sequence goes on from its next level when the set-up is the same
+  level_attitude_stop: true   # with free motion, a coarse level stops when its drag AND its sinkage and trim have settled
+  repeat_last: 1              # times the last level is solved again when its sinkage and trim have not settled (0: never)
+
+
+# -----------------------------------------------------------------------------
+# Report and run database
+# -----------------------------------------------------------------------------
+report:
+  pdf: true                   # write <work_dir>/report/<project>_report.pdf after post / sweep / refine
+  html: true                  # interactive HTML report next to it: 3-D CFD views, hover graphs, mesh pictures, CSV/JSON download of every chart
+  pptx: true                  # PowerPoint deck <project>_results.pptx next to it: title, conditions, key results and verdict, one picture per slide
+  html_plotlyjs: embed        # embed (self-contained file, about 5 MB) | cdn (small file, needs internet access to view)
+  author: Adriti Techno Engineering     # "Prepared by" on the cover
+  client: WDB
+  title: null                 # null -> "Still-water resistance — <project_name>"
+  project_number: null        # the job or document number printed on the cover (null: no such line)
+  revision: null              # the issue of the document: A, 0, "Rev 2" ...
+  checked_by: null
+  approved_by: null
+  date: null                  # the date on the cover (null: the day the report is built)
+  client_logo: null           # a PNG or JPEG drawn on the cover of both reports (a path; relative to this file)
+database:
+  path: runs/index.sqlite     # every finished run is recorded here (Runs page)

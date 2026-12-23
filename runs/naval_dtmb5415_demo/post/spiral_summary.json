@@ -1,0 +1,63 @@
+{
+  "available": true,
+  "status": "converged",
+  "mode": "fluent_cfd",
+  "converged": true,
+  "passes_completed": 2,
+  "delta_t": 0.0,
+  "delta_rpm_pct": 0.0,
+  "pitch_trim_deg": 0.0,
+  "t_pass1": 0.0275,
+  "t_pass2": 0.0275,
+  "w_eff_pass1": 0.0523,
+  "w_eff_pass2": 0.0512,
+  "rpm_pass1": 108.38,
+  "rpm_pass2": 108.38,
+  "J_operating": 1.0514,
+  "eta_0": 0.6231,
+  "eta_H": 1.025,
+  "eta_R": 1.0,
+  "eta_D": 0.6387,
+  "P_D_trial_kW": 8394.87,
+  "P_D_sea_margin_kW": 9654.1,
+  "P_B_service_kW": 9851.12,
+  "pass1": {
+    "t_deduction": 0.0275,
+    "w_wake": 0.0523,
+    "rpm": 108.38,
+    "pitch_07_over_D": 1.3105,
+    "T_req_calm_trial_kN": 267.93
+  },
+  "pass2": {
+    "t_deduction": 0.0275,
+    "w_wake": 0.0512,
+    "rpm": 108.38,
+    "pitch_07_over_D": 1.3105,
+    "P_D_calm_trial_kW": 8394.87,
+    "P_B_sea_margin_kW": 9851.12,
+    "sea_margin_pct": 15.0
+  },
+  "steps": [
+    {
+      "pass": 1,
+      "stage": "2 \u00b7 Towed Resistance & 3-Comp Wake",
+      "R_TS_kN": 542.8,
+      "R_app_kN": 21.68,
+      "w_eff": 0.0523,
+      "t": 0.0275,
+      "rpm": 108.38,
+      "pitch_trim_deg": 0.0
+    },
+    {
+      "pass": 2,
+      "stage": "4 \u00b7 Coupled Self-Propulsion & Pitch-Trim Gate",
+      "w_eff": 0.0512,
+      "t": 0.0275,
+      "rpm": 108.38,
+      "delta_t": 0.0,
+      "delta_rpm_pct": 0.0,
+      "pitch_trim_deg": 0.0
+    }
+  ],
+  "completed_at": "2026-12-06 11:06:13"
+}

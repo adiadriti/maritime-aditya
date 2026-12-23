@@ -1,0 +1,30 @@
+{
+ "stages": [
+  "hydro",
+  "check",
+  "geometry",
+  "mesh",
+  "solve",
+  "post",
+  "report"
+ ],
+ "stage_count": 7,
+ "stage_index": 6,
+ "stage": "report",
+ "task": null,
+ "run_started": 1795823097.3217974,
+ "finished": true,
+ "failed": null,
+ "fraction": 1.0,
+ "updated": 1795824810.0139654,
+ "elapsed_s": 1712.6921679973602,
+ "rate_s_per_iter": null,
+ "eta_s": null,
+ "eta": "\u2014",
+ "elapsed": "28:33",
+ "stage_fraction": 0.0,
+ "percent": 100.0,
+ "summary": "report \u00b7 finished",
+ "stage_started": 1795824783.81017,
+ "stage_elapsed_s": 26.203795433044434
+}

@@ -1,0 +1,153 @@
+"""
+hullres.blade — Industrial First-Principles Marine Propeller Design, Structural Scantling,
+NVIDIA OpenUSD-First (``usd-brep`` / ``SMLib``) Full-Stern Digital-Twin Assembly, Analytical
+OpenCascade STEP/IGES Exchange, CMM Tolerance, and 3D PyFluent Verification Subsystem.
+"""
+
+from __future__ import annotations
+
+from importlib import import_module
+
+# The API shares a few mesh helpers with the desktop GUI. Defer CAD kernels,
+# JAX and the full Qt panel tree until a caller actually uses that feature.
+_EXPORTS = {
+    "acoustics": "acoustics",
+    "architecture_tournament": "architecture_tournament",
+    "bem3d": "bem3d",
+    "benchmarks": "benchmarks",
+    "bollard": "bollard",
+    "cad": "cad",
+    "cavitation_urn": "cavitation_urn",
+    "cfd_behind": "cfd_behind",
+    "cfd_openwater": "cfd_openwater",
+    "cpp_combinator": "cpp_combinator",
+    "dossier": "dossier",
+    "frames": "frames",
+    "fspline": "fspline",
+    "hub": "hub",
+    "iso484": "iso484",
+    "lifting_line": "lifting_line",
+    "loop": "loop",
+    "materials": "materials",
+    "multifidelity": "multifidelity",
+    "nozzle_esd": "nozzle_esd",
+    "optimizer": "optimizer",
+    "rans_bem_coupling": "rans_bem_coupling",
+    "realistic_systems": "realistic_systems",
+    "rudder": "rudder",
+    "sections": "sections",
+    "skew_opt": "skew_opt",
+    "spec": "spec",
+    "spindle": "spindle",
+    "strength": "strength",
+    "usd_smlib_cad": "usd_smlib_cad",
+    "usd_stern_assembly": "usd_stern_assembly",
+    "vlm": "vlm",
+    "wake_scaling": "wake_scaling",
+    "evaluate_dual_track_system_upgrade": "architecture_tournament",
+    "run_propulsor_architecture_tournament": "architecture_tournament",
+    "mitigate_cavitation_erosion_and_urn": "cavitation_urn",
+    "FSplineBladeParameters": "fspline",
+    "analyze_blade_to_fspline": "fspline",
+    "build_fspline_geometry": "fspline",
+    "export_pff": "fspline",
+    "explore_candidates": "lifting_line",
+    "solve_lifting_line": "lifting_line",
+    "design_propeller": "loop",
+    "run_parametric_optimization": "optimizer",
+    "build_realistic_propulsion_envelope": "realistic_systems",
+    "classify_vessel_archetype": "realistic_systems",
+    "AccuracyClass": "spec",
+    "BladeDesignResult": "spec",
+    "BladeDesignSpec": "spec",
+    "BladeGeometry": "spec",
+    "CPPCombinatorSpec": "spec",
+    "ClassSociety": "spec",
+    "ESDSpec": "spec",
+    "EngineEnvelope": "spec",
+    "Handedness": "spec",
+    "IceClass": "spec",
+    "MultiFidelitySpec": "spec",
+    "NozzleSpec": "spec",
+    "OperatingCondition": "spec",
+    "PropulsorKind": "spec",
+    "RadialStation": "spec",
+    "RudderSpec": "spec",
+    "SectionMode": "spec",
+    "SpindleAxisSpec": "spec",
+}
+
+
+def __getattr__(name):
+    if name not in _EXPORTS:
+        raise AttributeError(name)
+    module = import_module("." + _EXPORTS[name], __name__)
+    value = module if name == _EXPORTS[name] else getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | set(_EXPORTS))
+
+
+__all__ = [
+    "design_propeller",
+    "run_propulsor_architecture_tournament",
+    "evaluate_dual_track_system_upgrade",
+    "mitigate_cavitation_erosion_and_urn",
+    "explore_candidates",
+    "solve_lifting_line",
+    "FSplineBladeParameters",
+    "analyze_blade_to_fspline",
+    "build_fspline_geometry",
+    "export_pff",
+    "run_parametric_optimization",
+    "BladeDesignSpec",
+    "BladeDesignResult",
+    "BladeGeometry",
+    "RadialStation",
+    "OperatingCondition",
+    "EngineEnvelope",
+    "SpindleAxisSpec",
+    "NozzleSpec",
+    "ESDSpec",
+    "CPPCombinatorSpec",
+    "MultiFidelitySpec",
+    "PropulsorKind",
+    "Handedness",
+    "AccuracyClass",
+    "ClassSociety",
+    "IceClass",
+    "SectionMode",
+    "acoustics",
+    "architecture_tournament",
+    "bem3d",
+    "benchmarks",
+    "cad",
+    "cavitation_urn",
+    "cfd_behind",
+    "cfd_openwater",
+    "cpp_combinator",
+    "dossier",
+    "frames",
+    "fspline",
+    "hub",
+    "iso484",
+    "lifting_line",
+    "loop",
+    "materials",
+    "multifidelity",
+    "nozzle_esd",
+    "optimizer",
+    "rans_bem_coupling",
+    "sections",
+    "skew_opt",
+    "spec",
+    "spindle",
+    "strength",
+    "usd_smlib_cad",
+    "usd_stern_assembly",
+    "vlm",
+    "wake_scaling",
+]

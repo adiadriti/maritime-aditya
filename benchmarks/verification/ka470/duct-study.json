@@ -1,0 +1,18 @@
+[
+  {
+    "file": "run-07.json",
+    "level": "coarse",
+    "grid_sha256": "7cbcc85d2b0e31e686f47590f80575c055ea9c5c4072e3a3f18a43ad13924202"
+  },
+  {
+    "file": "run-08.json",
+    "level": "medium",
+    "grid_sha256": "5f4591576778b963144123c7693d8edbbde9c1ba6dce7de0969722b8f96877b1"
+  },
+  {
+    "file": "sensitivity/k-transition.json",
+    "level": "fine",
+    "grid_sha256": "4ae00f565e89cd9b82fb4d6a7ff3c8f070718843512f7cc63aac61f5f646182d",
+    "history_sha256": "5b0a16eb08e28095f582d1aeb619eb2a3a37d34f1094b25dd6789e7c83f7c236"
+  }
+]

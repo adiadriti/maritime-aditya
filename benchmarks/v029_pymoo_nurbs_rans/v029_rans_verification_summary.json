@@ -1,0 +1,211 @@
+{
+  "benchmark_id": "v029_pymoo_nurbs_rans",
+  "version": "0.29.0",
+  "elapsed_total_s": 388.39,
+  "cad_accuracy": {
+    "cylindrical_nurbs_rms_mm": 0.00954,
+    "cylindrical_nurbs_max_mm": 0.02844,
+    "iso484_class_s_tol_mm": 0.288,
+    "iso484_class_s_compliant": true,
+    "ocp_fillet_method": null,
+    "smlib_cylindrical_rms_mm": 0.0,
+    "fidget_surface_rms_mm": 0.448
+  },
+  "cokriging_pymoo": {
+    "surrogate_model": "Mat\u00e9rn-3/2 Active Co-Kriging (Strip + Coupled 3D Morino BEM)",
+    "cokriging_hf_samples": 5,
+    "cokriging_loo_mape_pct": 0.598,
+    "power_saved_kW": 75.2115,
+    "power_saved_pct": 3.966,
+    "cad_failures": 0
+  },
+  "hydroelastic_fsi": {
+    "enabled": true,
+    "converged": true,
+    "fsi_iterations": 3,
+    "KT_rigid": 0.31548,
+    "KT_flexible": 0.313,
+    "delta_KT_fsi_pct": -0.784,
+    "10KQ_rigid": 0.60129,
+    "10KQ_flexible": 0.59658,
+    "tip_deflection_mm": 6.462931678645205,
+    "tip_pitch_twist_fsi_deg": 0.14103,
+    "cold_cnc_max_3d_recovery_error_mm": 0.0,
+    "cold_cnc_cylindrical_recovery_error_mm": 0.0,
+    "Kt_fem_3d_resolved": 1.3041,
+    "sigma_vm_fillet_throat_MPa": 28.798,
+    "history": [
+      {
+        "iter": 1,
+        "KT_flex": 0.31548,
+        "10KQ_flex": 0.60129,
+        "tip_deflection_mm": 5.1669,
+        "tip_twist_deg": 0.10345,
+        "max_step_deg": 0.103454
+      },
+      {
+        "iter": 2,
+        "KT_flex": 0.3126,
+        "10KQ_flex": 0.59546,
+        "tip_deflection_mm": 5.1203,
+        "tip_twist_deg": 0.14043,
+        "max_step_deg": 0.036973
+      },
+      {
+        "iter": 3,
+        "KT_flex": 0.313,
+        "10KQ_flex": 0.59656,
+        "tip_deflection_mm": 5.1321,
+        "tip_twist_deg": 0.14103,
+        "max_step_deg": 0.000601
+      }
+    ],
+    "n_fixed_point_steps": 3,
+    "history_max_res_mm": [
+      6.438977426596416,
+      0.05273658356341535,
+      0.0002264224908053367,
+      1.267991517206538e-06
+    ],
+    "max_cylindrical_recovery_error_mm": 1.2389143800542994e-06,
+    "max_3d_recovery_error_mm": 1.267991517206538e-06,
+    "relative_recovery_error": 1.916954165163026e-07
+  },
+  "bem_openwater_wake_aligned": {
+    "J": 0.78062,
+    "KT": 0.28342,
+    "10KQ": 0.54591,
+    "eta_0": 0.645,
+    "slipstream_contraction_ratio": 0.961,
+    "wake_rollup_iterations": 2
+  },
+  "fluent_2026_r1_rans": {
+    "solver": "Ansys Fluent 2026 R1 (3D Poly-Hexcore MRF k-omega SST, Native GPU)",
+    "gpu_active": true,
+    "gpu_hardware": {
+      "available": true,
+      "count": 1,
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vram_mib": 8151,
+      "driver": "621.40",
+      "label": "NVIDIA GeForce RTX 5070 Laptop GPU (8151 MiB VRAM, driver 621.40)",
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+          "vram_mib": 8151,
+          "driver": "621.40"
+        }
+      ]
+    },
+    "domain": {
+      "domain_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.step",
+      "domain_pmdb": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.pmdb",
+      "domain_stl": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_openwater\\openwater_single_mrf_domain.stl",
+      "mode": "single_mrf",
+      "x_inlet_m": -12.6,
+      "x_outlet_m": 25.2,
+      "R_outer_m": 14.4,
+      "R_mrf_m": 2.7878500872321785,
+      "brep_valid": true,
+      "xcaf_named_selections": {
+        "outer_slip": 1,
+        "inflow": 1,
+        "outflow": 1,
+        "rotor_wall": 24
+      },
+      "stl_zone_facets": {
+        "outer_slip": 252,
+        "inflow": 124,
+        "outflow": 124,
+        "rotor_wall": 62426
+      }
+    },
+    "mesh_cells": 400107,
+    "min_orthogonal_quality": 0.0,
+    "J_design": 0.78062,
+    "sigma_n": 5.261,
+    "T_rans_N": 186653.18,
+    "Q_rans_Nm": 133307.63,
+    "P_D_rans_kW": 1698.91,
+    "KT_rans": 0.2633,
+    "10KQ_rans": 0.52236,
+    "eta_0_rans": 0.6262,
+    "KT_bem_vs_rans_pct": -7.1,
+    "10KQ_bem_vs_rans_pct": -4.31,
+    "cavitation": {
+      "enabled": false
+    },
+    "viscous_pitch_trim": {
+      "KT_cfd": 0.2632999499423673,
+      "KT_target": 0.29623385016668324,
+      "relative_error": 0.11117534409313758,
+      "delta_P_D_07": 0.07484977323708175,
+      "delta_phi_deg": 1.4247584445643693
+    },
+    "open_water_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\open_water_cfd.csv",
+    "viscous_trimmed_running_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_running.step",
+    "viscous_trimmed_running_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_running.igs",
+    "viscous_trimmed_brep_usdc": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_brep.usdc",
+    "viscous_trimmed_brep_usda": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_brep.usda",
+    "viscous_trimmed_unloaded_step": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_unloaded.step",
+    "viscous_trimmed_unloaded_igs": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_unloaded.igs",
+    "viscous_trimmed_cmm_csv": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\propeller_viscous_trimmed_cmm_inspection.csv",
+    "report_json": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\benchmarks\\v029_pymoo_nurbs_rans\\rans_signoff_report.json"
+  },
+  "convergence_history": [
+    {
+      "iteration": 45,
+      "KT": 0.28236574945233056,
+      "10KQ": 0.5438617329508952,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.00027931,
+      "momentum": 0.0017529,
+      "gpu_active": true
+    },
+    {
+      "iteration": 90,
+      "KT": 0.2691818816480053,
+      "10KQ": 0.5282744886253417,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.00027014,
+      "momentum": 0.0016515,
+      "gpu_active": true
+    },
+    {
+      "iteration": 135,
+      "KT": 0.26587027448872685,
+      "10KQ": 0.5246442248987788,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.0002309,
+      "momentum": 0.0015968,
+      "gpu_active": true
+    },
+    {
+      "iteration": 180,
+      "KT": 0.26442404123064067,
+      "10KQ": 0.5233338117075553,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.00025522,
+      "momentum": 0.0016051,
+      "gpu_active": true
+    },
+    {
+      "iteration": 225,
+      "KT": 0.26355335993458356,
+      "10KQ": 0.5225824715442537,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.00024405,
+      "momentum": 0.0016289,
+      "gpu_active": true
+    },
+    {
+      "iteration": 250,
+      "KT": 0.2632999499423673,
+      "10KQ": 0.5223575870176294,
+      "KT_target": 0.29623385016668324,
+      "continuity": 0.00028306,
+      "momentum": 0.001591,
+      "gpu_active": true
+    }
+  ]
+}

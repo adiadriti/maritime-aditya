@@ -1,0 +1,81 @@
+{
+  "mesh_file": "C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_behind_mrf_selfprop\\mesh\\wigley_behind_mrf_selfprop_hull.msh.h5",
+  "working_unit": "mm",
+  "labels": [
+    "boi-boi_propdisk",
+    "boi-boi_wake",
+    "boi-boi_wedge_1",
+    "boi_propdisk",
+    "boi_wake",
+    "boi_wedge_1",
+    "bottom",
+    "fluid_air",
+    "fluid_prop_mrf",
+    "fluid_water",
+    "inflow",
+    "interface",
+    "mrf_interface",
+    "outflow",
+    "rotor_wall",
+    "ship",
+    "side",
+    "top"
+  ],
+  "boundaries": {
+    "bottom": "symmetry",
+    "inflow": "pressure-inlet",
+    "interface": "internal",
+    "mrf_interface": "internal",
+    "outflow": "pressure-outlet",
+    "rotor_wall": "wall",
+    "ship": "wall",
+    "side": "symmetry",
+    "top": "symmetry"
+  },
+  "stats": {
+    "cell_count": 900052,
+    "orthogonal_quality": [
+      900052,
+      0.1136901218800453,
+      1.0,
+      0.9337736873512771,
+      0.0,
+      0
+    ],
+    "min_orthogonal_quality": 0.11
+  },
+  "cell_count": 900052,
+  "hull_prisms": {
+    "enabled": true,
+    "labels": [
+      "ship"
+    ],
+    "layers": 6,
+    "growth": 1.22,
+    "first_height_m": 0.00148581,
+    "target_yplus": 50.0
+  },
+  "size_factor": 1.25,
+  "symmetry": "full",
+  "sizing_speed": 1.452,
+  "log": [
+    "imported C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_behind_mrf_selfprop\\geometry\\wigley_behind_mrf_selfprop_domain.scdocx (working unit mm); labels: ['boi-boi_propdisk', 'boi-boi_wake', 'boi-boi_wedge_1', 'boi_propdisk', 'boi_wake', 'boi_wedge_1', 'bottom', 'fluid_air', 'fluid_prop_mrf', 'fluid_water', 'inflow', 'interface', 'mrf_interface', 'outflow', 'rotor_wall', 'ship', 'side', 'top']",
+    "3D MRF rotor face sizing: 1.506 mm on ['rotor_wall']",
+    "local sizing: face 17.5 mm on ['ship']; BOIs: boi_wake=50mm on ['boi_wake'], boi_wedge_1=75mm on ['boi_wedge_1'], boi_propdisk=6.3mm on ['boi_propdisk']",
+    "WARN : Generate the Surface Mesh: Some disconnected parts (3) were detected. If those parts are in contact and you intend to create mesh-interface in the solver (NCI) then you must Edit Generate the Surface Mesh task and set the 'Check Self-Intersection?' option to 'no'.",
+    "WARN : Generate the Surface Mesh: For all other cases (box in a box, periodic turbo models, separate regions to connect with extrude to periodic ... ) you can ignore the warning.",
+    "WARN : Generate the Surface Mesh: During Surface mesh, failed faces were identified and automatically repaired.",
+    "surface mesh: min 0.4842 max 187.5 mm",
+    "Describe Geometry: The geometry consists of both fluid and solid regions and/or voids",
+    "WARN : Apply Share Topology: The model only have one object. Share Topology might not be needed",
+    "share topology applied by Fluent Meshing",
+    "Update Boundaries: typing the geometry labels ['bottom', 'inflow', 'interface', 'mrf_interface', 'outflow', 'rotor_wall', 'ship', 'side', 'top'] (previous type taken as wall)",
+    "boundaries: {'bottom': 'symmetry', 'inflow': 'pressure-inlet', 'interface': 'internal', 'mrf_interface': 'internal', 'outflow': 'pressure-outlet', 'rotor_wall': 'wall', 'ship': 'wall', 'side': 'symmetry', 'top': 'symmetry'}",
+    "prism layers on ['interface']: 16 x uniform, h1 3.125 mm, GR 1.18 (band 227.9 mm each side)",
+    "hull prism layers on ['ship']: 6 x uniform, h1 1.486 mm, GR 1.22 (target y+ 50.0 at the sizing speed)",
+    "3D MRF rotor prism layers on ['rotor_wall']: 5 x uniform, h1 0.1273 mm, GR 1.2",
+    "WARN : Generate the Volume Mesh: Stair-stepping of all boundary layers occurred at 14 locations ",
+    "volume mesh: 900052 cells, minimum orthogonal quality 0.11",
+    "mesh written: C:\\Users\\Santhan\\OneDrive\\Desktop\\WDB\\hull_resistance_pyfluent\\runs\\wigley_behind_mrf_selfprop\\mesh\\wigley_behind_mrf_selfprop_hull.msh.h5"
+  ]
+}
