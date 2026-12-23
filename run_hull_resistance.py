@@ -181,8 +181,6 @@ def load_state(work: Path) -> dict:
 
 def save_state(work: Path, state: dict) -> None:
     progress.atomic_write_text(work / "pipeline_state.json", json.dumps(state, indent=2, default=str))
-git push -u origin master
-
 def db_path(cfg: dict) -> Path:
     p = Path((cfg.get("database", {}) or {}).get("path") or "runs/index.sqlite")
     return p if p.is_absolute() else ROOT / p

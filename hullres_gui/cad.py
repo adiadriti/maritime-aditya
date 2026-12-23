@@ -129,6 +129,62 @@ def _extract_brep_faces(shape, tol: float, ang: float, T: np.ndarray, scale: flo
     return faces, all_v, all_t, diag
 
 
+def _extract_ocp_brep_faces(shape, tol: float, ang: float, T: np.ndarray, scale: float):
+    """Tessellate a raw OCP STEP shape without importing cadquery/Vtk."""
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.BRepGProp import BRepGProp
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.GProp import GProp_GProps
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+
+    box = Bnd_Box()
+    BRepBndLib.Add_s(shape, box)
+    xmin, ymin, zmin, xmax, ymax, zmax = box.Get()
+    diag = max(xmax - xmin, ymax - ymin, zmax - zmin) or 1.0
+    BRepMesh_IncrementalMesh(shape, tol * diag, False, ang, True)
+
+    faces: List[HullFace] = []
+    all_v, all_t, off = [], [], 0
+    exp = TopExp_Explorer(shape, TopAbs_FACE)
+    while exp.More():
+        face = TopoDS.Face_s(exp.Current())
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(face, loc)
+        if tri is not None:
+            trsf = loc.Transformation()
+            n_v = tri.NbNodes()
+            n_t = tri.NbTriangles()
+            verts = np.empty((n_v, 3), dtype=float)
+            for i in range(1, n_v + 1):
+                p = tri.Node(i).Transformed(trsf)
+                verts[i - 1] = (p.X(), p.Y(), p.Z())
+            rev = face.Orientation() == TopAbs_REVERSED
+            tris = np.empty((n_t, 3), dtype=np.int64)
+            for i in range(1, n_t + 1):
+                n1, n2, n3 = tri.Triangle(i).Get()
+                tris[i - 1] = (n1 - 1, n3 - 1, n2 - 1) if rev else (n1 - 1, n2 - 1, n3 - 1)
+            if len(tris):
+                v = (T @ np.c_[verts, np.ones(len(verts))].T).T[:, :3]
+                props = GProp_GProps()
+                BRepGProp.SurfaceProperties_s(face, props)
+                center = props.CentreOfMass()
+                cen = (T @ np.array([center.X(), center.Y(), center.Z(), 1.0]))[:3]
+                faces.append(HullFace(
+                    len(faces), f"face_{len(faces) + 1}", v, tris,
+                    area=float(props.Mass()) * scale**2, centroid=cen,
+                ))
+                all_v.append(v)
+                all_t.append(tris + off)
+                off += len(v)
+        exp.Next()
+    return faces, all_v, all_t, diag
+
+
 def _build_trimesh(all_v, all_t):
     import trimesh
 
@@ -140,7 +196,12 @@ def _build_trimesh(all_v, all_t):
 
 
 def _load_step_cadquery(path: Path, cfg_hull: dict, tol: float, ang: float = 0.05) -> HullModel:
-    import cadquery as cq  # noqa: F401  (ImportError propagates to the caller)
+    try:
+        import cadquery as cq
+    except ImportError:
+        if path.suffix.lower() in (".step", ".stp"):
+            return _load_step_ocp(path, cfg_hull, tol, ang)
+        raise
     import trimesh
 
     is_iges = path.suffix.lower() in (".igs", ".iges")
@@ -201,6 +262,34 @@ def _load_step_cadquery(path: Path, cfg_hull: dict, tol: float, ang: float = 0.0
              + (f" ({len(objs)} bodies)" if len(objs) > 1 else "")
              + (f"; healed: {'; '.join(healed)}" if healed else "")]
     return HullModel(path, "iges-cadquery" if is_iges else "step-cadquery", mesh, faces, notes)
+
+
+def _load_step_ocp(path: Path, cfg_hull: dict, tol: float, ang: float = 0.05) -> HullModel:
+    """Load STEP through direct OCP when cadquery cannot import (for example, blocked VTK)."""
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.STEPControl import STEPControl_Reader
+    import trimesh
+
+    reader = STEPControl_Reader()
+    if reader.ReadFile(str(path)) != IFSelect_RetDone or reader.TransferRoots() < 1:
+        raise ValueError(f"Could not import STEP surfaces from {path.name}")
+    shape = reader.OneShape()
+
+    from hullres import tank
+
+    scale = 1e-3 * float(cfg_hull.get("cad_units_scale", 1.0)) * tank.length_factor({"hull": cfg_hull})
+    T = _frame_transform(cfg_hull, scale)
+    faces, all_v, all_t, _ = _extract_ocp_brep_faces(shape, tol, ang, T, scale)
+    if not faces:
+        raise ValueError(f"No faces found in {path}")
+    mesh = _build_trimesh(all_v, all_t)
+    if not mesh.is_watertight:
+        trimesh.repair.fill_holes(mesh)
+    notes = [
+        f"STEP via direct OCP/OpenCascade: {len(faces)} B-rep faces, "
+        f"{len(mesh.faces)} triangles, watertight={mesh.is_watertight}, volume {mesh.volume:.5g} m^3"
+    ]
+    return HullModel(path, "step-ocp", mesh, faces, notes)
 
 
 def _load_step_pyansys(path: Path, cfg_hull: dict) -> HullModel:

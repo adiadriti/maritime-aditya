@@ -8,7 +8,9 @@ waits for readiness, and opens the Flagship 4-Studio React UI inside a crisp nat
 from __future__ import annotations
 
 import argparse
+import os
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -16,9 +18,7 @@ import urllib.request
 from pathlib import Path
 from typing import List, Optional
 
-import uvicorn
-
-from .server import ROOT, create_app, get_session
+from .server import ROOT
 
 
 def _find_free_port(preferred: int = 8765) -> int:
@@ -43,6 +43,31 @@ def _wait_for_server(url: str, timeout_s: float = 15.0) -> bool:
     return False
 
 
+def _start_sidecar(port: int, project: Optional[str] = None) -> subprocess.Popen:
+    cmd = [
+        sys.executable,
+        "-m",
+        "hullres_api.server",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(port),
+    ]
+    if project and Path(project).is_file():
+        cmd.extend(["--project", str(Path(project).resolve())])
+    return subprocess.Popen(cmd, cwd=str(ROOT), env=os.environ.copy())
+
+
+def _stop_sidecar(proc: subprocess.Popen) -> None:
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3.0)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=3.0)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Launch Adriti Maritime Studio Desktop Window")
     ap.add_argument("project", nargs="?", default=None, help="Optional project YAML file")
@@ -53,35 +78,23 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--smoke-receipt", default=None, help="Optional JSON receipt output path for --smoke-test")
     a = ap.parse_args(argv)
 
-    sess = get_session()
-    if a.project and Path(a.project).is_file():
-        sess.prj.open(a.project, load_hull=True)
-        sess.populate_blade_from_run_or_hull()
-
     port = a.port if a.port > 0 else _find_free_port(8765)
-    app = create_app(sess)
-    cfg = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
-    srv = uvicorn.Server(cfg)
-
-    t = threading.Thread(target=srv.run, name="studio-uvicorn", daemon=True)
-    t.start()
-
+    ui_url = a.dev_url or f"http://127.0.0.1:{port}/"
+    server_proc = _start_sidecar(port, a.project)
     health_url = f"http://127.0.0.1:{port}/api/health"
-    if not _wait_for_server(health_url, timeout_s=20.0):
+    if not _wait_for_server(health_url, timeout_s=60.0):
+        _stop_sidecar(server_proc)
         print(f"[studio] Sidecar failed to bind {health_url}", file=sys.stderr)
         return 1
 
-    ui_url = a.dev_url or f"http://127.0.0.1:{port}/"
     if a.headless_smoke:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=5.0) as r:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=30.0) as r:
             ok = r.status == 200
-        srv.should_exit = True
-        t.join(timeout=3.0)
+        _stop_sidecar(server_proc)
         print(f"[studio] Headless smoke verified at http://127.0.0.1:{port}/ (ok={ok})")
         return 0 if ok else 1
 
     import json
-    import os
     import webview
 
     class AdritiDesktopBridge:
@@ -157,22 +170,20 @@ def main(argv: Optional[List[str]] = None) -> int:
                     win.destroy()
                 except Exception:
                     pass
-
         webview.start(_run_webview_smoke, gui="edgechromium", debug=False)
         smoke_result["elapsed_s"] = round(time.perf_counter() - t_smoke0, 3)
         if a.smoke_receipt:
             rp = Path(a.smoke_receipt)
             rp.parent.mkdir(parents=True, exist_ok=True)
             rp.write_text(json.dumps(smoke_result, indent=2), encoding="utf-8")
-        srv.should_exit = True
+        _stop_sidecar(server_proc)
         sys.stdout.flush()
         sys.stderr.flush()
         rc = 0 if (smoke_result.get("ok") and smoke_result["elapsed_s"] < 3.5) else 1
         os._exit(rc)
 
     webview.start(gui="edgechromium")
-    srv.should_exit = True
-    t.join(timeout=3.0)
+    _stop_sidecar(server_proc)
     return 0
 
 
